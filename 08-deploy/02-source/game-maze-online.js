@@ -26,6 +26,7 @@
     world: null, seed: 0, tier: 10, players: new Map(), monsters: new Map(),
     vault: new MZ.Vault(3), renderTime: 0, lastSnapAt: 0,
     px: 0, pz: 0, yaw: 0, predX: 0, predZ: 0,
+    dragLook: false, dragCX: 0, dragCY: 0,   // 按住左鍵拖曳轉視角（Pointer Lock 失敗兜底）
     keys: {}, holding: false, rescueTarget: null, flashWanted: true,
     loopId: -1, loopFrozen: false, photos: [], mates: new Map(), clues: [],
     lastScareAt: 0, lastBubbleAt: 0, downedIds: new Set(),
@@ -597,7 +598,11 @@
     $('mz-power').textContent = '供電 0/' + S.world.zones;
     renderPhotoGrid();
     AU.hum();
-    setTimeout(function () { lockPointer(); }, 300);
+    // Pointer Lock 必須在使用者手勢鏈內才會成功；開局由服務端訊息觸發，
+    // 這裡的自動鎖定多半會被拒。保留嘗試（成功最好），並提示玩家：
+    // 點畫面鎖定滑鼠，或直接按住左鍵拖曳轉視角——兩條路徑都能轉。
+    lockPointer();
+    showClue('滑鼠：點畫面鎖定，或按住左鍵拖曳轉視角', false);
   }
 
   function onEnd(m) {
@@ -668,11 +673,26 @@
         if (S.rescueTarget !== null) { send({ t: 'rescue', on: false, target: S.rescueTarget }); S.rescueTarget = null; }
       }
     });
+    // 視角：① Pointer Lock（可用時）② 按住左鍵拖曳兜底（鎖定失敗時仍可轉視角）
+    function applyLook(dx, dy) {
+      S.yaw -= dx * 0.0022;
+      S.pitch = MZ.clamp((S.pitch || 0) - dy * 0.0022, -1.2, 1.2);
+    }
     document.addEventListener('mousemove', function (e) {
-      if (document.pointerLockElement !== $('mz-canvas')) return;
-      S.yaw -= e.movementX * 0.0022;
-      S.pitch = MZ.clamp((S.pitch || 0) - e.movementY * 0.0022, -1.2, 1.2);
+      if (S.phase !== 'playing') return;
+      if (document.pointerLockElement === $('mz-canvas')) {
+        applyLook(e.movementX, e.movementY);
+      } else if (S.dragLook) {
+        applyLook(e.clientX - S.dragCX, e.clientY - S.dragCY);
+        S.dragCX = e.clientX; S.dragCY = e.clientY;
+      }
     });
+    $('mz-canvas').addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || S.phase !== 'playing') return;
+      if (document.pointerLockElement === $('mz-canvas')) return;
+      S.dragLook = true; S.dragCX = e.clientX; S.dragCY = e.clientY;
+    });
+    document.addEventListener('mouseup', function () { S.dragLook = false; });
     $('mz-canvas').addEventListener('click', function () {
       if (S.phase === 'playing') lockPointer();
     });
@@ -849,6 +869,14 @@
       send: send, scare: scare, applyLoop: applyLoop, popup: popup,
       onText: onText,                                   // 注入一幀服務端文字訊息（驗證 UI 鏈路）
       freezeLoop: function (on) { S.loopFrozen = !!on; }, // 凍結快照對循環分級的回拉
+      /** 滑鼠視角狀態（回歸測試用）*/
+      lookState: function () {
+        return {
+          yaw: +S.yaw.toFixed(5), pitch: +(S.pitch || 0).toFixed(5),
+          pointerLocked: document.pointerLockElement === $('mz-canvas'),
+          dragLook: !!S.dragLook, sens: 0.0022,
+        };
+      },
       info: function () {
         return {
           phase: S.phase, id: S.id, code: S.code, host: S.host,
