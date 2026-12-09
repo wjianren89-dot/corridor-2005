@@ -1,0 +1,84 @@
+/* ==========================================================================
+   境居任務所 · 簡易模式樣式 (game-simple.css)
+   深色玻璃 + 金色的既有 token；只收斂視覺層級，不 remove 任何功能。
+   ========================================================================== */
+body.game-mode .game-hud #questSimpleMode{
+  border:1px solid rgba(242,220,170,.34);background:rgba(242,220,170,.08);
+  color:#f2dcaa;border-radius:999px;padding:3px 10px;font-size:10.5px;line-height:1.5;
+  white-space:nowrap;cursor:pointer;transition:background .18s ease,border-color .18s ease;
+}
+body.game-mode .game-hud #questSimpleMode:hover{background:rgba(242,220,170,.18);border-color:rgba(242,220,170,.62)}
+body.game-mode .game-hud .game-eyebrow{gap:9px}
+
+body.game-mode .game-hud .ds-primary #questSimpleMore{
+  background:rgba(242,220,170,.16);border-color:rgba(242,220,170,.52);color:#f2dcaa;font-weight:600;
+}
+body.game-mode .game-hud .ds-primary #questSimpleMore:hover{background:rgba(242,220,170,.26);color:#fff5da}
+body.game-mode .game-hud .ds-primary #questSimpleMore[hidden]{display:none!important}
+
+/* 簡易模式：進階工具收進抽屜；主操作只保留高頻動作 */
+body[data-simple="simple"] .game-hud{grid-template-areas:'dsBrand dsMetrics dsPrimary'}
+body[data-simple="simple"] .game-hud .ds-tools{display:none!important}
+body[data-simple="simple"] .game-hud .ds-primary #questToolsBtn,
+body[data-simple="simple"] .game-hud .ds-primary #questUndoBtn,
+body[data-simple="simple"] .game-hud .ds-primary #questRedoBtn{display:none!important}
+body[data-simple="simple"][data-tools="open"] .game-hud{grid-template-areas:'dsBrand dsMetrics dsPrimary' 'dsTools dsTools dsTools'}
+body[data-simple="simple"][data-tools="open"] .game-hud .ds-tools{display:flex!important}
+
+/* 完整模式：回復原本的設計層排版 */
+body[data-simple="full"] .game-hud{grid-template-areas:'dsBrand dsMetrics dsPrimary' 'dsTools dsTools dsTools'}
+
+/* 動態下一步提示：放在委託需求標題下方 */
+.simple-next{
+  margin:10px 0 2px;padding:8px 11px;border-left:3px solid #f2dcaa;border-radius:0 8px 8px 0;
+  background:rgba(242,220,170,.10);color:#f7e9c6;font-size:12px;line-height:1.6;
+}
+.simple-next[hidden]{display:none!important}
+
+/* 三步引導：非模態、不阻擋 3D 操作 */
+.simple-guide{
+  position:fixed;left:50%;bottom:96px;z-index:30;width:min(620px,calc(100% - 32px));
+  transform:translateX(-50%) translateY(12px);opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(23,42,35,.97),rgba(14,28,23,.98));
+  border:1px solid rgba(198,228,202,.42);border-radius:14px;padding:16px 19px 15px;
+  box-shadow:0 20px 60px rgba(0,0,0,.48);color:#edf4ec;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.simple-guide.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.simple-guide-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.simple-guide-head b{font-size:15px;color:#f2dcaa;font-weight:650}
+.simple-guide-head button{
+  background:transparent;color:#dbe8dc;border:1px solid rgba(198,228,202,.32);
+  border-radius:8px;width:28px;height:28px;font-size:18px;line-height:1;cursor:pointer;
+}
+.simple-guide ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 10px;padding:0}
+.simple-guide li{
+  display:flex;align-items:center;gap:8px;border:1px solid rgba(198,228,202,.20);
+  border-radius:9px;padding:9px 10px;background:rgba(255,255,255,.04);font-size:12px;line-height:1.45;
+}
+.simple-guide li b{color:#f2dcaa;font-size:11px;flex:none;font-variant-numeric:tabular-nums}
+.simple-guide li span{color:#dbe8dc}
+.simple-guide p{margin:0 0 12px;font-size:11.5px;color:#adc2b0;line-height:1.6}
+.simple-guide-start{
+  border:1px solid #f2dcaa;background:#f2dcaa;color:#243028;font-weight:650;
+  border-radius:8px;padding:9px 15px;font-size:12px;cursor:pointer;
+}
+.simple-guide-start:hover{filter:brightness(1.08)}
+body[data-simple="full"] .simple-guide{display:none}
+
+@media(max-width:900px){
+  body[data-simple="simple"] .game-hud{grid-template-areas:'dsBrand dsPrimary' 'dsMetrics dsMetrics'}
+  body[data-simple="simple"][data-tools="open"] .game-hud{grid-template-areas:'dsBrand dsPrimary' 'dsMetrics dsMetrics' 'dsTools dsTools'}
+  body[data-simple="full"] .game-hud{grid-template-areas:'dsBrand dsPrimary' 'dsMetrics dsMetrics' 'dsTools dsTools'}
+}
+@media(max-width:720px){
+  body[data-simple="simple"] .game-hud{grid-template-areas:'dsBrand' 'dsMetrics' 'dsPrimary'}
+  body[data-simple="simple"][data-tools="open"] .game-hud{grid-template-areas:'dsBrand' 'dsMetrics' 'dsPrimary' 'dsTools'}
+  body[data-simple="full"] .game-hud{grid-template-areas:'dsBrand' 'dsMetrics' 'dsPrimary' 'dsTools'}
+  .simple-guide{bottom:84px;padding:13px 14px}
+  .simple-guide ol{grid-template-columns:1fr;gap:6px;margin:10px 0}
+  .simple-guide li{padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .simple-guide{transition:none!important}
+}
