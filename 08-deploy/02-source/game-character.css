@@ -1,0 +1,12 @@
+/* 境居任務所 · 角色視角樣式：沿用設計層 token，不改變既有按鈕 id 與事件 */
+body.game-mode .game-hud .ds-primary #questCharacterBtn{
+  background:rgba(147,224,171,.13);border-color:rgba(147,224,171,.48);color:#dff0e2;
+}
+body.game-mode .game-hud .ds-primary #questCharacterBtn:hover{
+  background:rgba(147,224,171,.23);border-color:rgba(147,224,171,.72);color:#fff;
+}
+body.game-mode .explore-hint{letter-spacing:.01em}
+@media(max-width:720px){
+  body.game-mode .game-hud .ds-primary{flex-wrap:wrap}
+  body.game-mode .game-hud .ds-primary button{flex:1 1 auto}
+}
