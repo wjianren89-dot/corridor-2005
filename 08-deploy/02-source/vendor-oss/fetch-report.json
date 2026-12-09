@@ -1,0 +1,124 @@
+{
+  "fetchedAt": "2026-12-09T04:10:59.723Z",
+  "source": "https://codeload.github.com",
+  "repos": [
+    {
+      "repo": "snapshot-interpolation",
+      "slug": "geckosio/snapshot-interpolation",
+      "branch": "master",
+      "url": "https://codeload.github.com/geckosio/snapshot-interpolation/tar.gz/refs/heads/master",
+      "tarballSha256": "fbad2f98c6b65e06e4a9a68ae016f5e108ea69387ed6396a1f410ed6b5c2ccc7",
+      "copied": 8,
+      "bytes": 30161,
+      "files": [
+        {
+          "file": "src/vault.ts",
+          "bytes": 1971,
+          "sha256": "7b629752a68c4cb2"
+        },
+        {
+          "file": "src/lerp.ts",
+          "bytes": 1353,
+          "sha256": "b0e2542b725e8858"
+        },
+        {
+          "file": "src/slerp.ts",
+          "bytes": 1445,
+          "sha256": "f922b99b1dc6b195"
+        },
+        {
+          "file": "src/snapshot-interpolation.ts",
+          "bytes": 7486,
+          "sha256": "9479adeaefcc68aa"
+        },
+        {
+          "file": "src/types.ts",
+          "bytes": 465,
+          "sha256": "c66466a05754c459"
+        },
+        {
+          "file": "bundle/snapshot-interpolation.js",
+          "bytes": 6638,
+          "sha256": "489952da04bd5813"
+        },
+        {
+          "file": "LICENSE",
+          "bytes": 1616,
+          "sha256": "b3b623ebf89a3893"
+        },
+        {
+          "file": "README.md",
+          "bytes": 9187,
+          "sha256": "ef376915bab140a9"
+        }
+      ]
+    },
+    {
+      "repo": "pacify",
+      "slug": "Awaneesh03/pacify",
+      "branch": "main",
+      "url": "https://codeload.github.com/Awaneesh03/pacify/tar.gz/refs/heads/main",
+      "tarballSha256": "e2834fd055b76a422871c468db0b20a5fc41060d28fc52692f16236be2bbc0d9",
+      "copied": 4,
+      "bytes": 17795,
+      "files": [
+        {
+          "file": "server/gameLoop.ts",
+          "bytes": 6208,
+          "sha256": "5100e798be9af8de"
+        },
+        {
+          "file": "shared/movement.ts",
+          "bytes": 4319,
+          "sha256": "934836ed85e4b3bb"
+        },
+        {
+          "file": "LICENSE",
+          "bytes": 1071,
+          "sha256": "f382286527020474"
+        },
+        {
+          "file": "README.md",
+          "bytes": 6197,
+          "sha256": "197621831bf29421"
+        }
+      ]
+    },
+    {
+      "repo": "Unknown-Hotel",
+      "slug": "dani685322/Unknown-Hotel",
+      "branch": "main",
+      "url": "https://codeload.github.com/dani685322/Unknown-Hotel/tar.gz/refs/heads/main",
+      "tarballSha256": "a21dde3a8d07a3a8dde303c77bc51da34d4a68f170b3f9aaf4ca485d60dc32c1",
+      "copied": 4,
+      "bytes": 94193,
+      "files": [
+        {
+          "file": "src/entities/EntityManager.js",
+          "bytes": 2667,
+          "sha256": "db99158a7c5fc537"
+        },
+        {
+          "file": "server/index.js",
+          "bytes": 76045,
+          "sha256": "f746254f87959d3f"
+        },
+        {
+          "file": "LICENSE",
+          "bytes": 1067,
+          "sha256": "4ab5188d146f6d87"
+        },
+        {
+          "file": "README.md",
+          "bytes": 14414,
+          "sha256": "675ffb3d0393a33d"
+        }
+      ]
+    },
+    {
+      "repo": "argon-games",
+      "ok": false,
+      "error": "tarball unavailable"
+    }
+  ]
+}
