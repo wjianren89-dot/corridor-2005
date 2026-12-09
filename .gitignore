@@ -1,0 +1,11 @@
+# Keep working caches and sensitive local configuration out of history.
+/06-temp/
+**/node_modules/
+**/.cache/
+.env
+.env.*
+!.env.example
+*.log
+~$*
+.DS_Store
+Thumbs.db
