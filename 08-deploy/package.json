@@ -1,0 +1,11 @@
+{
+  "name": "jingju-online",
+  "version": "2.0.0",
+  "private": true,
+  "description": "境居任務所 · 線上版（零依賴）",
+  "main": "07-server/server.js",
+  "scripts": {
+    "start": "node 07-server/server.js",
+    "dev": "node 07-server/server.js"
+  }
+}
