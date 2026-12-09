@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path');
+const source=__dirname,delivery=path.resolve(source,'../05-delivery');
+const base=fs.readFileSync(path.join(delivery,'index-設計闖關版.html'),'utf8');
+if(!base.includes('window.__game'))throw Error('請先執行 npm run build:game 建立遊戲版。');
+const styleJs=fs.readFileSync(path.join(source,'game-style.js'),'utf8');
+const previewCss=fs.readFileSync(path.join(source,'style-preview.css'),'utf8');
+const previewJs=fs.readFileSync(path.join(source,'style-preview.js'),'utf8');
+const script=(styleJs+'\n'+previewJs).replace(/<\/script/gi,'<\\/script');
+const html=base.replace('</head>',`<style>${previewCss}</style></head>`).replace('</body>',`<script>${script}</script></body>`);
+const filename='index-风格预览.html';fs.writeFileSync(path.join(delivery,filename),html);
+console.log(JSON.stringify({preview:path.join(delivery,filename),bytes:Buffer.byteLength(html)}));
