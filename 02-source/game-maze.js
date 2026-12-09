@@ -1978,6 +1978,16 @@
      ========================================================== */
   const keys = Object.create(null);
   let pointerLocked = false;
+  let dragLook = false;          // 按住左鍵拖曳轉視角：Pointer Lock 失敗時的兜底
+  let wasPointerLocked = false;  // 只有「鎖定成功後再釋放」才暫停；從未鎖定成功不誤暫停
+  let lastCX = 0, lastCY = 0;
+
+  // 套用視角增量（pointer lock 與拖曳兜底共用）
+  function applyLook(dx, dy) {
+    const s = 0.0022;
+    player.yaw -= dx * s;
+    player.pitch = clamp(player.pitch - dy * s, -1.15, 1.15);
+  }
 
   function bindInput() {
     addEventListener('keydown', e => {
@@ -1989,16 +1999,32 @@
     addEventListener('keyup', e => { keys[e.code] = false; });
     addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
+    // 視角：① Pointer Lock（可用時，滑鼠直接控制）② 拖曳兜底（鎖定失敗時按住左鍵拖）
     addEventListener('mousemove', e => {
-      if (!pointerLocked || state.mode !== 'playing') return;
-      const s = 0.0022;
-      player.yaw -= e.movementX * s;
-      player.pitch = clamp(player.pitch - e.movementY * s, -1.15, 1.15);
+      if (state.mode !== 'playing') return;
+      if (pointerLocked) {
+        applyLook(e.movementX, e.movementY);
+      } else if (dragLook) {
+        applyLook(e.clientX - lastCX, e.clientY - lastCY);
+        lastCX = e.clientX; lastCY = e.clientY;
+      }
     });
     document.addEventListener('pointerlockchange', () => {
       pointerLocked = document.pointerLockElement === canvas;
-      if (!pointerLocked && state.mode === 'playing') pauseRun();
+      if (pointerLocked) wasPointerLocked = true;
+      // 只有曾成功鎖定後再被釋放才暫停；從未鎖定成功（file://、無頭、被拒）不誤暫停
+      if (!pointerLocked && wasPointerLocked && state.mode === 'playing') {
+        wasPointerLocked = false;
+        pauseRun();
+      }
     });
+    // 拖曳兜底：左鍵按住畫面即可轉視角，不依賴 Pointer Lock
+    canvas.addEventListener('mousedown', e => {
+      if (e.button !== 0 || state.mode !== 'playing') return;
+      if (pointerLocked) return;
+      dragLook = true; lastCX = e.clientX; lastCY = e.clientY;
+    });
+    document.addEventListener('mouseup', () => { dragLook = false; });
     canvas.addEventListener('click', () => {
       if (state.mode === 'playing' && !pointerLocked) lockPointer();
     });
@@ -2563,6 +2589,14 @@
     start() { beginRun(); },
     go(cx, cy) { player.x = wx(cx); player.z = wz(cy); },
     look(yaw, pitch) { player.yaw = yaw; if (pitch != null) player.pitch = pitch; },
+    /** 滑鼠視角狀態（回歸測試用）：yaw/pitch 與兩種輸入路徑 */
+    lookState() {
+      return {
+        yaw: +player.yaw.toFixed(5), pitch: +player.pitch.toFixed(5),
+        pointerLocked: pointerLocked, dragLook: dragLook, wasPointerLocked: wasPointerLocked,
+        sens: 0.0022,
+      };
+    },
     moveMonster(cx, cy) { mon.x = wx(cx); mon.z = wz(cy); mon.path = null; mon.cx = cx; mon.cy = cy; mon.mesh.position.set(mon.x, 0, mon.z); },
     freezeMonster(on) { monFrozen = !!on; },
     setSanity(v) { state.sanity = clamp(v, 0, 100); },
