@@ -1,0 +1,340 @@
+/* 長廊 · 2005 ─ 恐怖迷宮 HUD */
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  color:#d9d3c6;-webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;cursor:default;
+}
+#mz-app{position:fixed;inset:0;overflow:hidden;background:#000;}
+#mz-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+
+/* ---------- 後層：顆粒 / 暗角 / 血腥 / 閃白 ---------- */
+#mz-grain{
+  position:absolute;inset:-60px;pointer-events:none;opacity:.30;mix-blend-mode:overlay;
+  background-repeat:repeat;background-size:128px 128px;
+  animation:mz-grain .55s steps(3,end) infinite;
+}
+@keyframes mz-grain{
+  0%{transform:translate3d(0,0,0);}
+  33%{transform:translate3d(-3%,2%,0);}
+  66%{transform:translate3d(2%,-3%,0);}
+  100%{transform:translate3d(0,0,0);}
+}
+#mz-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 74% 68% at 50% 48%,transparent 42%,rgba(0,0,0,.42) 78%,rgba(0,0,0,.88) 100%);
+}
+#mz-red{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  /* 收在畫面四周：整片泛紅會變成濾鏡，只在邊緣滲才像「血壓上升」 */
+  background:radial-gradient(ellipse 96% 90% at 50% 50%,
+    transparent 44%,
+    rgba(112,8,12,.30) 72%,
+    rgba(96,4,8,.72) 90%,
+    rgba(78,2,6,.92) 100%);
+  transition:opacity .35s linear;
+}
+#mz-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:#fff;}
+#mz-flash.on{animation:mz-flash .42s ease-out;}
+@keyframes mz-flash{0%{opacity:0;}8%{opacity:.92;}100%{opacity:0;}}
+
+/* ---------- HUD ---------- */
+#mz-hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;}
+#mz-hud.on{opacity:1;}
+
+#mz-top{
+  position:absolute;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:16px 20px;gap:12px;
+}
+.mz-chip{
+  display:flex;align-items:center;gap:9px;
+  padding:7px 13px;border-radius:2px;
+  background:rgba(8,9,10,.52);
+  border:1px solid rgba(190,180,160,.14);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.mz-k{
+  font-size:10px;letter-spacing:.28em;color:rgba(200,192,176,.62);
+  text-transform:uppercase;
+}
+.mz-v{font-size:15px;letter-spacing:.04em;color:#e6dcc6;font-variant-numeric:tabular-nums;}
+.mz-v b{font-weight:700;}
+.mz-v i{font-style:normal;opacity:.42;font-size:11px;}
+.mz-bar{
+  display:block;width:82px;height:5px;border-radius:1px;
+  background:rgba(255,255,255,.10);overflow:hidden;
+}
+.mz-bar i{
+  display:block;height:100%;width:100%;background:#c8b98c;
+  transition:width .25s linear,background .3s linear;
+}
+#mz-batt.low .mz-bar i{background:#c8503a;}
+#mz-batt.dead .mz-bar i{background:#5a2320;}
+
+#mz-cross{
+  position:absolute;left:50%;top:50%;width:16px;height:16px;
+  transform:translate(-50%,-50%);opacity:.34;transition:opacity .3s;
+}
+#mz-cross i{
+  position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;
+  border-radius:50%;background:#e8dfc8;box-shadow:0 0 6px rgba(0,0,0,.9);
+}
+
+#mz-sub{
+  position:absolute;left:50%;bottom:12%;transform:translateX(-50%);
+  max-width:min(74vw,640px);text-align:center;
+  font-size:14.5px;line-height:1.85;letter-spacing:.06em;
+  color:#cfc6b0;text-shadow:0 2px 10px rgba(0,0,0,.95);
+  opacity:0;transition:opacity .5s ease;
+}
+#mz-sub.on{opacity:1;}
+#mz-sub .q{display:block;font-size:12px;letter-spacing:.3em;color:rgba(180,170,150,.55);margin-bottom:6px;}
+
+#mz-bottom{
+  position:absolute;left:0;right:0;bottom:0;
+  display:flex;justify-content:center;gap:22px;
+  padding:14px;opacity:.30;font-size:11px;letter-spacing:.14em;
+}
+.mz-hint b{color:#e2d8c0;font-weight:600;}
+
+/* ---------- 全螢幕面板 ---------- */
+#mz-screen{
+  position:absolute;inset:0;display:none;place-items:center;
+  background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(6,7,8,.80),rgba(0,0,0,.96));
+  padding:24px;z-index:20;
+}
+#mz-screen.on{display:grid;}
+.mz-panel{
+  width:min(600px,92vw);text-align:center;
+  animation:mz-rise .7s cubic-bezier(.16,.84,.3,1) both;
+}
+@keyframes mz-rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+.mz-panel h1{
+  margin:0 0 6px;font-size:clamp(38px,7vw,66px);font-weight:800;
+  letter-spacing:.30em;text-indent:.30em;color:#efe6d2;
+  text-shadow:0 0 42px rgba(160,40,30,.30),0 3px 20px rgba(0,0,0,.9);
+}
+.mz-panel h1 span{
+  display:inline-block;margin-left:.12em;font-size:.34em;font-weight:400;
+  letter-spacing:.42em;color:rgba(190,120,100,.85);vertical-align:.5em;
+}
+.mz-sep{
+  width:74px;height:1px;margin:16px auto 22px;
+  background:linear-gradient(90deg,transparent,rgba(200,160,120,.5),transparent);
+}
+.mz-lead{
+  margin:0 0 22px;font-size:14.5px;line-height:2.05;letter-spacing:.05em;
+  color:rgba(206,197,178,.78);
+}
+.mz-how{
+  list-style:none;margin:0 0 26px;padding:0;
+  display:grid;gap:9px;font-size:13px;line-height:1.8;
+  color:rgba(196,188,170,.66);letter-spacing:.03em;
+}
+.mz-how b{color:#e8dcc0;font-weight:600;letter-spacing:.06em;}
+.mz-how li::before{
+  content:"";display:inline-block;width:4px;height:4px;margin-right:10px;
+  border:1px solid rgba(180,140,110,.55);vertical-align:.18em;
+}
+#mz-start{
+  appearance:none;border:1px solid rgba(200,170,130,.34);
+  background:rgba(24,18,14,.55);color:#f0e4cc;
+  padding:13px 42px;font-size:13.5px;letter-spacing:.34em;text-indent:.34em;
+  font-family:inherit;cursor:pointer;border-radius:1px;
+  transition:background .22s,border-color .22s,letter-spacing .32s,color .22s;
+}
+#mz-start:hover{
+  background:rgba(122,32,24,.42);border-color:rgba(224,140,116,.62);
+  letter-spacing:.42em;text-indent:.42em;color:#fff1e2;
+}
+#mz-start:active{transform:translateY(1px);}
+.mz-tip{
+  margin:20px 0 0;font-size:11px;letter-spacing:.20em;
+  color:rgba(160,152,138,.42);
+}
+
+/* 死亡 / 勝利 */
+.mz-panel.mz-end h1{letter-spacing:.22em;}
+.mz-panel.mz-death h1{color:#e0b6a8;text-shadow:0 0 46px rgba(150,20,16,.55);}
+.mz-panel.mz-win h1{color:#dfe6cf;text-shadow:0 0 46px rgba(120,150,110,.32);}
+.mz-stat{
+  display:flex;justify-content:center;gap:34px;margin:22px 0 28px;
+  font-size:11px;letter-spacing:.24em;color:rgba(170,162,146,.52);
+}
+.mz-stat b{
+  display:block;margin-top:7px;font-size:19px;letter-spacing:.06em;
+  color:#ddd2b8;font-variant-numeric:tabular-nums;
+}
+.mz-again{
+  appearance:none;border:1px solid rgba(200,170,130,.28);
+  background:transparent;color:rgba(232,220,196,.9);
+  padding:11px 34px;font-size:12.5px;letter-spacing:.30em;text-indent:.30em;
+  font-family:inherit;cursor:pointer;transition:all .22s;
+}
+.mz-again:hover{border-color:rgba(224,140,116,.6);background:rgba(122,32,24,.3);}
+
+/* ---------- 手機 ---------- */
+@media (max-width:620px){
+  .mz-how{font-size:12px;}
+  #mz-bottom{display:none;}
+  #mz-sub{bottom:8%;font-size:13px;}
+}
+@media (pointer:coarse){
+  #mz-bottom{display:none;}
+}
+
+/* ============================================================
+   千禧年層（Y2K）：CRT / VHS / 突臉 / 彈窗
+   ------------------------------------------------------------
+   2000 年前後的「怪」不是可愛，是 CRT 掃描線、VHS 時間碼、
+   撥號上網、Windows 98 彈窗、盜版光碟封面。
+   這一層全部壓在 3D 之上、選單之下，讓整局遊戲看起來像
+   一盤來源不明的錄影帶。
+   ============================================================ */
+
+/* 圖層順序：一道寫清楚，免得後面加元素又亂 */
+#mz-canvas   { z-index:0; }
+#mz-grain    { z-index:1; }
+#mz-vignette { z-index:2; }
+#mz-red      { z-index:3; }
+#mz-glitch   { z-index:4; }
+#mz-hud      { z-index:10; }
+#mz-osd      { z-index:11; }
+#mz-popup    { z-index:14; }
+#mz-face     { z-index:16; }
+/* CRT 掃描線壓在突臉與彈窗之上 ——
+   突臉也要是「同一段錄影帶」裡的東西，否則它看起來像一張貼紙。
+   選單在 20，不受影響。 */
+#mz-crt      { z-index:17; }
+#mz-flash    { z-index:18; }
+#mz-screen   { z-index:20; }
+
+/* ---------- CRT 掃描線 ---------- */
+#mz-crt{
+  position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(0,0,0,.52) 0 1px,
+      rgba(0,0,0,.08) 1px 2px,
+      transparent 2px 4px),
+    radial-gradient(ellipse 76% 72% at 50% 50%,transparent 52%,rgba(0,0,0,.62) 100%);
+  mix-blend-mode:multiply;
+}
+/* 緩慢下滾的一條亮帶：錄影帶追蹤不良 */
+#mz-crt::after{
+  content:"";position:absolute;left:0;right:0;height:16%;
+  background:linear-gradient(180deg,transparent,rgba(186,255,214,.055),rgba(255,255,255,.02),transparent);
+  animation:mz-track 8.6s linear infinite;
+}
+@keyframes mz-track{ from{top:-18%;} to{top:100%;} }
+/* 螢幕微微的垂直抖動，讓靜態畫面也有「在播」的感覺 */
+#mz-app{ animation:mz-vhold 5.4s steps(1,end) infinite; }
+@keyframes mz-vhold{
+  0%,96%{ transform:translateY(0); }
+  97%{ transform:translateY(.6px); }
+  98%{ transform:translateY(-.5px); }
+  100%{ transform:translateY(0); }
+}
+
+/* ---------- 撕裂 / 色散 ---------- */
+#mz-glitch{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255,0,50,.30) 0 1px, transparent 1px 3px,
+      rgba(0,190,255,.24) 3px 4px, transparent 4px 11px);
+  mix-blend-mode:screen;
+}
+#mz-glitch.on{ animation:mz-glitch .44s steps(2,end) 1; }
+@keyframes mz-glitch{
+  0%  { opacity:0;   transform:translateX(0); }
+  8%  { opacity:.95; transform:translateX(-11px) skewX(2.2deg); }
+  26% { opacity:.45; transform:translateX(9px)  skewX(-1.4deg); }
+  48% { opacity:.88; transform:translateX(-6px); }
+  72% { opacity:.30; transform:translateX(4px)  skewX(1deg); }
+  100%{ opacity:0;   transform:translateX(0); }
+}
+
+/* ---------- VHS OSD ---------- */
+#mz-osd{
+  position:absolute;right:20px;bottom:16px;pointer-events:none;
+  font-family:"Courier New",ui-monospace,monospace;font-size:13px;
+  letter-spacing:.16em;color:rgba(198,238,198,.46);
+  text-shadow:0 0 10px rgba(120,220,140,.30);
+  opacity:0;transition:opacity .8s ease;white-space:pre;
+}
+#mz-osd.on{ opacity:1; }
+#mz-osd .rec{
+  color:#c63a2a;margin-right:7px;
+  animation:mz-rec 1.7s steps(2,end) infinite;
+}
+@keyframes mz-rec{ 0%,48%{opacity:1;} 49%,100%{opacity:.12;} }
+#mz-osd .sp{ margin-left:9px;opacity:.55;font-size:11px; }
+
+/* ---------- 突臉 ---------- */
+#mz-face{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;opacity:0;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  filter:contrast(1.16) saturate(.72) brightness(1.02);
+  transform:scale(1.06);
+}
+#mz-face.on{ animation:mz-slam .36s steps(1,end) 1; }
+/* 0→4% 是 14ms，遠快於人類驚嚇反射的 100ms 潛伏期：
+   眼睛還沒來得及「看清楚」，杏仁核已經先跳了。 */
+@keyframes mz-slam{
+  0%  { opacity:0; transform:scale(1.22) translate(0,0); }
+  4%  { opacity:1; transform:scale(1.00) translate(0,0); }
+  30% { opacity:1; transform:scale(1.03) translate(-1.2%,.6%); }
+  58% { opacity:1; transform:scale(1.01) translate(1%,-.8%); }
+  74% { opacity:.92;transform:scale(1.05) translate(-.6%,1.2%); }
+  100%{ opacity:0; transform:scale(1.10) translate(0,0); }
+}
+
+/* ---------- Windows 98 彈窗 ---------- */
+#mz-popup{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.94);
+  width:min(360px,78vw);pointer-events:none;opacity:0;
+  background:#c0c0c0;
+  border:2px solid;
+  border-color:#ffffff #4a4a4a #4a4a4a #ffffff;
+  box-shadow:2px 2px 0 #000,0 0 60px rgba(0,0,0,.7);
+  font-family:"MS Sans Serif","Microsoft JhengHei",sans-serif;
+  color:#000;
+  transition:opacity .12s linear,transform .12s linear;
+}
+#mz-popup.on{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+#mz-popup .bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:3px 5px;background:linear-gradient(90deg,#0a246a,#a6caf0);
+  color:#fff;font-size:11.5px;letter-spacing:.04em;
+}
+#mz-popup .bar b{
+  width:15px;height:14px;line-height:13px;text-align:center;
+  background:#c0c0c0;color:#000;font-weight:700;font-size:11px;
+  border:1px solid;border-color:#fff #4a4a4a #4a4a4a #fff;
+}
+#mz-popup .body{ display:flex;gap:13px;padding:17px 15px 13px;align-items:flex-start; }
+#mz-popup .ico{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#ffe14d,#c9a400 62%,#7d6500);
+  color:#4a3a00;font-weight:900;font-size:21px;line-height:30px;text-align:center;
+  box-shadow:inset -1px -2px 0 rgba(0,0,0,.28);
+}
+#mz-popup p{ margin:0;font-size:12.5px;line-height:1.72; }
+#mz-popup .foot{ text-align:right;padding:0 14px 13px; }
+#mz-popup .btn{
+  display:inline-block;padding:3px 22px;font-size:12px;
+  background:#c0c0c0;border:1px solid;border-color:#fff #4a4a4a #4a4a4a #fff;
+  box-shadow:1px 1px 0 rgba(0,0,0,.35);
+}
+
+/* ---------- 手機 ---------- */
+@media (max-width:620px){
+  #mz-crt{ opacity:.5; }
+  #mz-osd{ display:none; }
+}
