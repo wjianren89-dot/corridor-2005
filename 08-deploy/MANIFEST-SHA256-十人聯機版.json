@@ -1,0 +1,371 @@
+{
+  "generatedAt": "2026-12-09T06:07:24.037Z",
+  "algorithm": "sha256",
+  "note": "《長廊 · 2005》十人聯機版交付；單機 maze.html 位元組未改動",
+  "tests": {
+    "server.cjs": "20/20",
+    "maze.cjs": "23/23",
+    "maze-y2k.cjs": "29/29",
+    "maze-net.cjs": "56/56",
+    "maze-online-view.cjs": "23/23"
+  },
+  "files": {
+    "02-source/build-maze-online.cjs": {
+      "bytes": 2746,
+      "sha256": "c8a668ebde3a6cb45f31ab8db577109cb56339197637249dd5300513dbf26394"
+    },
+    "02-source/game-maze-online.css": {
+      "bytes": 10554,
+      "sha256": "fed7791ee7592a8d0bd59f1ebfb350df5b48182362ae6486522d32b22cd3f11d"
+    },
+    "02-source/game-maze-online.js": {
+      "bytes": 43334,
+      "sha256": "7626b155123aff1888edc5c8eba9ce4a60c71286f8c033ca1c6000727f69597c"
+    },
+    "02-source/maze-online-hud.html": {
+      "bytes": 3085,
+      "sha256": "d59b0b07e0f81db6652e51b737ee5ba931fc881e43fe92c15d72f91d5e64c01f"
+    },
+    "02-source/maze-shared.js": {
+      "bytes": 29567,
+      "sha256": "496341795ba5ff41212b66d67cb9731cec9507b9e75819135432541527dcb29b"
+    },
+    "02-source/vendor-oss/Unknown-Hotel/LICENSE": {
+      "bytes": 1067,
+      "sha256": "4ab5188d146f6d87d1329a88ea71dfa5f6bbb9b3fb52282defe73b370eda651f"
+    },
+    "02-source/vendor-oss/Unknown-Hotel/README.md": {
+      "bytes": 14414,
+      "sha256": "675ffb3d0393a33d9e4bdce83cd3c862b25927ff4f0b678a09816d4450f3ba33"
+    },
+    "02-source/vendor-oss/Unknown-Hotel/server/index.js": {
+      "bytes": 76045,
+      "sha256": "f746254f87959d3fc0403e97941644e809501f9d4bbc0c58de06b8587327ee35"
+    },
+    "02-source/vendor-oss/Unknown-Hotel/src/entities/EntityManager.js": {
+      "bytes": 2667,
+      "sha256": "db99158a7c5fc537aa7bae9fc33aa2a71fbf6120b6bb7f777c6a3533b12f46f5"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/README.md": {
+      "bytes": 1136,
+      "sha256": "b5e7cf632ed792fed0d03c9545123e6529115c83a9a659f6f0b9ed8d909b2a56"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/index.html": {
+      "bytes": 11150,
+      "sha256": "79d54fd03b007469ed83eddf535e8d603bf4a7975a4799d133344522b0a30a2d"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/server.py": {
+      "bytes": 5878,
+      "sha256": "2ce5ebfb1257aa1fef9b0b1a1d6eccbf2715c8e47f15eafe599231fddc4a9070"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/src/fp_engine_flashlight.js": {
+      "bytes": 106180,
+      "sha256": "99eb6dfd7029b1e1ae59b991bfbd8f7f4814501e4115c984d3941c3f77807125"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/src/horror_entity_ai.js": {
+      "bytes": 139347,
+      "sha256": "9dd9286983358cb5968ac00bfcaadd6d06582af123ee0cba3d0087f81b14b53a"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/src/loop_logic_shaders.js": {
+      "bytes": 96207,
+      "sha256": "70ec28b085122ce714911289afe06e0b69ccd2632a1908472ea38cd49d1f58cf"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/src/main.js": {
+      "bytes": 23654,
+      "sha256": "9ab7bc7874c4a1f1bbe2cf7fa96bbaa18116b92886e593fe7ded084ec01277a1"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/src/pt_corridor_env.js": {
+      "bytes": 190348,
+      "sha256": "5dbe0d7621d405693fc255e267285220089c53739bc290359b33e09e3665b477"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/src/soundscape_audio.js": {
+      "bytes": 81254,
+      "sha256": "5db48279644154198a078b494e831b52fc9aecd037c6a502155bfb760d3cbd3a"
+    },
+    "02-source/vendor-oss/argon-games/the-corridor/styles.css": {
+      "bytes": 18770,
+      "sha256": "4abe04bf6c4d34e535a11e2c6da73b300fb0e941b04b0f139253e4343cd410d5"
+    },
+    "02-source/vendor-oss/fetch-oss.cjs": {
+      "bytes": 5802,
+      "sha256": "4de172527c15950414ab3d7e43f14891cbd6eb48a47eecf988a00731db411951"
+    },
+    "02-source/vendor-oss/fetch-report.json": {
+      "bytes": 3232,
+      "sha256": "38b3818141afca9e4b1cedb695b9d2ca753ce43297370ffef1c193610e9af78b"
+    },
+    "02-source/vendor-oss/pacify/LICENSE": {
+      "bytes": 1071,
+      "sha256": "f38228652702047480fdc0888657abfdeded1915af8610e9c7276fdc071742d5"
+    },
+    "02-source/vendor-oss/pacify/README.md": {
+      "bytes": 6197,
+      "sha256": "197621831bf294218c88b6edb6486c940af6b4d0420c440bfdf459e8a5aa56b4"
+    },
+    "02-source/vendor-oss/pacify/server/gameLoop.ts": {
+      "bytes": 6208,
+      "sha256": "5100e798be9af8dee94f592250f4ca98d7a6481586c069b3891e07b75a9e7ea8"
+    },
+    "02-source/vendor-oss/pacify/shared/movement.ts": {
+      "bytes": 4319,
+      "sha256": "934836ed85e4b3bb130bb8de5061bfc385c45e722eaac324d2e92aa328245974"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/LICENSE": {
+      "bytes": 1616,
+      "sha256": "b3b623ebf89a3893f50fbd121a834132227d250af43843a75004485519adf182"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/README.md": {
+      "bytes": 9187,
+      "sha256": "ef376915bab140a95dc0b85c907c413f03668bece6a424db01872c2e2e5171d0"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/bundle/snapshot-interpolation.js": {
+      "bytes": 6638,
+      "sha256": "489952da04bd58135117f5abe57b02eba6160cac2499dd2548f9ea55014b8a22"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/src/lerp.ts": {
+      "bytes": 1353,
+      "sha256": "b0e2542b725e885895e574f3c28368499ec67cb19a7c4e9f69558be44c9bc964"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/src/slerp.ts": {
+      "bytes": 1445,
+      "sha256": "f922b99b1dc6b1958c49a6db3265ff68fd01e45ee32c73ac4537d6ac69aa1c14"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/src/snapshot-interpolation.ts": {
+      "bytes": 7486,
+      "sha256": "9479adeaefcc68aa28376317126c813633a49964ea02076e723b34c37009bd96"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/src/types.ts": {
+      "bytes": 465,
+      "sha256": "c66466a05754c4599450e432638cef66a75fd945ca85bfbba344b59a46facfe2"
+    },
+    "02-source/vendor-oss/snapshot-interpolation/src/vault.ts": {
+      "bytes": 1971,
+      "sha256": "7b629752a68c4cb2eddc74421f3d69dd0f3f1d41052856775b85179a25b9e479"
+    },
+    "02-source/vendor/three.module.js": {
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    "03-tests/maze-net.cjs": {
+      "bytes": 19286,
+      "sha256": "b3872a4274aeebf889401b3dcb414db37859fc45fc43c6d361790b083a1600b3"
+    },
+    "03-tests/maze-online-view.cjs": {
+      "bytes": 10093,
+      "sha256": "0b646cc0f8d9580212dbd80becadd4efda0ce02cc14937d4e1f2a78820335c9e"
+    },
+    "04-docs/技術-聯機架構與開源篩選.md": {
+      "bytes": 38672,
+      "sha256": "afcc57893e4ab0f633aea18727f8b93743a38b5da4589a256469d750595769f6"
+    },
+    "04-docs/玩法侧-10人联机合作改造方案.md": {
+      "bytes": 27891,
+      "sha256": "f0ac9e42cd516363dd3abae2caa1d5b757a501cb0eabe299ce6de5fae539edea"
+    },
+    "04-docs/長廊2005_恐怖迷宮說明.md": {
+      "bytes": 14690,
+      "sha256": "feddeb21509590bd38b2aba6b0af3dc0ddcc97433001ca247982368f81b1a9e7"
+    },
+    "05-delivery/maze-online.html": {
+      "bytes": 1401199,
+      "sha256": "bffb53040b5fa6358523f5731eadef498632a4e9f507be60f97f28f4dd3c9b77"
+    },
+    "05-delivery/maze.html": {
+      "bytes": 1431253,
+      "sha256": "18577442172f81554f89de555e4ceeab9c1f77da5c8fb61911cfbdda47b6c8af"
+    },
+    "07-server/maze-net/maze-room.js": {
+      "bytes": 27092,
+      "sha256": "7f5f83c3f0700ff7ad8b2a410a16517aa3a56ecf47aebf0b0f788bf52821639c"
+    },
+    "07-server/maze-net/ws-mini.js": {
+      "bytes": 6249,
+      "sha256": "f74bb67abc6e0fa5c38a0f6219b0dac6f1f13f8a9f1cc7e00428ea8406ea6247"
+    },
+    "07-server/server.js": {
+      "bytes": 10170,
+      "sha256": "5663a7ee4576d6ba3b5bb8f36d5bee42ccb1f1c5ad8aeb177e22849a16258aff"
+    },
+    "08-deploy/02-source/build-maze-online.cjs": {
+      "bytes": 2746,
+      "sha256": "c8a668ebde3a6cb45f31ab8db577109cb56339197637249dd5300513dbf26394"
+    },
+    "08-deploy/02-source/game-maze-online.css": {
+      "bytes": 10554,
+      "sha256": "fed7791ee7592a8d0bd59f1ebfb350df5b48182362ae6486522d32b22cd3f11d"
+    },
+    "08-deploy/02-source/game-maze-online.js": {
+      "bytes": 43334,
+      "sha256": "7626b155123aff1888edc5c8eba9ce4a60c71286f8c033ca1c6000727f69597c"
+    },
+    "08-deploy/02-source/maze-online-hud.html": {
+      "bytes": 3085,
+      "sha256": "d59b0b07e0f81db6652e51b737ee5ba931fc881e43fe92c15d72f91d5e64c01f"
+    },
+    "08-deploy/02-source/maze-shared.js": {
+      "bytes": 29567,
+      "sha256": "496341795ba5ff41212b66d67cb9731cec9507b9e75819135432541527dcb29b"
+    },
+    "08-deploy/02-source/vendor-oss/Unknown-Hotel/LICENSE": {
+      "bytes": 1067,
+      "sha256": "4ab5188d146f6d87d1329a88ea71dfa5f6bbb9b3fb52282defe73b370eda651f"
+    },
+    "08-deploy/02-source/vendor-oss/Unknown-Hotel/README.md": {
+      "bytes": 14414,
+      "sha256": "675ffb3d0393a33d9e4bdce83cd3c862b25927ff4f0b678a09816d4450f3ba33"
+    },
+    "08-deploy/02-source/vendor-oss/Unknown-Hotel/server/index.js": {
+      "bytes": 76045,
+      "sha256": "f746254f87959d3fc0403e97941644e809501f9d4bbc0c58de06b8587327ee35"
+    },
+    "08-deploy/02-source/vendor-oss/Unknown-Hotel/src/entities/EntityManager.js": {
+      "bytes": 2667,
+      "sha256": "db99158a7c5fc537aa7bae9fc33aa2a71fbf6120b6bb7f777c6a3533b12f46f5"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/README.md": {
+      "bytes": 1136,
+      "sha256": "b5e7cf632ed792fed0d03c9545123e6529115c83a9a659f6f0b9ed8d909b2a56"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/index.html": {
+      "bytes": 11150,
+      "sha256": "79d54fd03b007469ed83eddf535e8d603bf4a7975a4799d133344522b0a30a2d"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/server.py": {
+      "bytes": 5878,
+      "sha256": "2ce5ebfb1257aa1fef9b0b1a1d6eccbf2715c8e47f15eafe599231fddc4a9070"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/src/fp_engine_flashlight.js": {
+      "bytes": 106180,
+      "sha256": "99eb6dfd7029b1e1ae59b991bfbd8f7f4814501e4115c984d3941c3f77807125"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/src/horror_entity_ai.js": {
+      "bytes": 139347,
+      "sha256": "9dd9286983358cb5968ac00bfcaadd6d06582af123ee0cba3d0087f81b14b53a"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/src/loop_logic_shaders.js": {
+      "bytes": 96207,
+      "sha256": "70ec28b085122ce714911289afe06e0b69ccd2632a1908472ea38cd49d1f58cf"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/src/main.js": {
+      "bytes": 23654,
+      "sha256": "9ab7bc7874c4a1f1bbe2cf7fa96bbaa18116b92886e593fe7ded084ec01277a1"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/src/pt_corridor_env.js": {
+      "bytes": 190348,
+      "sha256": "5dbe0d7621d405693fc255e267285220089c53739bc290359b33e09e3665b477"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/src/soundscape_audio.js": {
+      "bytes": 81254,
+      "sha256": "5db48279644154198a078b494e831b52fc9aecd037c6a502155bfb760d3cbd3a"
+    },
+    "08-deploy/02-source/vendor-oss/argon-games/the-corridor/styles.css": {
+      "bytes": 18770,
+      "sha256": "4abe04bf6c4d34e535a11e2c6da73b300fb0e941b04b0f139253e4343cd410d5"
+    },
+    "08-deploy/02-source/vendor-oss/fetch-oss.cjs": {
+      "bytes": 5802,
+      "sha256": "4de172527c15950414ab3d7e43f14891cbd6eb48a47eecf988a00731db411951"
+    },
+    "08-deploy/02-source/vendor-oss/fetch-report.json": {
+      "bytes": 3232,
+      "sha256": "38b3818141afca9e4b1cedb695b9d2ca753ce43297370ffef1c193610e9af78b"
+    },
+    "08-deploy/02-source/vendor-oss/pacify/LICENSE": {
+      "bytes": 1071,
+      "sha256": "f38228652702047480fdc0888657abfdeded1915af8610e9c7276fdc071742d5"
+    },
+    "08-deploy/02-source/vendor-oss/pacify/README.md": {
+      "bytes": 6197,
+      "sha256": "197621831bf294218c88b6edb6486c940af6b4d0420c440bfdf459e8a5aa56b4"
+    },
+    "08-deploy/02-source/vendor-oss/pacify/server/gameLoop.ts": {
+      "bytes": 6208,
+      "sha256": "5100e798be9af8dee94f592250f4ca98d7a6481586c069b3891e07b75a9e7ea8"
+    },
+    "08-deploy/02-source/vendor-oss/pacify/shared/movement.ts": {
+      "bytes": 4319,
+      "sha256": "934836ed85e4b3bb130bb8de5061bfc385c45e722eaac324d2e92aa328245974"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/LICENSE": {
+      "bytes": 1616,
+      "sha256": "b3b623ebf89a3893f50fbd121a834132227d250af43843a75004485519adf182"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/README.md": {
+      "bytes": 9187,
+      "sha256": "ef376915bab140a95dc0b85c907c413f03668bece6a424db01872c2e2e5171d0"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/bundle/snapshot-interpolation.js": {
+      "bytes": 6638,
+      "sha256": "489952da04bd58135117f5abe57b02eba6160cac2499dd2548f9ea55014b8a22"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/src/lerp.ts": {
+      "bytes": 1353,
+      "sha256": "b0e2542b725e885895e574f3c28368499ec67cb19a7c4e9f69558be44c9bc964"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/src/slerp.ts": {
+      "bytes": 1445,
+      "sha256": "f922b99b1dc6b1958c49a6db3265ff68fd01e45ee32c73ac4537d6ac69aa1c14"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/src/snapshot-interpolation.ts": {
+      "bytes": 7486,
+      "sha256": "9479adeaefcc68aa28376317126c813633a49964ea02076e723b34c37009bd96"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/src/types.ts": {
+      "bytes": 465,
+      "sha256": "c66466a05754c4599450e432638cef66a75fd945ca85bfbba344b59a46facfe2"
+    },
+    "08-deploy/02-source/vendor-oss/snapshot-interpolation/src/vault.ts": {
+      "bytes": 1971,
+      "sha256": "7b629752a68c4cb2eddc74421f3d69dd0f3f1d41052856775b85179a25b9e479"
+    },
+    "08-deploy/02-source/vendor/three.module.js": {
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    "08-deploy/03-tests/maze-net.cjs": {
+      "bytes": 19286,
+      "sha256": "b3872a4274aeebf889401b3dcb414db37859fc45fc43c6d361790b083a1600b3"
+    },
+    "08-deploy/03-tests/maze-online-view.cjs": {
+      "bytes": 10093,
+      "sha256": "0b646cc0f8d9580212dbd80becadd4efda0ce02cc14937d4e1f2a78820335c9e"
+    },
+    "08-deploy/04-docs/技術-聯機架構與開源篩選.md": {
+      "bytes": 38672,
+      "sha256": "afcc57893e4ab0f633aea18727f8b93743a38b5da4589a256469d750595769f6"
+    },
+    "08-deploy/04-docs/玩法侧-10人联机合作改造方案.md": {
+      "bytes": 27891,
+      "sha256": "f0ac9e42cd516363dd3abae2caa1d5b757a501cb0eabe299ce6de5fae539edea"
+    },
+    "08-deploy/05-delivery/maze-online.html": {
+      "bytes": 1401199,
+      "sha256": "bffb53040b5fa6358523f5731eadef498632a4e9f507be60f97f28f4dd3c9b77"
+    },
+    "08-deploy/05-delivery/maze.html": {
+      "bytes": 1431253,
+      "sha256": "18577442172f81554f89de555e4ceeab9c1f77da5c8fb61911cfbdda47b6c8af"
+    },
+    "08-deploy/07-server/maze-net/maze-room.js": {
+      "bytes": 27092,
+      "sha256": "7f5f83c3f0700ff7ad8b2a410a16517aa3a56ecf47aebf0b0f788bf52821639c"
+    },
+    "08-deploy/07-server/maze-net/ws-mini.js": {
+      "bytes": 6249,
+      "sha256": "f74bb67abc6e0fa5c38a0f6219b0dac6f1f13f8a9f1cc7e00428ea8406ea6247"
+    },
+    "08-deploy/07-server/server.js": {
+      "bytes": 10170,
+      "sha256": "5663a7ee4576d6ba3b5bb8f36d5bee42ccb1f1c5ad8aeb177e22849a16258aff"
+    },
+    "08-deploy/README.md": {
+      "bytes": 29350,
+      "sha256": "20526a1a7b90ea98439ba572c2c0add69ca19c2f4c75982891b3a680b08a70bd"
+    },
+    "README.md": {
+      "bytes": 31485,
+      "sha256": "901859684c1b5ee007b048e6a6795d714d2957e3e5b6d743f0120c9739bfb3af"
+    }
+  },
+  "totalBytes": 10477483
+}
