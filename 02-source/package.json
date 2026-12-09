@@ -1,0 +1,14 @@
+{
+  "name": "jingju-studio",
+  "version": "1.3.0",
+  "private": true,
+  "description": "三维家居软装交互展示界面",
+  "scripts": {
+    "build": "node build.cjs",
+    "build:game": "node build-game.cjs",
+    "build:preview": "node build-game.cjs && node build-style-preview.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
