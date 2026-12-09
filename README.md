@@ -259,6 +259,15 @@ node 03-tests/maze.cjs              # 23 / 23
 node 03-tests/maze-y2k.cjs          # 29 / 29
 node 03-tests/maze-net.cjs          # 56 / 56（真实 WebSocket，含 2 人 / 10 人房）
 node 03-tests/maze-online-view.cjs  # 23 / 23（Playwright + Edge 实测 WebGL）
+node 03-tests/maze-mouselook.cjs    # 18 / 18（鼠标视角：Pointer Lock + 拖拽兜底双路径）
 ```
+
+### 鼠标视角（2026-12-09 追加）
+
+两版都支持两条转视角路径，任一环境下鼠标都能用：
+1. **Pointer Lock 主路径**：点击画面锁定鼠标后直接移动（headless 实测可用）。
+2. **拖拽兜底**：锁定失败（`file://`／iframe／浏览器策略拒绝）时，**按住左键拖动画面**即可转视角——`mousemove` 不再硬性要求 `pointerLockElement`。单机版同时修正了「从未锁定成功却按 Esc/失焦就误暂停」的问题（只有锁定成功后释放才暂停）。两版 HUD 均补上提示。
+
+`maze-mouselook.cjs` 用 Playwright 真实鼠标事件分别验证两条路径：注入脚本强制 `requestPointerLock` 失败以覆盖兜底场景，断言 yaw/pitch 变化量、方向（右拖 yaw 减／下拖 pitch 减）、相机跟随、锁定失败不误暂停、全程零 JS 例外。
 
 `maze-online-view.cjs` 会输出 4 张截图到 `D:/42629/jingju-maze/online-*.png`（大厅／走廊／红廊／突脸），并校验：WebGL 真的在画、体积光锥 opacity、固定 3 盏灯、两端同种子、两端快照一致、房主唯一性、开局无秒杀、flash 权威、LOOP 03 分级与时间码、8m 气泡距离衰减、6 片照片、突脸、全程零 JS 例外。
