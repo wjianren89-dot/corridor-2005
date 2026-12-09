@@ -1,0 +1,173 @@
+/* 《長廊 · 2005》聯機版 — 35mm VHS 分層後處理（參數借 The Corridor 的 PRESET_POST_GRADING） */
+:root{
+  --grain:.035; --scan:.025; --vig:.64; --ab:.0020; --red:.0;
+  --tint-r:1.01; --tint-g:.98; --tint-b:.93; --exposure:1.08;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#030405;overflow:hidden;
+  font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;color:#e8e2d6;
+  user-select:none;-webkit-user-select:none}
+#mz-app{position:fixed;inset:0;background:#030405;overflow:hidden;
+  filter:brightness(var(--exposure))}
+#mz-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+
+/* 35mm 底片顆粒：小 canvas 放大，image-rendering 保持硬邊 */
+#mz-grain{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+  opacity:var(--grain);image-rendering:pixelated;mix-blend-mode:screen}
+
+/* VHS 掃描線 + 下滾亮帶 */
+#mz-scan{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.30) 0 1px,rgba(0,0,0,0) 1px 3px);
+  opacity:var(--scan);mix-blend-mode:multiply}
+#mz-scan::after{content:'';position:absolute;left:0;right:0;height:14%;
+  background:linear-gradient(180deg,transparent,rgba(220,235,225,.10),transparent);
+  animation:mz-track 8.6s linear infinite}
+@keyframes mz-track{0%{top:-16%}100%{top:110%}}
+
+/* 28mm 徑向色差：兩層偏移的紅／青影，透明度由 loop 分級控制 */
+#mz-chroma{position:absolute;inset:0;z-index:3;pointer-events:none;
+  opacity:calc(var(--ab) * 150);mix-blend-mode:screen;
+  background:linear-gradient(90deg,rgba(255,40,20,.55),transparent 12%,transparent 88%,rgba(20,120,255,.55));
+  transform:translateX(calc(var(--ab) * 900px))}
+
+#mz-vignette{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(ellipse 96% 90% at 50% 50%,transparent 30%,rgba(0,0,0,.55) 72%,#000 100%);
+  opacity:var(--vig)}
+#mz-red{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:var(--red);
+  background:radial-gradient(ellipse 96% 90% at 50% 50%,rgba(122,10,8,.18),rgba(96,4,4,.72) 78%,#1a0000 100%);
+  mix-blend-mode:screen}
+#mz-glitch{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(180,220,200,.09) 6px 8px)}
+#mz-glitch.on{animation:mz-gl .18s steps(2) 3}
+@keyframes mz-gl{0%{opacity:.7;transform:translateY(-3px) skewX(1.2deg)}50%{opacity:.25;transform:translateY(4px) skewX(-1deg)}100%{opacity:0}}
+
+/* CRT 掃描線壓在最上層（突臉也要被它壓住） */
+#mz-crt{position:absolute;inset:0;z-index:17;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px);
+  mix-blend-mode:multiply;opacity:.55}
+#mz-crt::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 55%,rgba(0,0,0,.5) 100%)}
+
+/* ---- HUD ---- */
+#mz-hud{position:absolute;left:18px;bottom:18px;z-index:10;pointer-events:none;
+  font-size:12px;letter-spacing:.08em;text-shadow:0 1px 3px #000;min-width:260px}
+.mz-bar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mz-bar label{width:30px;color:#9a9b92}
+.mz-track{width:150px;height:7px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
+.mz-track i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#8a7a4e,#e8d9a6);transition:width .18s}
+.mz-sane i{background:linear-gradient(90deg,#4a6a52,#9ec8a4);width:100%}
+.mz-bar b{font-weight:500;color:#cfc9ba;min-width:34px}
+.mz-role{display:flex;gap:12px;margin-top:8px;color:#c8a86e;font-size:11px}
+.mz-role span{border:1px solid rgba(200,168,110,.35);padding:2px 7px;background:rgba(0,0,0,.4)}
+#mz-status{margin-top:9px;color:#d8674e;font-size:12px;min-height:18px;letter-spacing:.1em}
+
+#mz-osd{position:absolute;right:18px;top:14px;z-index:11;pointer-events:none;text-align:right;
+  font:11px/1.7 'Courier New',monospace;color:rgba(215,235,220,.72);letter-spacing:.14em;
+  text-shadow:0 0 6px rgba(120,220,150,.5)}
+#mz-osd span{display:block}
+#mz-rec{color:#e05a44;animation:mz-blink 1.1s steps(2) infinite}
+@keyframes mz-blink{50%{opacity:.25}}
+
+/* ---- 撕碎照片 ---- */
+#mz-photos{position:absolute;right:18px;bottom:18px;z-index:10;pointer-events:none;
+  width:214px;padding:9px 11px;background:rgba(6,8,8,.72);border:1px solid rgba(210,200,170,.20)}
+.mz-ph-title{font-size:11px;letter-spacing:.14em;color:#c9c1a9;margin-bottom:8px;display:flex;justify-content:space-between}
+#mz-ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mz-ph{height:40px;background:#141512;border:1px dashed rgba(210,200,170,.22);
+  display:flex;align-items:center;justify-content:center;font-size:9px;color:#55584f;
+  text-align:center;line-height:1.2;padding:2px;overflow:hidden}
+.mz-ph.got{background:linear-gradient(135deg,#3a352a,#171810);border:1px solid rgba(220,205,165,.55);
+  color:#d8ccac;box-shadow:0 0 10px rgba(220,200,150,.18) inset}
+.mz-ph.mate{outline:1px solid #7fe08a}
+
+/* ---- 預設喊話 ---- */
+#mz-shouts{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:10;
+  display:flex;gap:5px;pointer-events:none}
+#mz-shouts span{font-size:11px;padding:4px 8px;background:rgba(8,10,10,.7);
+  border:1px solid rgba(210,200,170,.18);color:#a49d8b}
+#mz-bubbles{position:absolute;inset:0;z-index:12;pointer-events:none}
+.mz-bubble{position:absolute;transform:translate(-50%,-100%);padding:5px 10px;
+  background:rgba(10,14,12,.86);border:1px solid rgba(127,224,138,.5);color:#bfe8c4;
+  font-size:12px;white-space:nowrap;box-shadow:0 0 14px rgba(0,0,0,.7)}
+.mz-bubble b{color:#7fe08a;margin-right:6px;font-weight:600}
+
+/* ---- 線索 ---- */
+#mz-clue{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:14;
+  max-width:540px;padding:14px 20px;background:rgba(8,10,9,.90);
+  border-left:3px solid #c8a86e;color:#ded4bb;font-size:14px;line-height:1.8;
+  letter-spacing:.06em;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}
+#mz-clue.on{opacity:1}
+#mz-clue.fake{border-left-color:#b8432c;color:#e6b6a8}
+
+/* ---- Win98 假出口彈窗 ---- */
+#mz-popup{position:absolute;z-index:14;display:none;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:340px;background:#c0c0c0;color:#000;font:12px/1.5 'MS Sans Serif',Tahoma,sans-serif;
+  border:2px solid;border-color:#fff #4a4a4a #4a4a4a #fff;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+#mz-popup .t{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:3px 6px;
+  display:flex;justify-content:space-between;font-weight:700}
+#mz-popup .b{padding:20px 18px;text-align:center}
+#mz-popup .b button{padding:4px 18px;margin-top:14px;font:12px 'MS Sans Serif',sans-serif}
+
+/* ---- 突臉 ---- */
+#mz-face{position:absolute;inset:0;z-index:16;display:none;pointer-events:none;
+  align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#mz-face canvas{width:min(92vw,1100px);height:auto;image-rendering:pixelated;
+  filter:contrast(1.35) saturate(.5)}
+#mz-face.on{display:flex;animation:mz-slam .34s steps(4) forwards}
+@keyframes mz-slam{
+  0%{transform:scale(.72);opacity:0}
+  12%{transform:scale(1.12);opacity:1}
+  30%{transform:scale(1.02) translate(4px,-2px)}
+  55%{transform:scale(1.08) translate(-3px,3px)}
+  78%{transform:scale(1.0);opacity:1}
+  100%{transform:scale(1.04);opacity:0}}
+
+/* ---- 大廳 / 結算 ---- */
+#mz-screen{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 40%,rgba(16,18,17,.94),#020303 78%);
+  overflow:auto;padding:24px}
+#mz-screen.hide{display:none}
+.mz-sheet{position:relative;width:min(720px,94vw);padding:34px 40px 26px;border:1px solid rgba(200,168,110,.28);
+  background:linear-gradient(160deg,rgba(14,16,15,.92),rgba(6,7,7,.96));
+  box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6) inset}
+#mz-endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,rgba(10,12,11,.97),rgba(4,5,5,.99));border:1px solid rgba(200,168,110,.28)}
+#mz-endcard .mz-kicker{position:absolute;top:22px}
+.mz-kicker{font:10px/1.4 'Courier New',monospace;letter-spacing:.28em;color:#7d8c7a}
+.mz-sheet h1{margin:12px 0 2px;font-size:clamp(38px,7vw,66px);font-weight:300;letter-spacing:.16em;
+  color:#efe6d2;text-shadow:0 0 30px rgba(200,168,110,.28)}
+.mz-sheet h1 em{font-style:normal;color:#a8442e}
+.mz-sub{margin-bottom:26px;font-size:13px;letter-spacing:.14em;color:#a49d8b}
+.mz-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.mz-row label{font-size:11px;letter-spacing:.14em;color:#8b8b7e;width:52px}
+.mz-row input{flex:1;min-width:120px;background:rgba(0,0,0,.5);border:1px solid rgba(200,190,160,.28);
+  color:#e6dcc4;padding:9px 11px;font-size:13px;letter-spacing:.1em;outline:none}
+.mz-row input:focus{border-color:#c8a86e}
+.mz-btns{gap:8px}
+.mz-btns button,.mz-start{background:transparent;border:1px solid rgba(200,168,110,.45);
+  color:#d8c9a6;padding:9px 16px;font-size:12px;letter-spacing:.12em;cursor:pointer;transition:.18s}
+.mz-btns button:hover,.mz-start:hover:not(:disabled){background:rgba(200,168,110,.14);border-color:#c8a86e}
+.mz-start{width:100%;margin-top:16px;padding:12px;background:rgba(122,26,20,.22);
+  border-color:rgba(214,150,120,.6);color:#f0dfc2;font-size:13px}
+.mz-start:disabled{opacity:.38;cursor:not-allowed}
+.mz-players{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px;min-height:28px}
+.mz-players span{font-size:11px;padding:4px 9px;border:1px solid rgba(127,224,138,.32);
+  color:#a9d8b2;background:rgba(10,20,12,.5)}
+.mz-hint{margin-top:10px;font-size:12px;color:#c98a6c;min-height:18px}
+.mz-keys{margin-top:22px;padding-top:16px;border-top:1px solid rgba(200,190,160,.14);
+  font-size:11.5px;line-height:2;color:#9b9789}
+.mz-keys b{color:#cbb98e;font-weight:600}
+.mz-notes{margin-top:14px;font-size:11.5px;line-height:1.95;color:#7f8a80}
+.mz-notes b{color:#b8a884}
+.mz-foot{margin-top:20px;font:10px 'Courier New',monospace;letter-spacing:.12em;color:#4e574e}
+.mz-end{text-align:center;font-size:15px;line-height:2;color:#d8cbb0;padding:24px 0}
+.mz-end h2{font-size:32px;font-weight:300;letter-spacing:.2em;margin:0 0 6px}
+.mz-end.lose h2{color:#b8432c}
+
+@media (max-width:560px){
+  .mz-sheet{padding:24px 20px}
+  #mz-photos{width:160px;right:10px;bottom:10px}
+  #mz-hud{left:10px;bottom:10px;min-width:200px}
+  .mz-track{width:100px}
+  #mz-shouts{display:none}
+}
