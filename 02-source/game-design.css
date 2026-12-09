@@ -1,0 +1,258 @@
+/* ==========================================================================
+   境居任務所 · 設計層 (Design Layer)
+   依 Hallmark / Taste Skill / UI-UX Pro Max / Jakub's Skills 的規則重組外殼：
+   - 反 AI 味：去掉全大寫拉字距的 eyebrow，改真實署名；不堆積彩色詞；不空框架
+   - 排版：雙行 Grid、等距左右邊緣、清楚的資訊層級與間距節奏
+   - 動效：入場一次、克制微交互、一套緩動曲線、尊重 prefers-reduced-motion
+   - 無障礙：focus-visible、對比度、可見且可點的按鈕
+   只覆蓋遊戲側外殼，不改動原有編輯器四檔、任何按鈕 id 與事件綁定。
+   ========================================================================== */
+body.game-mode{
+  --ds-ink:#edf4ec;
+  --ds-ink-dim:#adc2b0;
+  --ds-ink-faint:#849c8a;
+  --ds-gold:#f2dcaa;
+  --ds-gold-ink:#243028;
+  --ds-line:rgba(170,206,178,.20);
+  --ds-line-hi:rgba(198,228,202,.46);
+  --ds-ease:cubic-bezier(.22,.61,.36,1);
+  --ds-radius:10px;
+}
+
+/* ---------- HUD：雙行 Grid，告別按鈕豎排 ---------- */
+body.game-mode .game-hud{
+  display:grid;
+  grid-template-columns:minmax(215px,1fr) auto auto;
+  grid-template-areas:'dsBrand dsMetrics dsPrimary' 'dsTools dsTools dsTools';
+  align-items:center;
+  gap:12px 22px;
+  padding:13px 24px 12px;
+  background:linear-gradient(180deg,rgba(17,34,28,.97),rgba(22,42,35,.94));
+  border-bottom:1px solid var(--ds-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 26px rgba(0,0,0,.22);
+  animation:dsHudIn .45s var(--ds-ease) both;
+}
+@keyframes dsHudIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+body.game-mode .game-hud .quest-heading{grid-area:dsBrand;min-width:0}
+body.game-mode .game-hud .game-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:10px;letter-spacing:.06em;color:var(--ds-ink-dim);text-transform:none;
+}
+body.game-mode .game-hud .game-eyebrow::before{
+  content:'';width:6px;height:6px;border-radius:50%;flex:none;
+  background:#93e0ab;box-shadow:0 0 0 4px rgba(147,224,171,.14);
+  animation:dsPulse 2.8s var(--ds-ease) infinite;
+}
+@keyframes dsPulse{0%,100%{box-shadow:0 0 0 4px rgba(147,224,171,.14)}50%{box-shadow:0 0 0 8px rgba(147,224,171,.03)}}
+body.game-mode .game-hud .quest-heading h1{margin:5px 0 3px;letter-spacing:.02em;font-weight:600}
+body.game-mode .game-hud .quest-heading p{color:var(--ds-ink-dim)}
+
+body.game-mode .game-hud .game-metrics{grid-area:dsMetrics;gap:26px;justify-content:flex-end}
+body.game-mode .game-hud .game-metrics>div{min-width:82px;text-align:right}
+body.game-mode .game-hud .game-metrics span{font-size:10px;letter-spacing:.04em;color:var(--ds-ink-faint);margin-bottom:5px}
+body.game-mode .game-hud .game-metrics strong{font-size:19px;color:var(--ds-gold);font-weight:600;font-variant-numeric:tabular-nums}
+body.game-mode .game-hud .game-metrics .low{color:#ffb9ad}
+
+body.game-mode .game-hud .ds-primary{grid-area:dsPrimary;display:flex;gap:8px;align-items:center}
+body.game-mode .game-hud .ds-tools{
+  grid-area:dsTools;display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+  padding-top:11px;border-top:1px solid var(--ds-line);
+}
+body.game-mode .game-hud .ds-tools::before{
+  content:'工作室工具';flex:none;font-size:10px;color:var(--ds-ink-faint);padding-right:5px;
+}
+
+/* ---------- 按鈕：兩級層次、統一半徑與緩動 ---------- */
+body.game-mode .game-hud button{
+  white-space:nowrap;border-radius:8px;font-size:11.5px;padding:9px 12px;
+  transition:transform .18s var(--ds-ease),background .18s var(--ds-ease),
+             box-shadow .18s var(--ds-ease),border-color .18s var(--ds-ease),color .18s var(--ds-ease);
+}
+body.game-mode .game-hud .ds-tools button{
+  background:rgba(255,255,255,.045);border:1px solid var(--ds-line);color:var(--ds-ink-dim);
+}
+body.game-mode .game-hud .ds-tools button:hover{
+  background:rgba(255,255,255,.12);border-color:var(--ds-line-hi);color:var(--ds-ink);
+  transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,.20);
+}
+body.game-mode .game-hud .ds-tools button:active{transform:translateY(0) scale(.98)}
+body.game-mode .game-hud .ds-tools button[aria-pressed=true],
+body.game-mode .game-hud .ds-tools button.is-on{
+  background:rgba(242,220,170,.14);border-color:rgba(242,220,170,.55);color:var(--ds-gold);
+}
+body.game-mode .game-hud .ds-primary button{
+  background:rgba(255,255,255,.06);border:1px solid var(--ds-line);color:var(--ds-ink);
+}
+body.game-mode .game-hud .ds-primary button:hover{
+  background:rgba(255,255,255,.13);border-color:var(--ds-line-hi);transform:translateY(-1px);
+}
+body.game-mode .game-hud .ds-primary button.quest-primary{
+  background:var(--ds-gold);border-color:var(--ds-gold);color:var(--ds-gold-ink);font-weight:650;
+  box-shadow:0 3px 14px rgba(242,220,170,.22);
+}
+body.game-mode .game-hud .ds-primary button.quest-primary:hover{
+  background:#fff2cf;transform:translateY(-1px);box-shadow:0 6px 20px rgba(242,220,170,.30);
+}
+
+/* ---------- 面板與提示：單次入場、克制動效 ---------- */
+body.game-mode #questPanel,
+body.game-mode #questInteractions{animation:dsRise .5s var(--ds-ease) both}
+@keyframes dsRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.game-mode dialog[open]{animation:dsDialogIn .3s var(--ds-ease) both}
+@keyframes dsDialogIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+
+body.game-mode #questNotice{
+  background:rgba(24,44,36,.97);color:var(--ds-ink);
+  border:1px solid var(--ds-line-hi);border-radius:var(--ds-radius);
+  box-shadow:0 14px 44px rgba(0,0,0,.38);font-size:12.5px;
+  transition:opacity .22s var(--ds-ease),transform .28s var(--ds-ease);
+}
+body.game-mode #questNotice.visible{transform:translateX(-50%) translateY(0)}
+
+/* ---------- 無障礙 ---------- */
+body.game-mode button:focus-visible,
+body.game-mode input:focus-visible,
+body.game-mode select:focus-visible,
+body.game-mode a:focus-visible{outline:2px solid var(--ds-gold);outline-offset:2px}
+body.game-mode button{cursor:pointer}
+
+/* ---------- 響應式 ---------- */
+@media(max-width:1200px){
+  body.game-mode .game-hud{grid-template-columns:minmax(175px,1fr) auto auto;gap:9px 14px;padding:11px 16px}
+  body.game-mode .game-hud .game-metrics{gap:15px}
+  body.game-mode .game-hud .game-metrics>div{min-width:68px}
+  body.game-mode .game-hud .game-metrics strong{font-size:17px}
+}
+@media(max-width:900px){
+  body.game-mode .game-hud{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:'dsBrand dsPrimary' 'dsMetrics dsMetrics' 'dsTools dsTools';
+    gap:9px 12px;
+  }
+  body.game-mode .game-hud .game-metrics{justify-content:flex-start;gap:22px}
+  body.game-mode .game-hud .game-metrics>div{text-align:left}
+}
+@media(max-width:720px){
+  body.game-mode .game-hud{
+    grid-template-columns:1fr;
+    grid-template-areas:'dsBrand' 'dsMetrics' 'dsPrimary' 'dsTools';
+    gap:8px;padding:10px 12px;
+  }
+  body.game-mode .game-hud .ds-primary button{flex:1}
+  body.game-mode .game-hud .ds-tools{
+    flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;-webkit-overflow-scrolling:touch;
+  }
+  body.game-mode .game-hud .ds-tools button{flex:none}
+}
+
+/* ---------- 尊重減少動效 ---------- */
+@media(prefers-reduced-motion:reduce){
+  body.game-mode *,body.game-mode *::before,body.game-mode *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}
+
+/* ==========================================================================
+   面板與對話：延續反 AI 味與排版節奏（覆蓋基礎模板的追蹤大寫標籤）
+   ========================================================================== */
+/* 左側目錄 / 右側面板 / 舞台標題的英文 eyebrow 收斂為真實小標 */
+body.game-mode .catalog .eyebrow,
+body.game-mode .stage-title .eyebrow,
+body.game-mode .inspector-head>span,
+body.game-mode .jt-eyebrow{
+  font-size:9px;letter-spacing:.10em;font-weight:500;text-transform:none;
+  color:var(--ds-ink-faint);
+}
+/* 右側面板標題陪伴文字改為中文語氣 */
+body.game-mode .inspector-head>span{opacity:.9}
+/* 委託板對話：標題不拉字距、卡片節奏統一 */
+body.game-mode #questDialog h2{letter-spacing:.01em;font-weight:600}
+body.game-mode .quest-card{transition:transform .2s var(--ds-ease),box-shadow .2s var(--ds-ease),border-color .2s var(--ds-ease)}
+body.game-mode .quest-card:not(.locked):hover{
+  transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.28);border-color:var(--ds-line-hi);
+}
+body.game-mode .quest-steps span{
+  border-bottom:1px solid rgba(242,220,170,.35);padding-bottom:6px;letter-spacing:.02em;
+}
+/* 家具卡片：克制的懸停抬升與焦點 */
+body.game-mode .furniture-card{transition:transform .18s var(--ds-ease),box-shadow .18s var(--ds-ease)}
+body.game-mode .furniture-card:hover{transform:translateY(-2px)}
+
+/* ==========================================================================
+   對比度修正：千禧／珍珠風格把面板底色改成近白，文字仍是深色主題的淺色
+   → 實測「委託需求」標題只有 1.25:1、需求列表 1.53:1，幾乎不可讀。
+   解法：面板底色統一回到與 HUD 同一套深色玻璃，淺色文字因此重新成立。
+   ========================================================================== */
+body.game-mode #questPanel,
+body.game-mode #questInteractions,
+body.game-mode[data-style="aero"] #questInteractions,
+body.game-mode[data-style="pearl"] #questInteractions{
+  background:linear-gradient(180deg,rgba(23,42,35,.94),rgba(16,31,26,.97));
+  border:1px solid var(--ds-line);
+  border-radius:var(--ds-radius);
+  color:var(--ds-ink);
+  box-shadow:0 10px 28px rgba(0,0,0,.26);
+  backdrop-filter:blur(12px);
+}
+/* 面板內的淺色文字按新底色重新校準（皆 ≥ 5.5:1） */
+body.game-mode #questPanel .quest-panel-heading,
+body.game-mode #questInteractions .quest-panel-heading{color:var(--ds-gold)}
+body.game-mode #questPanel .quest-panel-heading b,
+body.game-mode #questInteractions .quest-panel-heading b{color:#c3e6c8}
+body.game-mode #questBrief{color:#cfdccd}
+body.game-mode #questTasks li{color:#dde8db}
+body.game-mode #questTasks li>span{color:#9db09f}
+body.game-mode #questTasks small{color:#a6bda3}
+body.game-mode #questStyle{color:#ecd8a4}
+body.game-mode #questCollision{color:#d3e8d2;background:rgba(43,69,53,.72)}
+body.game-mode #questCollision.warning{color:#ffc9b3;background:rgba(87,67,55,.86)}
+/* 小字級別補到 AA：原 #9eafa0 在深底為 5.5:1，仍偏弱，提亮一階 */
+body.game-mode #questPanel .quest-small,
+body.game-mode #questInteractions .quest-small{color:#adc0ae!important}
+/* 物件互動列表沿用小字，同步補對比 */
+body.game-mode #interactionList button{color:#dbe7d9;border-color:var(--ds-line)}
+body.game-mode #interactionList button:hover{color:var(--ds-ink);border-color:var(--ds-line-hi)}
+
+/* ==========================================================================
+   舞台浮層小字：沿用淺色編輯器配色（#7e857b / #7d847c），
+   疊在深色 3D 場景上實測只有 3.1–4.05:1。改為淺色並加一點陰影撐開底圖。
+   ========================================================================== */
+body.game-mode .stage-header .scene-crumb,
+body.game-mode .stage-header .scene-crumb span,
+body.game-mode .stage-header .scene-crumb strong{color:#d6e3d5;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+body.game-mode .stage-header .scene-crumb b{color:#93a896}
+body.game-mode .stage-header .room-size{color:#cfdccd;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+body.game-mode .stage-header .room-size span{color:#bccdbe;border-left-color:rgba(255,255,255,.30)}
+body.game-mode .bottom-hint{color:#c3d2c4;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+body.game-mode .tool-dock button span{color:#dfeadd}
+body.game-mode .subtext{color:#bacbbc}
+
+/* 畫布浮層小字直接壓在 3D 場景上，遇到明亮地面／天空仍有 3.4:1 的情況。
+   改為加一層深色半透明底襯，讓對比不再取決於背後的畫面內容。 */
+body.game-mode .stage-header .scene-crumb{
+  padding:5px 12px;border-radius:999px;
+  background:rgba(11,21,17,.58);border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(8px);
+}
+body.game-mode .stage-header .room-size{
+  padding:5px 11px;border-radius:999px;
+  background:rgba(11,21,17,.58);border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(8px);
+}
+body.game-mode .bottom-hint{
+  left:50%;right:auto;width:auto;transform:translateX(-50%);
+  padding:6px 14px;border-radius:999px;
+  background:rgba(11,21,17,.62);border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(8px);
+}
+body.game-mode .tool-dock{background:rgba(11,21,17,.55);border-radius:10px;backdrop-filter:blur(8px)}
+body.game-mode .bottom-hint{
+  white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;
+}
+@media(max-width:720px){
+  body.game-mode .bottom-hint{font-size:9px;padding:5px 11px}
+  body.game-mode .stage-header .scene-crumb{font-size:9px;padding:4px 9px}
+  body.game-mode .stage-header .room-size{font-size:9px;padding:4px 9px}
+}
