@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-09T02:57:41.929Z",
+  "algorithm": "sha256",
+  "files": {
+    "05-delivery/maze.html": {
+      "bytes": 1387052,
+      "sha256": "aa4aa6df6fb6d51626f51fb22352ba2ba8a0f6357a1c0bdc24d4cf4051bba87c"
+    },
+    "02-source/game-maze.js": {
+      "bytes": 64616,
+      "sha256": "9a2c35b31e13240219ded93e1b92ff5110baf40fabc4c7c38957fa60dcb50a58"
+    },
+    "02-source/game-maze.css": {
+      "bytes": 6919,
+      "sha256": "2ba0e53d290b66ba76e7ec3de5c2f8181fbdf1bef518c3fc97215dcd7f153f8b"
+    },
+    "02-source/maze-hud.html": {
+      "bytes": 903,
+      "sha256": "a068f6edaea25f59cc3f96030fb27b9513621b7370b53b0453dc3674890dcb2e"
+    },
+    "02-source/build-maze.cjs": {
+      "bytes": 2010,
+      "sha256": "ab97176542f77b8eb9c095aab351864cfc82e9355a407468ce7d9e3356c427b2"
+    },
+    "03-tests/maze.cjs": {
+      "bytes": 10982,
+      "sha256": "1f3ac891c4ddc53340042dd97623704c22b30953f7dbfa319f11106517ca4d9f"
+    },
+    "03-tests/maze-results.json": {
+      "bytes": 3014,
+      "sha256": "b7d9df76a48c86388f81cf8cd7dd952616ac243eee18b62162399e961bfc7633"
+    },
+    "04-docs/長廊2005_恐怖迷宮說明.md": {
+      "bytes": 9809,
+      "sha256": "c30178d3802baaef777a7a50e8790b8716a496b36274ed186da917cb0b9a8c21"
+    },
+    "07-server/server.js": {
+      "bytes": 5769,
+      "sha256": "4f95e1c4a6d206f3ea838699e74966e543b7517c4564e0b6e75f35f027b84425"
+    },
+    "README.md": {
+      "bytes": 24582,
+      "sha256": "13984365efccca31fcfd7e6c874033a3dc0a89e876db06ad995887dd5ecf5d3f"
+    },
+    "00-overview/项目概览.md": {
+      "bytes": 1931,
+      "sha256": "ebf6e8193da5f7c84d525c560808b5fc56d7e587442f4e752aad18ada7dec776"
+    }
+  },
+  "totalBytes": 1517587
+}
