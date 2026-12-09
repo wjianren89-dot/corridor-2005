@@ -1,0 +1,66 @@
+<div id="mz-app">
+  <canvas id="mz-canvas"></canvas>
+  <canvas id="mz-grain"></canvas>
+  <div id="mz-scan"></div>
+  <div id="mz-chroma"></div>
+  <div id="mz-vignette"></div>
+  <div id="mz-red"></div>
+  <div id="mz-glitch"></div>
+  <div id="mz-crt"></div>
+
+  <div id="mz-osd">
+    <span id="mz-rec">● REC</span>
+    <span id="mz-clock">2005/12/31 23:56:00</span>
+    <span id="mz-loop">LOOP 01 / 05 — FOYER / 配電前</span>
+    <span id="mz-room">ROOM ——</span>
+  </div>
+
+  <div id="mz-hud">
+    <div class="mz-bar"><label>電量</label><div class="mz-track"><i id="mz-batt"></i></div><b id="mz-batt-n">45%</b></div>
+    <div class="mz-bar"><label>理智</label><div class="mz-track mz-sane"><i id="mz-hp"></i></div><b id="mz-hp-n">100</b></div>
+    <div class="mz-role"><span id="mz-role">掌燈</span><span id="mz-zone">區 0</span><span id="mz-power">供電 0/4</span></div>
+    <div id="mz-status"></div>
+  </div>
+
+  <div id="mz-photos"><div class="mz-ph-title">撕碎的照片 <span id="mz-ph-n">0 / 6</span></div><div id="mz-ph-grid"></div></div>
+  <div id="mz-shouts"></div>
+  <div id="mz-bubbles"></div>
+  <div id="mz-clue"></div>
+  <div id="mz-popup"></div>
+  <div id="mz-face"><canvas id="mz-face-c" width="320" height="180"></canvas></div>
+
+  <div id="mz-screen">
+    <div class="mz-sheet">
+      <div class="mz-kicker">CORRIDOR ENGINE · 35MM SURVEILLANCE · 2005</div>
+      <h1>長廊 <em>·</em> 2005</h1>
+      <div class="mz-sub">十人聯機恐怖闖關　｜　你們必須分開，才能一起出去</div>
+
+      <div id="mz-lobby">
+        <div class="mz-row">
+          <label>代號</label><input id="mz-name" maxlength="12" value="勘查員" autocomplete="off">
+          <label>房間碼</label><input id="mz-code" maxlength="6" placeholder="留空＝快速加入" autocomplete="off">
+        </div>
+        <div class="mz-row mz-btns">
+          <button id="mz-create">建立房間</button>
+          <button id="mz-join">加入 / 快速加入</button>
+          <button id="mz-solo" title="回到單機版">獨自勘查（單機）</button>
+        </div>
+        <div id="mz-players" class="mz-players"></div>
+        <button id="mz-start" class="mz-start" disabled>開始勘查</button>
+        <div id="mz-lobby-msg" class="mz-hint"></div>
+      </div>
+
+      <div class="mz-keys">
+        <b>WASD</b> 移動　<b>滑鼠</b> 視角　<b>Shift</b> 奔跑　<b>F</b> 手電　<b>E</b> 拾取／按住合閘／救援
+        <br><b>1–8</b> 預設喊話　<b>Q</b> 展示照片碎片　<b>Esc</b> 釋放滑鼠
+      </div>
+      <div class="mz-notes">
+        走廊淨寬 2.32m，只能一個人通過。<br>
+        四個供電區各有一個閘箱，<b>按住 6 秒</b>才通電，期間你的手電會強制熄滅。<br>
+        同時最多亮 2 區 —— 你要亮，就得讓某個人黑。<br>
+        磁帶裡是撕碎的照片，<b>3 公尺內</b>才能看見隊友手上那一片。
+      </div>
+      <div class="mz-foot">零外部資源 · Three.js r170 內聯 · 35mm VHS 分級參考 The Corridor</div>
+    </div>
+  </div>
+</div>
