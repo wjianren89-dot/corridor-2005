@@ -1,0 +1,81 @@
+/* ==========================================================================
+   境居任務所 · 夏日2005 視覺層 (game-summer.css)
+   PS2 早期 3D CG 暖調夏日：柔焦、RGB 錯位、RMVB 顆粒、輕微掃描線與漏光。
+   只作用于畫布與一個 pointer-events:none 的疊層；不動面板文字與按鈕配色，
+   因此既有的 WCAG 對比驗證仍完全成立。
+   ========================================================================== */
+
+/* --- 畫布色調：三種夏日色調 --- */
+body[data-summer="on"] .viewport canvas{
+ filter:sepia(.26) saturate(1.14) hue-rotate(-8deg) contrast(1.04) brightness(1.02);
+}
+body[data-summer="on"][data-summer-variant="1"] .viewport canvas{
+ filter:sepia(.38) saturate(1.22) hue-rotate(-14deg) contrast(1.06) brightness(.99);
+}
+body[data-summer="on"][data-summer-variant="2"] .viewport canvas{
+ filter:sepia(.20) saturate(1.04) hue-rotate(162deg) contrast(1.07) brightness(.95);
+}
+
+/* --- 膠片疊層：顆粒 + 掃描線 + 漏光 + 暗角（完全不攔截滑鼠） --- */
+.summer-film{
+ position:absolute;inset:0;z-index:2;pointer-events:none;
+ opacity:0;transition:opacity .45s ease;display:none;
+}
+body[data-summer="on"] .summer-film{opacity:1;display:block;}
+.summer-film::before,.summer-film::after{content:"";position:absolute;inset:0;pointer-events:none;}
+/* 顆粒：內嵌 SVG feTurbulence，無外部請求 */
+.summer-film::before{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+ background-size:180px 180px;
+ mix-blend-mode:overlay;opacity:.24;
+}
+/* 掃描線 + 暖調漏光 + 暗角 */
+.summer-film::after{
+ background:
+  repeating-linear-gradient(to bottom,rgba(0,0,0,.055) 0,rgba(0,0,0,.055) 1px,transparent 1px,transparent 3px),
+  radial-gradient(ellipse at 18% 12%,rgba(255,221,158,.20),transparent 46%),
+  radial-gradient(ellipse at 88% 88%,rgba(255,168,120,.16),transparent 52%),
+  radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(26,18,12,.24) 100%);
+}
+body[data-summer="on"][data-summer-variant="1"] .summer-film::after{
+ background:
+  repeating-linear-gradient(to bottom,rgba(0,0,0,.06) 0,rgba(0,0,0,.06) 1px,transparent 1px,transparent 3px),
+  radial-gradient(ellipse at 14% 16%,rgba(255,196,120,.26),transparent 48%),
+  radial-gradient(ellipse at 90% 82%,rgba(255,120,90,.20),transparent 54%),
+  radial-gradient(ellipse at 50% 50%,transparent 48%,rgba(32,16,12,.30) 100%);
+}
+body[data-summer="on"][data-summer-variant="2"] .summer-film::after{
+ background:
+  repeating-linear-gradient(to bottom,rgba(0,0,0,.07) 0,rgba(0,0,0,.07) 1px,transparent 1px,transparent 4px),
+  radial-gradient(ellipse at 20% 14%,rgba(170,210,255,.20),transparent 46%),
+  radial-gradient(ellipse at 86% 86%,rgba(120,160,220,.18),transparent 52%),
+  radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(10,18,32,.32) 100%);
+}
+
+/* --- 明亮夏日天空下，畫布浮層小字加深底襯以維持 AA 對比 --- */
+body[data-summer="on"] .stage-header .scene-crumb,
+body[data-summer="on"] .stage-header .room-size,
+body[data-summer="on"] .bottom-hint{
+ background:rgba(11,21,17,.82);
+ border-color:rgba(255,255,255,.16);
+}
+
+/* --- 夏日2005 開關（角落小膠囊，不影響 HUD 按鈕對比驗證） --- */
+.summer-chip{
+ position:fixed;right:16px;bottom:14px;z-index:80;display:flex;gap:6px;
+ font:600 12px/1 "Noto Sans TC",system-ui,sans-serif;
+}
+.summer-chip button{
+ border:1px solid rgba(255,224,168,.42);border-radius:999px;
+ padding:7px 12px;color:#ffe6b4;cursor:pointer;letter-spacing:.02em;
+ background:linear-gradient(180deg,rgba(40,58,48,.88),rgba(16,31,26,.92));
+ box-shadow:0 2px 10px rgba(0,0,0,.28);transition:transform .18s,border-color .18s;
+}
+.summer-chip button:hover{transform:translateY(-1px);border-color:rgba(255,224,168,.75);}
+.summer-chip button:focus-visible{outline:2px solid #ffd89a;outline-offset:2px;}
+body[data-summer="off"] .summer-chip button{color:#cfe0d6;border-color:rgba(180,200,190,.35);}
+
+@media (prefers-reduced-motion:reduce){
+ .summer-film{transition:none;}
+ .summer-chip button{transition:none;}
+}
