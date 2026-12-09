@@ -120,7 +120,8 @@ function sha(buf) { return crypto.createHash('sha256').update(buf).digest('hex')
     section('1 · 產物與雙軌共存');
     const solo = fs.readFileSync(path.join(ROOT, '05-delivery/maze.html'));
     const online = fs.readFileSync(path.join(ROOT, '05-delivery/maze-online.html'));
-    ok('單機 maze.html 位元組未被改動', sha(solo) === '18577442172f81554f89de555e4ceeab9c1f77da5c8fb61911cfbdda47b6c8af', sha(solo));
+    // 2026-12-09：加入滑鼠拖曳視角後重建單機版，更新基線哈希
+    ok('單機 maze.html 與當前交付基線一致', sha(solo) === 'b1d0d4ecde4f5b6537e763baac598625d736ba30c9798b871c037f8208ff9976', sha(solo));
     ok('聯機 maze-online.html 存在且 >1MB', online.length > 1000000, online.length + 'B');
     const html = online.toString('utf8');
     ok('聯機單檔零外部引用', !/(src|href)\s*=\s*["'](https?:|\/\/)/i.test(html));
