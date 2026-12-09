@@ -1,0 +1,108 @@
+/* ==========================================================================
+   境居任務所 · 2005 街區實景層樣式 (game-place05.css)
+   ========================================================================== */
+.p05-open{
+ position:fixed;right:16px;bottom:52px;z-index:81;
+ font:600 12px/1 "Noto Sans TC",system-ui,sans-serif;
+ border:1px solid rgba(255,214,180,.46);border-radius:999px;padding:7px 12px;
+ color:#ffe6cf;cursor:pointer;letter-spacing:.02em;
+ background:linear-gradient(180deg,rgba(72,44,52,.9),rgba(34,20,24,.94));
+ box-shadow:0 2px 10px rgba(0,0,0,.3);transition:transform .18s,border-color .18s;
+}
+.p05-open:hover{transform:translateY(-1px);border-color:rgba(255,214,180,.85);}
+.p05-open:focus-visible{outline:2px solid #ffd89a;outline-offset:2px;}
+body.place05-active .p05-open{display:none;}
+
+.place05-ui{
+ position:fixed;inset:0;z-index:92;pointer-events:none;
+ font:500 13px/1.5 "Noto Sans TC",system-ui,sans-serif;color:#fff6e8;
+}
+.p05-top{
+ position:absolute;left:50%;top:16px;transform:translateX(-50%);
+ display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+ background:rgba(22,18,14,.62);border:1px solid rgba(255,226,180,.30);
+ backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.28);
+}
+.p05-top b{font-size:13px;letter-spacing:.04em;}
+.p05-top span{font-size:11px;color:#ffd9a8;padding:2px 8px;border-radius:999px;background:rgba(255,180,120,.16);}
+.p05-hint{
+ position:absolute;left:50%;bottom:20px;transform:translateX(-50%);
+ font-size:11.5px;color:#f6e7d2;padding:7px 14px;border-radius:999px;
+ background:rgba(22,18,14,.58);border:1px solid rgba(255,226,180,.22);white-space:nowrap;
+}
+.p05-pad{
+ position:absolute;left:18px;bottom:64px;display:grid;gap:6px;pointer-events:auto;
+ grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);
+}
+.p05-pad button{
+ pointer-events:auto;border:1px solid rgba(255,226,180,.34);border-radius:12px;
+ background:rgba(28,22,18,.62);color:#ffe8cd;font-size:15px;cursor:pointer;
+ backdrop-filter:blur(4px);
+}
+.p05-pad button:active{background:rgba(255,190,130,.35);}
+.p05-pad button[data-p="w"]{grid-column:2;grid-row:1;}
+.p05-pad button[data-p="a"]{grid-column:1;grid-row:2;}
+.p05-pad button[data-p="s"]{grid-column:2;grid-row:2;}
+.p05-pad button[data-p="d"]{grid-column:3;grid-row:2;}
+#p05Exit{
+ position:absolute;right:18px;top:16px;pointer-events:auto;cursor:pointer;
+ font:600 12px/1 "Noto Sans TC",system-ui,sans-serif;
+ border:1px solid rgba(255,226,180,.42);border-radius:999px;padding:9px 15px;
+ color:#ffe6cf;background:linear-gradient(180deg,rgba(72,44,52,.9),rgba(30,20,22,.94));
+ box-shadow:0 3px 12px rgba(0,0,0,.3);
+}
+#p05Exit:hover{border-color:rgba(255,226,180,.9);}
+
+/* 進入街區：只留 3D 畫面 */
+body.place05-active .header,
+body.place05-active .rail,
+body.place05-active .catalog,
+body.place05-active .inspector,
+body.place05-active .summer-chip,
+body.place05-active #questExplore,
+body.place05-active #questChatter,
+body.place05-active #simpleGuide,
+body.place05-active .chatter-invite,
+body.place05-active .chatter-chips,
+body.place05-active .toast{display:none!important;}
+body.place05-active .stage > *:not(.viewport){display:none!important;}
+body.place05-active .workspace{display:block!important;padding:0!important;gap:0!important;}
+body.place05-active .stage{
+ position:fixed!important;inset:0!important;margin:0!important;padding:0!important;
+ width:100vw!important;height:100vh!important;border:0!important;border-radius:0!important;
+ background:#c9b79c!important;box-shadow:none!important;
+}
+body.place05-active .viewport{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;}
+
+@media (max-width:720px){
+ .p05-hint{white-space:normal;max-width:78vw;text-align:center;line-height:1.45;}
+ .p05-top{max-width:88vw;}
+}
+
+/* ===== 膠片質感層（提案 1.3 光與後期 / 第 9 節 膠片質感） =====
+   顆粒 6%、暗角 10%、降飽和 12%、對比微抬。全部用內嵌 SVG 雜訊與漸層，
+   零外部請求；顆粒用 4 段位移模擬膠片抖動，不用每幀重繪。 */
+body.place05-active .viewport > canvas{
+ filter:saturate(.88) contrast(1.04) brightness(1.01);
+}
+body.place05-active .viewport::before{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:
+  radial-gradient(124% 94% at 50% 44%,rgba(0,0,0,0) 52%,rgba(30,32,32,.16) 84%,rgba(16,18,18,.32) 100%),
+  linear-gradient(180deg,rgba(241,227,199,.05),rgba(35,56,58,.035));
+ mix-blend-mode:multiply;
+}
+body.place05-active .viewport::after{
+ content:"";position:absolute;inset:-12%;z-index:4;pointer-events:none;
+ background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");
+ opacity:.06;mix-blend-mode:overlay;
+ animation:p05Grain .6s steps(1,end) infinite;
+}
+@keyframes p05Grain{
+ 0%{transform:translate3d(0,0,0);}
+ 25%{transform:translate3d(-2.4%,1.8%,0);}
+ 50%{transform:translate3d(1.8%,-2.6%,0);}
+ 75%{transform:translate3d(-1.6%,-1.8%,0);}
+ 100%{transform:translate3d(2.6%,1.2%,0);}
+}
+@media (prefers-reduced-motion:reduce){body.place05-active .viewport::after{animation:none;}}
