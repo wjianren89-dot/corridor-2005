@@ -1,0 +1,8 @@
+# Preserve exact archived bytes; no automatic line-ending conversion.
+* -text
+*.png binary
+*.jpg binary
+*.docx binary
+*.pdf binary
+*.zip binary
+*.bundle binary
