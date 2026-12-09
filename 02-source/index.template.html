@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>境居 Studio · 三维家居软装设计</title><style>/* STYLES */</style></head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M5 19v2m14-2v2M3 11a2 2 0 0 1 2 2v2h14v-2a2 2 0 0 1 4 0v6H1v-6a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 8a9 9 0 1 0 1 8M20 3v6h-6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 8M3 4v7h7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v12h14V9M9 21v-8h6v8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="m5 12 14 0m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+</defs></svg>
+<div class="app">
+<header class="header">
+ <div class="brand"><span class="brand-mark"><svg><use href="#i-cube"/></svg></span><span>境居 <small>STUDIO</small></span></div>
+ <div class="project-title"><span class="project-dot"></span>我的理想家 <span class="tag">本地方案</span></div>
+ <div class="header-actions"><span id="saveState" class="save-state">尚未保存</span><button id="restore" class="subtle">恢复方案</button><button id="save" class="primary"><svg><use href="#i-save"/></svg>保存方案</button><span class="avatar">居</span></div>
+</header>
+<div class="workspace">
+<nav class="rail" aria-label="工作区导航"><button class="rail-btn active" id="libraryNav" aria-label="家具资源"><svg><use href="#i-sofa"/></svg><span>家具</span></button><button class="rail-btn" id="sceneNav" aria-label="场景设置"><svg><use href="#i-home"/></svg><span>户型</span></button><button class="rail-btn" id="lightNav" aria-label="光照设置"><svg><use href="#i-sun"/></svg><span>光照</span></button><div class="rail-spacer"></div><button class="rail-btn" id="help" aria-label="操作说明"><span class="help-icon">?</span><span>帮助</span></button></nav>
+<aside class="catalog"><div class="panel-heading"><div><span class="eyebrow">CURATED COLLECTION</span><h1>为生活挑选一件好物</h1></div></div>
+<label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="搜索家具或装饰" aria-label="搜索家具"></label>
+<div class="category" aria-label="家具分类"><button data-filter="all" class="active">全部</button><button data-filter="seat">座椅</button><button data-filter="table">桌柜</button><button data-filter="decor">装饰</button><button data-filter="lighting">灯具</button></div>
+<div class="style-collection"><label for="styleFilter">风格馆 <span>STYLE COLLECTIONS</span></label><select id="styleFilter"><option value="all">全部风格 · 36款</option></select><p id="styleDescription">探索不同材质与空间性格。</p><button id="applyStyle" class="apply-style" disabled>应用整套搭配 <span>↗</span></button><button id="references" class="reference-link">家具网站与设计参考 ↗</button></div>
+<p id="activeRoomNote" class="active-room-note"></p><div class="catalog-caption"><span id="catalogCount">精选家具</span><span>点击添加 ＋</span></div><div class="furniture-grid" id="furnitureGrid"></div>
+<div class="collection-note"><span id="collectionTitle">STYLE COLLECTIONS</span><strong>让空间，回归生活。</strong><p>温润木色与柔软织物<br>构筑属于你的日常。</p><div class="palette-dots"><i></i><i></i><i></i><i></i></div></div>
+</aside>
+<main class="stage" id="stage"><div class="stage-header"><div class="scene-crumb"><svg><use href="#i-home"/></svg><span>我的空间</span><b>／</b><strong id="roomCrumb">客厅</strong></div><span class="room-size">6.0 × 4.8 m <span>28.8 ㎡</span></span></div>
+<div class="viewport" id="viewport" aria-label="可交互的三维客厅"></div>
+<div class="stage-title"><span class="eyebrow">SPACE NO. 01</span><h2 id="sceneTitle">暖木 · 自在客厅</h2><p id="sceneSubtitle">把家的想象，放进真实空间。</p></div>
+<button class="choose-layout-stage" id="chooseLayoutStage"><svg><use href="#i-home"/></svg>切换户型 · 15套</button><div class="view-switch" aria-label="相机视角"><button data-view="perspective" class="active">空间视角</button><button data-view="top">俯视布局</button></div>
+<div class="view-controls"><button id="resetView" aria-label="重置视角" title="重置视角"><svg><use href="#i-reset"/></svg></button><button id="toggleGrid" aria-label="显示地面网格" aria-pressed="false" title="显示网格"><svg><use href="#i-grid"/></svg></button><button id="screenshot" aria-label="导出场景图片" title="导出图片"><svg><use href="#i-image"/></svg></button></div>
+<div class="canvas-loading" id="loading"><span class="loader"></span>正在布置你的理想空间…</div>
+<div class="scene-error" id="sceneError" hidden>当前浏览器无法开启三维显示，请使用新版 Chrome 或 Edge，并开启硬件加速。</div>
+<div class="bottom-hint" id="interactionHint">拖动空白区域旋转视角 · 滚轮缩放 · 点击选择家具</div>
+<div class="tool-dock"><button data-mode="view" class="active"><svg><use href="#i-orbit"/></svg><span>观察</span></button><button data-mode="move"><svg><use href="#i-move"/></svg><span>移动</span></button><span class="dock-divider"></span><button id="rotateSelected"><svg><use href="#i-rotate"/></svg><span>旋转 45°</span></button><button id="duplicate"><svg><use href="#i-copy"/></svg><span>复制</span></button><button id="remove"><svg><use href="#i-trash"/></svg><span>删除</span></button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+</main>
+<aside class="inspector"><div class="inspector-head"><strong>设计面板</strong><span>DESIGN PANEL</span></div>
+<section id="layoutSettings" class="layout-settings">
+ <div class="section-title">户型与空间 <button class="text-action" id="chooseLayout">全部 15 套 ↗</button></div>
+ <h3 id="layoutName"></h3><p id="layoutFacts" class="layout-facts"></p>
+ <div class="level-controls"><label for="levelSelect">查看楼层</label><select id="levelSelect"><option value="all">全景 · 上下层</option><option value="0">仅看下层</option><option value="1">仅看上层</option></select></div>
+ <div class="switch-row"><span>剖切展示（低墙）</span><label class="switch"><input id="cutaway" type="checkbox" checked aria-label="剖切展示"><span></span></label></div>
+ <p class="plan-level-title" id="planLevelTitle"></p><div id="miniPlan" class="mini-plan"></div>
+ <label class="property-label" for="roomSelect">当前布置空间 <button id="focusRoom" class="text-action">聚焦 ↗</button></label><select id="roomSelect" class="space-select"></select>
+ <p id="layoutPeople" class="layout-people"></p><p id="layoutTrade" class="subtext"></p><p id="levelNote" class="area-note"></p>
+ </section><section class="selected-section"><div class="section-label">当前选择 <span id="selectionTag">家具</span></div><div class="selected-card"><img id="selectedPreview" alt="选中家具预览"><div><h3 id="selectedName">云朵三人沙发</h3><p id="selectedType">SOFA COLLECTION</p></div></div>
+<div class="selected-style-row"><span id="selectedStyle">暖木现代</span><button id="referenceSelected">设计参考 ↗</button></div>
+<label class="property-label" for="transferRoom">家具所属空间</label><select id="transferRoom" class="space-select" disabled></select><div class="property-label">位置 <span>单位 / 米</span></div><div class="coordinate-fields"><label><span>X</span><input type="number" id="posX" step="0.1" min="-25" max="25" aria-label="家具X位置"></label><label><span>Z</span><input type="number" id="posZ" step="0.1" min="-25" max="25" aria-label="家具Z位置"></label></div>
+<label class="range-label" for="rotation">旋转角度 <output id="rotationValue">0°</output></label><input id="rotation" type="range" min="0" max="360" step="1" value="0">
+<div class="property-label">家具配色 <span id="colorName">奶油白</span></div><div id="swatches" class="swatches"></div><p class="subtext" id="selectionHelp">选择家具后，可在面板中调整布局。</p></section>
+<section id="roomSettings"><div class="section-title">空间材质 <svg><use href="#i-home"/></svg></div><div class="property-label">地板</div><div class="material-grid"><button data-floor="oak" class="active"><i class="oak"></i><span>自然橡木</span></button><button data-floor="walnut"><i class="walnut"></i><span>胡桃木</span></button><button data-floor="stone"><i class="stone"></i><span>浅色微水泥</span></button></div><div class="property-label">墙面 <span id="wallName">暖白</span></div><div class="wall-swatches"><button data-wall="#e6e1d8" style="--swatch:#e6e1d8" class="active" aria-label="暖白墙面"></button><button data-wall="#cbd1c4" style="--swatch:#cbd1c4" aria-label="鼠尾草墙面"></button><button data-wall="#c8c1b7" style="--swatch:#c8c1b7" aria-label="砂岩灰墙面"></button><button data-wall="#d8bbab" style="--swatch:#d8bbab" aria-label="浅陶土墙面"></button></div></section>
+<section id="lightingSettings"><div class="section-title">光与氛围 <svg><use href="#i-sun"/></svg></div>
+ <div class="lighting-group"><label for="timePreset">一天时间</label><select id="timePreset"><option value="dawn">清晨／日出</option><option value="morning" selected>上午</option><option value="noon">正午</option><option value="afternoon">下午</option><option value="golden">黄金时刻</option><option value="sunset">日落／暮色</option><option value="blue">蓝调时刻</option><option value="night">夜晚</option></select><p id="timeDescription" class="lighting-desc">自然明亮 · 观察采光与通风</p></div>
+ <div class="lighting-group"><label for="weatherPreset">天气环境</label><select id="weatherPreset"><option value="clear" selected>晴天</option><option value="cloudy">多云天</option><option value="overcast">阴天</option><option value="mist">薄雾天</option><option value="rain">雨天</option><option value="storm">暴雨／雷雨</option><option value="snow">雪天</option><option value="dust">沙尘／污染</option></select><p id="weatherDescription" class="lighting-desc">天空明亮 · 阴影清晰</p></div>
+ <div class="lighting-group"><label for="artificialPreset">人工照明</label><select id="artificialPreset"><option value="natural" selected>自然采光</option><option value="warm">暖色灯光</option><option value="cool">冷色灯光</option><option value="neutral">中性白光</option><option value="mixed">室内外混合光</option><option value="accent">重点照明</option><option value="night">夜景照明</option></select><p id="artificialDescription" class="lighting-desc">只保留太阳光、天空光与窗户光</p></div>
+ <label class="range-label" for="light">日光强度 <output id="lightValue">80%</output></label><input id="light" type="range" min="20" max="140" step="5" value="80">
+ <label class="range-label" for="fixtureIntensity">灯具亮度 <output id="fixtureValue">85%</output></label><input id="fixtureIntensity" type="range" min="0" max="160" step="5" value="85">
+ <div class="switch-row"><span>柔和阴影</span><label class="switch"><input id="shadows" type="checkbox" checked aria-label="柔和阴影"><span></span></label></div><p class="subtext lighting-note">可添加落地灯、台灯、吊灯、轨道射灯；雨天与黄昏建议使用“室内外混合光”。</p></section>
+<div class="inspector-footer"><span class="live-dot"></span>每一次调整，实时呈现。</div>
+</aside></div>
+<footer class="statusbar"><span><i class="live-dot"></i>三维场景已就绪 <b id="objectCount">0 件家具</b></span><span>境居 Studio <i>·</i> 虚拟现实技术课程作品</span><span>1 单位 = 1 米 <b id="fps">实时渲染</b></span></footer>
+</div>
+<dialog id="helpDialog"><div class="dialog-head"><h2>开始布置你的家</h2><button id="closeHelp" aria-label="关闭说明">×</button></div><p>点击「切换户型」选择60—200㎡公寓、大平层或Loft。右侧平面图与空间列表可选房间，左侧家具会加入当前房间。</p><p>平面图中的门、窗符号与三维墙体采用同一组演示数据。选择户型卡片中的“户型选择参考与面积说明”，可查看面积口径、方案限制和公开资料来源。</p><p>Loft可切换全景、仅下层、仅上层；低墙剖切便于观察。家具所属空间可在右侧调整。</p><p>观察模式：拖动旋转视角，滚轮缩放，右键平移。</p><p>移动模式：直接拖动家具在地面摆放；选中后也可修改右侧位置与角度。</p><p>“光照”面板可组合8种时间、8种天气和7种人工照明。雨天会出现雨幕，暴雨会有闪电，雪天会出现飘雪；灯具会产生真实点光源和投影。</p><p>保存方案会存储在当前浏览器。恢复方案将替换当前场景。导出图片可保存纯场景截图。</p><p>快捷键：V 观察，M 移动，Delete 删除，Esc 取消选择。</p><button class="primary" id="gotIt">开始设计 <svg><use href="#i-arrow"/></svg></button></dialog>
+<dialog id="referencesDialog"><div class="dialog-head"><h2 id="referencesTitle">家具与户型公开资料参考</h2><button id="closeReferences" aria-label="关闭设计参考">×</button></div><p class="reference-intro">户型来源为房天下公开楼盘资料页，属于第三方房产信息平台展示内容，并非开发商施工图。本项目参考其户型面积、房间数量与功能分区，所有平面和三维模型均为课程概念设计，不复刻原图尺寸。</p><div id="referenceList"></div><p class="reference-date">公开页面核对日期：2026年10月22日。家具模型为独立简化设计，南洋按热带深木与藤编方向表现。</p></dialog>
+<dialog id="layoutsDialog"><div class="dialog-head"><div><span class="eyebrow">FIND YOUR SPACE · 60—200㎡</span><h2>选择家的另一种可能</h2></div><button id="closeLayouts" aria-label="关闭户型库">×</button></div>
+ <p class="layout-intro">15 套空间方案 · 6 种 Loft 结构。选择户型后，三维分区、楼梯夹层与平面图同步更新。</p>
+ <div class="plan-filters"><button class="active" data-plan-filter="all">全部 15</button><button data-plan-filter="Loft">Loft 特辑 6</button><button data-plan-filter="公寓">公寓 6</button><button data-plan-filter="大平层">大平层 3</button></div>
+ <div id="layoutGallery" class="layout-gallery"></div>
+ <details class="layout-guide"><summary>户型选择参考与面积说明</summary><p>开间常见约25—45㎡；一室一厅约40—65㎡；1＋1约45—75㎡；紧凑两室约60—90㎡；两室两厅约75—105㎡；紧凑三室约85—115㎡。本项目按你的范围仅提供60—200㎡方案，60㎡开间为扩大版示意。</p><p>户型重绘参考房天下公开的绿城、海信、华润与融创青岛项目户型资料，查询链接见“家具与户型公开资料参考”。页面来自第三方平台，只用于对照公开户型面积、房间数与功能类别；项目不复刻原图、不代表商品房尺寸或开发商施工图。</p><p>所有户型均为课程概念设计，尺寸按分区水平投影计算，不等同于房产测绘建筑面积。Loft总面积是上下层之和，挑空不重复计入；夹层楼面标高3m、整体示意高度5.8m。实际购房或施工需核实净高、结构、采光、楼梯尺寸、隔音、产权和水电计费。</p><p>固定床、厨卫、餐桌与书桌用于提示房间功能；左侧36款软装可自由添加。狭窄回廊不适合大件，家具尺寸超出房间时会提示。</p></details>
+ </dialog><script>/* APP_SCRIPT */</script>
+</body></html>
+
