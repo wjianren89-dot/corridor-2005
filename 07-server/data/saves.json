@@ -1,0 +1,83 @@
+{
+  "client-A": {
+    "updatedAt": "2026-12-09T06:03:41.103Z",
+    "data": {
+      "version": 1,
+      "best": [
+        3,
+        0,
+        0
+      ],
+      "active": 0,
+      "elapsed": 120,
+      "scene": {
+        "version": 4,
+        "layoutId": "apt90",
+        "items": []
+      }
+    }
+  },
+  "client-B": {
+    "updatedAt": "2026-12-09T06:03:41.116Z",
+    "data": {
+      "version": 1,
+      "best": [
+        1,
+        0,
+        0
+      ],
+      "active": 0,
+      "elapsed": 60,
+      "scene": {
+        "version": 4,
+        "layoutId": "apt90",
+        "items": []
+      }
+    }
+  },
+  "srvseed01": {
+    "updatedAt": "2026-12-09T06:03:50.110Z",
+    "data": {
+      "version": 1,
+      "best": [
+        0,
+        0,
+        0
+      ],
+      "active": 0,
+      "elapsed": 1609,
+      "scene": {
+        "version": 4,
+        "layoutRevision": 2,
+        "layoutId": "apt90",
+        "activeRoom": "living",
+        "levelView": "all",
+        "cutaway": true,
+        "items": [],
+        "floor": "oak",
+        "wall": "#e6e1d8",
+        "light": 80,
+        "shadows": true,
+        "theme": "warm",
+        "timePreset": "morning",
+        "weatherPreset": "clear",
+        "artificialPreset": "natural",
+        "fixtureIntensity": 85,
+        "interactions": [],
+        "explore": {
+          "level": 0,
+          "x": 0,
+          "z": 0,
+          "yaw": 0,
+          "person": "first"
+        },
+        "dialogue": {
+          "seen": [],
+          "talks": 0,
+          "flags": {},
+          "scriptVersion": 2
+        }
+      }
+    }
+  }
+}
