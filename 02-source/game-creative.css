@@ -1,0 +1,61 @@
+/* 境居任務所 · 創意層樣式：深色面板 + 高對比文字，沿用設計層 token */
+body.game-mode .game-hud button:disabled{
+  opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:none!important;
+}
+body.game-mode .game-hud #questIdeaBtn{
+  background:rgba(242,220,170,.14);border-color:rgba(242,220,170,.48);color:#f2dcaa;
+}
+body.game-mode .game-hud #questIdeaBtn:hover{background:rgba(242,220,170,.24);color:#fff5da;}
+body.game-mode .game-hud #questBadgeBtn[textContent^="成就"]{min-width:92px;}
+
+.quest-dialog.creative-dialog{
+  background:#10201a;color:#edf4ec;border:1px solid rgba(198,228,202,.42);
+  border-radius:14px;padding:26px 28px;max-width:640px;width:min(92vw,640px);
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+}
+.creative-dialog::backdrop{background:rgba(6,14,11,.72);}
+.creative-card-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.creative-card-top .game-eyebrow{color:#adc2b0;letter-spacing:.04em;font-size:11px}
+.creative-card-top button{
+  background:transparent;color:#edf4ec;border:1px solid rgba(198,228,202,.32);
+  border-radius:8px;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer;
+}
+.creative-dialog h2{margin:12px 0 6px;font-size:28px;letter-spacing:.02em;color:#f2dcaa}
+.creative-dialog p{color:#d9e6da;line-height:1.75;margin:10px 0}
+.creative-dialog .creative-mood{
+  display:inline-block;font-size:12px;color:#10201a;background:#f2dcaa;
+  border-radius:999px;padding:4px 12px;margin:4px 0 10px;
+}
+.creative-items{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.creative-chip{
+  border:1px solid rgba(198,228,202,.30);border-radius:8px;padding:7px 10px;
+  font-size:12px;color:#edf4ec;background:rgba(255,255,255,.05);
+}
+.creative-chip b{color:#f2dcaa;margin-left:6px}
+.creative-meta{font-size:12px;color:#adc2b0}
+.creative-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.creative-actions button{
+  border-radius:8px;padding:10px 16px;font-size:12.5px;cursor:pointer;
+  border:1px solid rgba(198,228,202,.42);background:rgba(255,255,255,.06);color:#edf4ec;
+}
+.creative-actions button.quest-primary{background:#f2dcaa;color:#243028;border-color:#f2dcaa;font-weight:600}
+.creative-actions button:hover{filter:brightness(1.12)}
+.badge-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.badge-list li{
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+  border:1px solid rgba(198,228,202,.22);border-radius:9px;padding:11px 13px;
+  background:rgba(255,255,255,.035);
+}
+.badge-list li b{color:#adc2b0;font-weight:600}
+.badge-list li span{font-size:11.5px;color:#adc2b0}
+.badge-list li.is-unlocked b{color:#f2dcaa}
+.badge-list li.is-unlocked{background:rgba(242,220,170,.10);border-color:rgba(242,220,170,.40)}
+
+@media (max-width:600px){
+  .quest-dialog.creative-dialog{padding:20px 18px}
+  .creative-dialog h2{font-size:23px}
+  .badge-list li{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media (prefers-reduced-motion: reduce){
+  body.game-mode .game-hud button{transition:none!important;animation:none!important}
+}
