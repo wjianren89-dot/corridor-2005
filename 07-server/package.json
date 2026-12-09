@@ -1,0 +1,14 @@
+{
+  "name": "jingju-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "境居任務所 · Node.js/Express 服務端動態版（SSR 外殼 + 存檔 API + 排行榜）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --dev"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
