@@ -1,0 +1,58 @@
+<div id="mz-app">
+  <canvas id="mz-canvas"></canvas>
+
+  <!-- 底層：顆粒 / 暗角 / 血腥 / 撕裂 -->
+  <div id="mz-grain"></div>
+  <div id="mz-vignette"></div>
+  <div id="mz-red"></div>
+  <div id="mz-glitch"></div>
+
+  <!-- CRT 掃描線：整片畫面都當成一台 2000 年的電視在播 -->
+  <div id="mz-crt"></div>
+
+  <div id="mz-hud">
+    <div id="mz-top">
+      <div class="mz-chip" id="mz-tape">
+        <span class="mz-k">磁帶</span>
+        <span class="mz-v"><b id="mz-tape-n">0</b><i>/5</i></span>
+      </div>
+      <div class="mz-chip" id="mz-batt">
+        <span class="mz-k">電量</span>
+        <span class="mz-bar"><i id="mz-batt-fill"></i></span>
+      </div>
+    </div>
+
+    <div id="mz-cross"><i></i></div>
+
+    <div id="mz-sub"></div>
+
+    <div id="mz-bottom">
+      <span class="mz-hint"><b>WASD</b> 移動</span>
+      <span class="mz-hint"><b>Shift</b> 奔跑</span>
+      <span class="mz-hint"><b>F</b> 手電</span>
+      <span class="mz-hint"><b>Esc</b> 暫停</span>
+    </div>
+  </div>
+
+  <!-- VHS 錄影機 OSD：時間碼 / REC -->
+  <div id="mz-osd">
+    <span class="rec">●</span><span class="tc" id="mz-tc">00:00:00</span>
+    <span class="sp">SP</span>
+  </div>
+
+  <!-- 突臉層：低解析度畫布，CSS 拉滿全螢幕，靠 image-rendering:pixelated 保住塊狀 -->
+  <canvas id="mz-face" width="320" height="180"></canvas>
+
+  <!-- 千禧年彈窗：Windows 98 的「非法操作」 -->
+  <div id="mz-popup">
+    <div class="bar"><span>長廊.exe</span><b>×</b></div>
+    <div class="body">
+      <div class="ico">!</div>
+      <p id="mz-popup-txt">這個程式執行了一個非法操作，即將關閉。</p>
+    </div>
+    <div class="foot"><span class="btn">確定</span></div>
+  </div>
+
+  <div id="mz-flash"></div>
+  <div id="mz-screen"></div>
+</div>
