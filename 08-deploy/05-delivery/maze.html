@@ -425,6 +425,86 @@ body.mz-lobby3d-on #mz-osd,body.mz-lobby3d-on #mz-hud,body.mz-lobby3d-on #mz-bot
 .mz-movehint b{color:#d8c98a;font-weight:600}
 #mz-screen.mz-lobby3d-on .mz-movehint{font-size:9.5px;margin-top:6px}
 
+/* ---------- ESC 暫停選單（恐怖遊戲慣例：縱向清單＋說明列＋二次確認） ---------- */
+.mz-panel.mz-pause{
+  width:min(500px,92vw);padding:26px 34px 20px;
+  max-height:calc(100vh - 36px);overflow-y:auto;
+  background:linear-gradient(165deg,rgba(11,14,12,.88),rgba(5,7,6,.95));
+  border-color:rgba(200,168,110,.30);
+}
+.mz-panel.mz-pause::before,.mz-panel.mz-pause::after{width:84px}
+.mz-panel.mz-pause h1{
+  font-size:clamp(30px,4.2vw,44px);letter-spacing:.42em;text-indent:.42em;
+  color:#e9dfc8;text-shadow:0 0 44px rgba(150,32,22,.42),0 3px 18px rgba(0,0,0,.9);
+}
+.mz-pause-tag{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;
+  font:10px/1 'Courier New',monospace;letter-spacing:.34em;color:rgba(198,238,198,.62);
+}
+.mz-pause-tag i{
+  width:7px;height:7px;border-radius:50%;background:#c63a2a;
+  box-shadow:0 0 8px rgba(198,58,42,.8);animation:mz-rec 1.4s steps(2,end) infinite;
+}
+.mz-pause-tag span{opacity:.5}
+.mz-panel.mz-pause .mz-sep{margin:12px auto 14px}
+.mz-pause-stat{
+  display:flex;justify-content:center;gap:28px;margin:0 0 14px;
+  font-size:10.5px;letter-spacing:.24em;color:rgba(170,162,146,.58);
+}
+.mz-pause-stat b{
+  display:block;margin-top:5px;font-size:17px;letter-spacing:.06em;
+  color:#ddd2b8;font-variant-numeric:tabular-nums;
+}
+.mz-panel.mz-pause .mz-lead{margin:0 0 14px;font-size:13px;line-height:1.8;letter-spacing:.12em}
+.mz-pause-blink{display:inline-block;margin-left:6px;color:#c63a2a;animation:mz-rec 1.3s steps(2,end) infinite}
+.mz-pause-menu{display:flex;flex-direction:column;gap:7px;margin:4px auto 0;width:min(330px,100%);text-align:left}
+.mz-pause-menu-row{flex-direction:row;justify-content:center;gap:10px}
+.mz-pause-menu-row .mz-pm-item{flex:1;justify-content:center;padding-left:8px;text-align:center}
+.mz-pm-item{
+  appearance:none;display:flex;align-items:center;gap:12px;width:100%;
+  padding:10px 14px;background:rgba(0,0,0,.30);cursor:pointer;font-family:inherit;
+  border:1px solid rgba(200,170,130,.16);border-left:2px solid rgba(200,170,130,.28);
+  color:rgba(226,216,196,.86);font-size:12.5px;letter-spacing:.22em;text-align:left;
+  transition:background .16s,border-color .16s,color .16s,padding-left .16s;
+  outline:none;
+}
+.mz-pm-item i{font-style:normal;flex:none;width:18px;font:10px/1 'Courier New',monospace;letter-spacing:.06em;color:rgba(160,152,138,.52)}
+.mz-pm-item span{flex:1}
+.mz-pm-item em{
+  font-style:normal;flex:none;padding:3px 6px;font:9.5px/1 'Courier New',monospace;
+  letter-spacing:.12em;color:rgba(200,190,170,.62);border:1px solid rgba(200,170,130,.26);
+}
+.mz-pm-item:hover,.mz-pm-item:focus,.mz-pm-item:focus-visible{
+  background:linear-gradient(90deg,rgba(122,32,24,.52),rgba(122,32,24,.10));
+  border-color:rgba(224,140,116,.45);border-left-color:#d8755e;color:#fff1e2;padding-left:18px;
+}
+.mz-pause-menu-row .mz-pm-item:hover,.mz-pause-menu-row .mz-pm-item:focus{padding-left:8px}
+.mz-pm-item:hover i,.mz-pm-item:focus i{color:#e8b6a2}
+.mz-pm-item:active{transform:translateY(1px)}
+.mz-pm-item.mz-pm-primary{
+  border-color:rgba(200,170,130,.42);border-left-color:#c8a86e;color:#f0e6cc;
+  background:linear-gradient(90deg,rgba(60,66,48,.55),rgba(30,35,24,.35));
+}
+.mz-pm-item.mz-pm-primary:hover,.mz-pm-item.mz-pm-primary:focus{
+  background:linear-gradient(90deg,rgba(150,44,30,.62),rgba(96,26,18,.22));
+  border-color:rgba(224,140,116,.7);border-left-color:#e8a48e;
+}
+.mz-pm-item.mz-pm-danger{color:rgba(228,184,168,.88)}
+.mz-pm-item.mz-pm-danger:hover,.mz-pm-item.mz-pm-danger:focus{
+  background:linear-gradient(90deg,rgba(150,30,22,.66),rgba(122,32,24,.12));
+  border-color:rgba(224,120,100,.62);border-left-color:#e0654e;color:#ffe6da;
+}
+.mz-pause-desc{min-height:1.6em;margin:12px 0 0;font-size:11px;letter-spacing:.10em;line-height:1.7;color:rgba(170,162,146,.68);text-align:center}
+.mz-pause-foot{margin:10px 0 0;font:9.5px/1.6 'Courier New',monospace;letter-spacing:.10em;color:rgba(140,134,120,.46)}
+.mz-pause-cap{margin:2px 0 12px;font-size:11.5px;letter-spacing:.34em;text-indent:.34em;color:#d8c98a}
+.mz-panel.mz-pause .mz-how{margin:0 0 16px;text-align:left;font-size:12px;line-height:1.8;gap:6px}
+.mz-pause-warn{margin:4px 0 16px;font-size:13px;line-height:2;letter-spacing:.08em;color:rgba(222,208,186,.86)}
+.mz-pause-warn b{color:#f0b8a2}
+/* 死亡 / 勝利畫面的次要按鈕 */
+.mz-end-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.mz-again-ghost{background:transparent;border-color:rgba(200,170,130,.16);color:rgba(220,210,190,.66)}
+.mz-again-ghost:hover{border-color:rgba(200,170,130,.5);background:rgba(40,44,34,.5);color:#f0e6cc}
+
 /* 長廊 · 2005 共用設定面板（單檔內聯，零外部請求） */
 .mzs{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(2,4,2,.76);font-family:"SimSun","Songti SC","Noto Serif TC",serif;color:#d5d6bd;letter-spacing:.04em}
 .mzs.on{display:flex}
@@ -60753,14 +60833,25 @@ window.GLTFLoader = GLTFLoader;
     ctx: null, master: null, ready: false, muted: false,
     drone: null, wind: null, heartT: 0, unwatch: [],
     ch: { sfx: 1, music: 1, voice: 1 },
+    vol: 1, ducked: false,     // vol=主音量；ducked=暫停時把總音量壓低（選單裡只剩悶響）
 
     applyVolume(a) {
       if (!a) return;
       this.ch = { sfx: a.sfx_volume, music: a.music_volume, voice: a.voice_volume };
+      this.vol = a.master_volume;
       if (!this.ctx) return;
-      if (this.master) this.master.gain.value = 0.85 * a.master_volume;
+      if (this.master) this.master.gain.value = 0.85 * a.master_volume * (this.ducked ? 0.12 : 1);
       if (this.drone) this.drone.gain.value = 0.055 * a.ambient_volume;
       if (this.wind) this.wind.gain.value = 0.05 * a.ambient_volume;
+    },
+
+    // 暫停選單：底噪壓到 12%，回到走廊再恢復（不直接切斷，保留「走廊在等你」的壓迫感）
+    duck(on) {
+      this.ducked = !!on;
+      if (!this.ctx || !this.master) return;
+      const v = 0.85 * (this.vol == null ? 1 : this.vol) * (this.ducked ? 0.12 : 1);
+      try { this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.06); }
+      catch (e) { this.master.gain.value = v; }
     },
 
     init() {
@@ -60800,6 +60891,12 @@ window.GLTFLoader = GLTFLoader;
     },
 
     resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
+
+    // 回到主標題：整條音訊掛起，下次開局由 resume() 喚醒
+    suspend() {
+      if (!this.ctx || this.ctx.state !== 'running') return;
+      try { const p = this.ctx.suspend(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    },
 
     // 一次性噪音爆破（腳步、撞擊、抓扯）
     burst(o) {
@@ -62852,7 +62949,10 @@ window.GLTFLoader = GLTFLoader;
           <div>存活<b>${s.time}</b></div>
           <div>磁帶<b>${s.tapes} / ${TAPE_TOTAL}</b></div>
         </div>
-        <button class="mz-again" id="mz-again">再 走 一 次</button>
+        <div class="mz-end-btns">
+          <button class="mz-again" id="mz-again">再 走 一 次</button>
+          <button class="mz-again mz-again-ghost" id="mz-to-title">返 回 主 標 題</button>
+        </div>
       </div>`,
     won: (s) => `
       <div class="mz-panel mz-end mz-win">
@@ -62863,28 +62963,133 @@ window.GLTFLoader = GLTFLoader;
           <div>耗時<b>${s.time}</b></div>
           <div>理智<b>${Math.round(s.sanity)}</b></div>
         </div>
-        <button class="mz-again" id="mz-again">再 走 一 次</button>
+        <div class="mz-end-btns">
+          <button class="mz-again" id="mz-again">再 走 一 次</button>
+          <button class="mz-again mz-again-ghost" id="mz-to-title">返 回 主 標 題</button>
+        </div>
       </div>`,
-    paused: () => `
-      <div class="mz-panel">
-        <h1 style="font-size:clamp(28px,4vw,40px)">暫 停</h1>
+    // ── ESC 暫停選單（恐怖遊戲慣例：縱向清單＋說明列＋二次確認）──
+    // view: menu（主選單）| help（操作說明）| confirm（重新開始 / 返回主標題 的二次確認）
+    paused: (s) => {
+      const view = s.view || 'menu';
+      const head = `
+        <div class="mz-pause-tag"><i></i>PAUSED<span>·</span>錄影暫停</div>
+        <h1>暫 停</h1>
         <div class="mz-sep"></div>
-        <p class="mz-lead">走廊在等你。</p>
-        <button class="mz-again" id="mz-resume">繼 續 走</button>
-        <button class="mz-set-link" id="mz-set-open">設　置</button>
-      </div>`
+        <div class="mz-pause-stat">
+          <div>存活<b>${s.time}</b></div>
+          <div>磁帶<b>${s.tapes} / ${TAPE_TOTAL}</b></div>
+          <div>理智<b>${Math.round(s.sanity)}</b></div>
+        </div>`;
+      if (view === 'help') {
+        return `
+        <div class="mz-panel mz-pause mz-pause-sub mz-pause-help">
+          ${head}
+          <div class="mz-pause-cap">操 作 說 明</div>
+          <ul class="mz-how mz-pause-keys">
+            <li><b>W A S D</b> 移動 · <b>Shift</b> 奔跑 · <b>滑鼠</b> 移動即轉視角</li>
+            <li><b>F</b> 手電筒 · <b>[ ]</b> 或 <b>- =</b> 調整視角靈敏度</li>
+            <li><b>Esc</b> 暫停；暫停時再按一次 <b>Esc</b> 回到走廊</li>
+            <li>方向鍵 <b>↑ ↓</b> 選擇 · <b>Enter</b> 確認 · <b>Esc</b> 返回上一層</li>
+            <li>找齊 <b>5 支磁帶</b>，回到那扇<b>亮著紅燈的門</b>。</li>
+            <li>不要盯著它看。你看它越久，它離你越近。</li>
+          </ul>
+          <div class="mz-pause-menu">
+            <button class="mz-pm-item mz-pm-primary" id="mz-pm-help-back"><i>←</i><span>返 回 暫 停 選 單</span></button>
+          </div>
+        </div>`;
+      }
+      if (view === 'confirm') {
+        const toTitle = s.action === 'title';
+        return `
+        <div class="mz-panel mz-pause mz-pause-sub mz-pause-confirm" data-confirm="${toTitle ? 'title' : 'restart'}">
+          ${head}
+          <p class="mz-pause-warn">${toTitle
+            ? '返回主標題？<br><b>本局進度不會保存</b>，你將回到便利店的後門。'
+            : '重新開始？<br><b>已收集的磁帶與存活時間</b>都會清空。'}</p>
+          <div class="mz-pause-menu mz-pause-menu-row">
+            <button class="mz-pm-item mz-pm-primary" id="mz-pm-confirm-no"><i>←</i><span>取 消</span></button>
+            <button class="mz-pm-item ${toTitle ? 'mz-pm-danger' : ''}" id="mz-pm-confirm-yes"><span>${toTitle ? '確 認 返 回' : '確 認 重 開'}</span></button>
+          </div>
+        </div>`;
+      }
+      return `
+      <div class="mz-panel mz-pause">
+        ${head}
+        <p class="mz-lead">走廊在等你。<span class="mz-pause-blink">●</span></p>
+        <div class="mz-pause-menu" role="menu" aria-label="暫停選單">
+          <button class="mz-pm-item mz-pm-primary" id="mz-resume" role="menuitem" data-desc="回到走廊。手電筒還亮著。"><i>01</i><span>繼 續 遊 戲</span><em>Esc</em></button>
+          <button class="mz-pm-item" id="mz-pm-restart" role="menuitem" data-desc="從便利店後門重新開始。本局進度會清空。"><i>02</i><span>重 新 開 始</span></button>
+          <button class="mz-pm-item" id="mz-set-open" role="menuitem" data-desc="調整畫面、聲音、操作、遊戲與無障礙設定。"><i>03</i><span>選 項 設 置</span></button>
+          <button class="mz-pm-item" id="mz-pm-help" role="menuitem" data-desc="查看操作按鍵與通關提示。"><i>04</i><span>操 作 說 明</span></button>
+          <button class="mz-pm-item mz-pm-danger" id="mz-pm-title" role="menuitem" data-desc="回到主標題畫面。本局進度不會保存。"><i>05</i><span>返 回 主 標 題</span></button>
+        </div>
+        <p class="mz-pause-desc" id="mz-pause-desc">↑ ↓ 選擇 · Enter 確認 · Esc 繼續</p>
+        <p class="mz-pause-foot">本作不會自動存檔 · 返回主標題後本局進度將會遺失</p>
+      </div>`;
+    }
   };
+
+  function pauseData(view, action) {
+    return {
+      view: view || 'menu', action: action || '',
+      time: fmtTime(state.time), tapes: state.tapes, sanity: state.sanity
+    };
+  }
+
+  // 暫停面板的預設焦點：主選單停在「繼續遊戲」；二次確認停在「取消」（防手滑）；說明頁停在「返回」
+  function focusPauseDefault() {
+    if (state.mode !== 'paused') return;
+    const box = hud.screen.querySelector('.mz-pause');
+    if (!box) return;
+    const el = box.classList.contains('mz-pause-confirm') ? $('mz-pm-confirm-no')
+      : box.classList.contains('mz-pause-help') ? $('mz-pm-help-back')
+      : $('mz-resume');
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+  }
+
+  // 切換暫停面板的子頁（menu / help / confirm），不改變 state.mode
+  function showPause(view, action) {
+    if (state.mode !== 'paused') return;
+    showScreen('paused', pauseData(view, action));
+  }
+
+  function bindPause() {
+    const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+    on('mz-pm-restart', () => showPause('confirm', 'restart'));
+    on('mz-pm-title', () => showPause('confirm', 'title'));
+    on('mz-pm-help', () => showPause('help'));
+    on('mz-pm-help-back', () => showPause('menu'));
+    on('mz-pm-confirm-no', () => showPause('menu'));
+    on('mz-pm-confirm-yes', () => {
+      const box = hud.screen.querySelector('.mz-pause-confirm');
+      const act = box && box.getAttribute('data-confirm');
+      if (act === 'title') toTitle(); else beginRun();
+    });
+    // 滑鼠移到／鍵盤移到哪一項，說明列就跟著換
+    const desc = $('mz-pause-desc');
+    hud.screen.querySelectorAll('.mz-pm-item[data-desc]').forEach(el => {
+      const set = () => { if (desc) desc.textContent = el.getAttribute('data-desc'); };
+      el.addEventListener('mouseenter', set);
+      el.addEventListener('focus', set);
+    });
+    focusPauseDefault();
+  }
 
   function showScreen(kind, data) {
     if (!kind) { hud.screen.classList.remove('on'); hud.screen.innerHTML = ''; if (L3) L3.setActive(false); return; }
-    hud.screen.innerHTML = SCREENS[kind](data || {});
+    let d = data || {};
+    if (kind === 'paused') d = Object.assign(pauseData(), d);
+    hud.screen.innerHTML = SCREENS[kind](d);
     hud.screen.classList.add('on');
     if (L3) L3.setActive(kind === 'title');
-    const s = $('mz-start'), a = $('mz-again'), r = $('mz-resume'), o = $('mz-set-open');
+    const s = $('mz-start'), a = $('mz-again'), r = $('mz-resume'), o = $('mz-set-open'), t = $('mz-to-title');
     if (s) s.onclick = () => beginRun();
     if (a) a.onclick = () => beginRun();
     if (r) r.onclick = () => resumeRun();
     if (o && SET) o.onclick = () => SET.show();
+    if (t) t.onclick = () => toTitle();
+    if (kind === 'paused') bindPause();
     // 標題面板：學生角色選擇（存 localStorage，與聯機版共用；3D 教室裡即時換人）
     if (kind === 'title' && window.MZAvatars) {
       window.MZAvatars.picker($('mz-avatars'), function (id) { if (L3) L3.setAvatar(id); });
@@ -63300,10 +63505,37 @@ window.GLTFLoader = GLTFLoader;
     if (hud.sens) hud.sens.textContent = (sensIdx + 1) + '/' + SENS_STEPS.length;
   }
 
+  // 暫停選單的鍵盤操作：↑ ↓ 選擇、Enter / Space 確認、Esc（或自訂的暫停鍵）繼續遊戲 / 退回上一層
+  function pauseMenuKey(e) {
+    const items = Array.from(hud.screen.querySelectorAll('.mz-pm-item'));
+    if (!items.length) return;
+    const cur = items.indexOf(document.activeElement);
+    if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      const step = e.code === 'ArrowDown' ? 1 : -1;
+      items[(cur + step + items.length) % items.length].focus();
+      return;
+    }
+    if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
+      e.preventDefault();
+      (cur >= 0 ? items[cur] : items[0]).click();
+      return;
+    }
+    if (e.code === bound('pause') || e.code === 'Escape') {
+      e.preventDefault();
+      // 主選單：再按一次 Esc = 繼續遊戲；子頁（說明 / 確認）：Esc = 退回主選單
+      if ($('mz-resume')) resumeRun(); else showPause('menu');
+      return;
+    }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Tab') e.preventDefault();
+  }
+
   function bindInput() {
     addEventListener('keydown', e => {
+      if (SET && SET.isOpen()) { keys[e.code] = false; return; }
+      if (e.defaultPrevented) return;                       // 已被設定面板攔下的按鍵，不再進暫停選單
       keys[e.code] = true;
-      if (SET && SET.isOpen()) return;
+      if (state.mode === 'paused') { keys[e.code] = false; pauseMenuKey(e); return; }
       if (e.code === bound('flashlight') && state.mode === 'playing') toggleFlash();
       if (e.code === bound('pause') && state.mode === 'playing') pauseRun();
       // 轉視角靈敏度：[ ] 或 - = 增減檔位（同步回設定面板）
@@ -63846,7 +64078,7 @@ window.GLTFLoader = GLTFLoader;
   }
 
   function beginRun() {
-    AU.init(); AU.resume();
+    AU.init(); AU.resume(); AU.duck(false);
     resetWorld();
     state.mode = 'playing';
     showScreen(null);
@@ -63861,14 +64093,44 @@ window.GLTFLoader = GLTFLoader;
   function pauseRun() {
     if (state.mode !== 'playing') return;
     state.mode = 'paused';
-    showScreen('paused');
+    for (const k in keys) keys[k] = false;
+    if (document.exitPointerLock) document.exitPointerLock();
+    wasPointerLocked = false;
+    if (AU.duck) AU.duck(true);          // 底噪壓低，像被隔在門外
+    showPause('menu');
   }
 
   function resumeRun() {
     if (state.mode !== 'paused') return;
     state.mode = 'playing';
+    if (AU.duck) AU.duck(false);
+    if (AU.resume) AU.resume();
     showScreen(null);
     lockPointer();
+  }
+
+  // 返回主標題：從暫停選單（經二次確認）或死亡 / 勝利畫面呼叫。
+  // 本作沒有自動存檔，這裡把世界、數值、音訊、HUD 全部復位回 boot() 後的標題狀態。
+  function toTitle() {
+    if (state.mode !== 'paused' && state.mode !== 'dead' && state.mode !== 'won') return;
+    if (document.exitPointerLock) document.exitPointerLock();
+    for (const k in keys) keys[k] = false;
+    wasPointerLocked = false;
+    if (AU.duck) AU.duck(false);
+    if (AU.suspend) AU.suspend();
+    resetWorld();
+    subTimer = 0;
+    hud.sub.classList.remove('on');
+    hud.red.style.opacity = '';
+    hud.vignette.style.opacity = '';
+    hud.flash.classList.remove('on');
+    hud.glitch.classList.remove('on');
+    hud.popup.classList.remove('on');
+    hud.face.classList.remove('on');
+    hud.root.classList.remove('on');
+    hud.osd.classList.remove('on');
+    state.mode = 'title';
+    showScreen('title');
   }
 
   /* ==========================================================
@@ -63882,7 +64144,9 @@ window.GLTFLoader = GLTFLoader;
     if (SET) SET.init({
       onChange: applySettings,
       onApply: applySettings,
-      onOpen: () => { if (state.mode === 'playing') pauseRun(); }
+      onOpen: () => { if (state.mode === 'playing') pauseRun(); },
+      // 設定面板關閉（Esc / × / 取消 / 確定）後，若仍在暫停選單就把焦點還給它
+      onClose: () => { if (state.mode === 'paused') focusPauseDefault(); }
     });
     layoutWorld();
     buildScene();
@@ -63935,6 +64199,23 @@ window.GLTFLoader = GLTFLoader;
       return { reachable: ok, total: N * N, all: ok === N * N };
     },
     start() { beginRun(); },
+    /** ESC 暫停選單（回歸測試用） */
+    pause() { pauseRun(); },
+    resume() { resumeRun(); },
+    toTitle() { toTitle(); },
+    pauseState() {
+      const box = hud.screen.querySelector('.mz-pause');
+      return {
+        on: hud.screen.classList.contains('on'),
+        view: box ? (box.classList.contains('mz-pause-confirm') ? 'confirm' : box.classList.contains('mz-pause-help') ? 'help' : 'menu') : null,
+        confirm: box ? (box.getAttribute('data-confirm') || null) : null,
+        items: box ? Array.from(box.querySelectorAll('.mz-pm-item')).map(b => b.id) : [],
+        focus: (document.activeElement && document.activeElement.id) || null,
+        desc: (hud.screen.querySelector('#mz-pause-desc') || {}).textContent || null,
+        audioDucked: !!AU.ducked,
+        screen: hud.screen.className
+      };
+    },
     go(cx, cy) { player.x = wx(cx); player.z = wz(cy); },
     look(yaw, pitch) { player.yaw = yaw; if (pitch != null) player.pitch = pitch; },
     /** 滑鼠視角狀態（回歸測試用）：yaw/pitch、輸入路徑與免按鍵旗標 */

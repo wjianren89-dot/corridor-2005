@@ -47,6 +47,7 @@
     lastScareAt: 0, lastBubbleAt: 0, downedIds: new Set(),
     poweredZones: 0, everPowered: 0, doorMissing: 0,
     sensIdx: 2,   // 轉視角靈敏度檔位（0..4），預設第 3 檔 0.0030
+    menu: false, menuView: 'menu',   // ESC 選單（聯機中：繼續 / 選項 / 操作說明 / 離開房間）
   };
   var SENS_STEPS = [0.0018, 0.0024, 0.0030, 0.0038, 0.0048];
   function setSens(idx) {
@@ -977,6 +978,7 @@
       else onBinary(ev.data);
     };
     ws.onclose = function () {
+      if (S.menu) netMenuHide();
       if (S.phase === 'playing') { S.phase = 'lobby'; showScreen('連線中斷。90 秒內重新加入可回到原位。'); }
       else lobbyMsg('連線已關閉', true);
       $('mz-start').disabled = true;
@@ -998,6 +1000,7 @@
       case 'players': renderPlayers(m.players || []); break;
       case 'start': onStart(m); break;
       case 'lobby': {
+        if (S.menu) netMenuHide();
         S.phase = 'lobby'; S.vault = new MZ.Vault(3);
         var card = $('mz-endcard'); if (card) card.remove();
         showScreen('本局結束，房主可重新開始。'); break;
@@ -1096,6 +1099,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function onStart(m) {
+    if (S.menu) netMenuHide();
     S.phase = 'playing'; S.seed = m.seed; S.tier = m.tier;
     S.hasLookPos = false; // 開局重建免按鍵視角基準
     S.world = MZ.buildWorld(m.seed, m.count);
@@ -1122,6 +1126,7 @@
   }
 
   function onEnd(m) {
+    if (S.menu) netMenuHide();
     S.phase = 'ended';
     if (document.pointerLockElement) document.exitPointerLock();
     var old = $('mz-endcard'); if (old) old.remove();
@@ -1166,12 +1171,108 @@
 
   function send(obj) { if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify(obj)); }
 
+  /* ---------------- ESC 選單（聯機中：繼續 / 選項 / 操作說明 / 離開房間） ----------------
+     聯機沒有「暫停世界」這回事：選單打開時角色原地站定（20Hz 持續送零輸入），
+     其他人照常走。設定面板（z-index 9999）蓋在選單之上，關閉後把焦點還給選單。 */
+  function netMenuShow(view) {
+    var el = $('mz-pause'); if (!el) return;
+    S.menu = true; S.menuView = view || 'menu';
+    el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+    Array.prototype.forEach.call(el.querySelectorAll('.mz-pause-view'), function (v) {
+      v.classList.toggle('on', v.getAttribute('data-view') === S.menuView);
+    });
+    if (S.menuView === 'menu') { var d = $('mz-pause-desc'); if (d) d.textContent = '↑ ↓ 選擇 · Enter 確認 · Esc 繼續'; }
+    netMenuFocus();
+  }
+  function netMenuFocus() {
+    var el = $('mz-pause'); if (!el || !S.menu) return;
+    var target = S.menuView === 'confirm' ? $('mz-pm-leave-no')
+      : S.menuView === 'help' ? $('mz-pm-help-back') : $('mz-pm-resume');
+    if (target) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
+  }
+  function netMenuHide() {
+    var el = $('mz-pause');
+    S.menu = false; S.keys = {};
+    if (el) { el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); }
+  }
+  function openNetMenu() {
+    if (S.phase !== 'playing' || S.menu) return;
+    S.keys = {};
+    // 放開所有「按住」類輸入（合閘 / 救援），免得選單開著時還在幫別人按
+    if (S.holding) { S.holding = false; send({ t: 'hold', on: false }); }
+    if (S.rescueTarget !== null) { send({ t: 'rescue', on: false, target: S.rescueTarget }); S.rescueTarget = null; }
+    if (document.pointerLockElement) document.exitPointerLock();
+    netMenuShow('menu');
+  }
+  function closeNetMenu() {
+    if (!S.menu) return;
+    netMenuHide();
+    if (S.phase === 'playing') { S.hasLookPos = false; lockPointer(); }
+  }
+  // 離開房間：主動關閉 WS 並回到大廳（不經過 onclose 的「連線中斷」分支）
+  function leaveRoom() {
+    netMenuHide();
+    var wasHost = !!S.host;
+    S.phase = 'lobby'; S.loopFrozen = false;
+    var ws = S.ws; S.ws = null;
+    if (ws) { try { ws.onclose = null; ws.close(); } catch (e) { } }
+    if (document.pointerLockElement) document.exitPointerLock();
+    var card = $('mz-endcard'); if (card) card.remove();
+    S.vault = new MZ.Vault(3);
+    S.holding = false; S.rescueTarget = null; S.downedIds.clear();
+    $('mz-start').disabled = true;
+    showScreen('已離開房間' + (wasHost ? '（房主已轉交給其他隊友）' : '') + '。可以重新建立或加入房間。');
+  }
+  function netMenuKey(e) {
+    var el = $('mz-pause'); if (!el) return;
+    var view = el.querySelector('.mz-pause-view.on');
+    var items = view ? Array.prototype.slice.call(view.querySelectorAll('.mz-pm-item')) : [];
+    if (!items.length) return;
+    var cur = items.indexOf(document.activeElement);
+    if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      var step = e.code === 'ArrowDown' ? 1 : -1;
+      items[(cur + step + items.length) % items.length].focus();
+      return;
+    }
+    if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
+      e.preventDefault();
+      (cur >= 0 ? items[cur] : items[0]).click();
+      return;
+    }
+    if (e.code === bound('pause') || e.code === 'Escape') {
+      e.preventDefault();
+      if (S.menuView === 'menu') closeNetMenu(); else netMenuShow('menu');
+      return;
+    }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Tab') e.preventDefault();
+  }
+  function bindNetMenu() {
+    var el = $('mz-pause'); if (!el) return;
+    var on = function (id, fn) { var b = $(id); if (b) b.onclick = fn; };
+    on('mz-pm-resume', closeNetMenu);
+    on('mz-pm-settings', function () { if (SET) SET.show(); });
+    on('mz-pm-help', function () { netMenuShow('help'); });
+    on('mz-pm-help-back', function () { netMenuShow('menu'); });
+    on('mz-pm-leave', function () { netMenuShow('confirm'); });
+    on('mz-pm-leave-no', function () { netMenuShow('menu'); });
+    on('mz-pm-leave-yes', leaveRoom);
+    var desc = $('mz-pause-desc');
+    Array.prototype.forEach.call(el.querySelectorAll('.mz-pm-item[data-desc]'), function (b) {
+      var set = function () { if (desc) desc.textContent = b.getAttribute('data-desc'); };
+      b.addEventListener('mouseenter', set);
+      b.addEventListener('focus', set);
+    });
+  }
+
   /* ---------------- 輸入 ---------------- */
   function bindInput() {
     var sensEl = $('mz-sens');
     if (sensEl) sensEl.textContent = (S.sensIdx + 1) + '/' + SENS_STEPS.length;
     document.addEventListener('keydown', function (e) {
       if (SET && SET.isOpen()) { S.keys[e.code] = false; return; }
+      if (e.defaultPrevented) return;     // 已被設定面板（capture）處理掉的按鍵，不再進選單
+      if (S.menu) { netMenuKey(e); return; }
       S.keys[e.code] = true;
       AU.unlock();
       // 轉視角靈敏度：[ ] 或 - = 增減檔位（同步回設定面板）
@@ -1184,6 +1285,7 @@
         if (SET) SET.set('controls.mouse_sensitivity', (S.sensIdx + 1) / 5);
       }
       if (S.phase !== 'playing') return;
+      if (e.code === bound('pause')) { e.preventDefault(); openNetMenu(); return; }
       if (e.code === bound('flashlight')) {
         S.flashWanted = !S.flashWanted; send({ t: 'flash', on: S.flashWanted }); AU.tape();
       }
@@ -1212,7 +1314,7 @@
       S.pitch = MZ.clamp((S.pitch || 0) - (setInvertY ? -dy : dy) * sens, -1.2, 1.2);
     }
     document.addEventListener('mousemove', function (e) {
-      if (S.phase !== 'playing') return;
+      if (S.phase !== 'playing' || S.menu) return;
       if (document.pointerLockElement === $('mz-canvas')) {
         S.hasLookPos = false;
         applyLook(e.movementX || 0, e.movementY || 0);
@@ -1244,6 +1346,11 @@
     // 20Hz input
     setInterval(function () {
       if (S.phase !== 'playing' || !S.ws || S.ws.readyState !== 1) return;
+      if (S.menu) {
+        // 選單開啟時：持續送「零輸入」讓服務端把角色停在原地（聯機不暫停世界，但人不會自己往前走）
+        S.ws.send(MZ.Proto.packInput(0, 0, S.yaw, S.flashWanted ? F.LIGHT_ON : 0, (S.seq = (S.seq || 0) + 1) & 255));
+        return;
+      }
       var f = 0, k = S.keys;
       var fwd = (k[bound('forward')] ? 1 : 0) - (k[bound('backward')] ? 1 : 0);
       var side = (k[bound('right')] ? 1 : 0) - (k[bound('left')] ? 1 : 0);
@@ -1445,9 +1552,11 @@
     if (SET) SET.init({
       onChange: applySettings,
       onApply: applySettings,
-      onOpen: function () { if (document.pointerLockElement) document.exitPointerLock(); }
+      onOpen: function () { if (document.pointerLockElement) document.exitPointerLock(); },
+      // 設定面板關閉後，若 ESC 選單還開著就把焦點還給它（鍵盤可繼續操作）
+      onClose: function () { if (S.menu) netMenuFocus(); }
     });
-    initRenderer(); bindInput(); requestAnimationFrame(frame);
+    initRenderer(); bindInput(); bindNetMenu(); requestAnimationFrame(frame);
     if (L3) L3.init({ renderer: R.renderer, host: $('mz-screen') });
     // 診斷入口：供回歸測試與現場除錯讀取內部狀態，不參與遊戲邏輯
     window.__MZNET = {
@@ -1468,6 +1577,18 @@
       resetLookBaseline: function () { S.hasLookPos = false; },
       settings: function () { return SET ? JSON.parse(JSON.stringify(SET.state)) : null; },
       openSettings: function () { if (SET) SET.show(); },
+      /** ESC 選單（回歸測試用）：開 / 關 / 切子頁 / 離開房間 */
+      menu: {
+        open: openNetMenu, close: closeNetMenu, show: netMenuShow, leave: leaveRoom,
+        state: function () {
+          var el = $('mz-pause'), view = el && el.querySelector('.mz-pause-view.on');
+          return {
+            open: !!S.menu, view: S.menuView || null,
+            items: view ? Array.prototype.map.call(view.querySelectorAll('.mz-pm-item'), function (b) { return b.id; }) : [],
+            focus: (document.activeElement && document.activeElement.id) || null
+          };
+        }
+      },
       /** 考場層狀態（回歸測試用）*/
       examState: function () {
         var E = R.exam;
@@ -1513,6 +1634,7 @@
           hasCone: !!R.cone, coneOpacity: R.coneMat.uniforms.uOpacity.value,
           pointLights: R.lampPool.length,
           lobby3d: L3 ? L3.state() : null,
+          menu: !!S.menu,
           avatar: window.MZAvatars ? window.MZAvatars.selected() : null,
           externalRefs: 0,
         };

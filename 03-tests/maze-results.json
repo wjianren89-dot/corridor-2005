@@ -40,9 +40,9 @@
    "name": "存在環路（不是純樹狀迷宮，能逃）",
    "ok": true,
    "extra": {
-    "innerWalls": 338,
+    "innerWalls": 359,
     "perfectTreeWalls": 484,
-    "loopBudget": 146
+    "loopBudget": 125
    }
   },
   {
@@ -66,8 +66,8 @@
    "extra": {
     "dists": [
      20,
-     18,
-     9,
+     22,
+     13,
      8,
      18
     ]
@@ -78,31 +78,31 @@
    "ok": true,
    "extra": {
     "mode": "playing",
-    "batt": 0.99979672
+    "batt": 0.9973901200000038
    }
   },
   {
    "name": "電量初始為滿",
    "ok": true,
    "extra": {
-    "batt": 0.99979672
+    "batt": 0.9973901200000038
    }
   },
   {
    "name": "畫面可讀（亮部 p95 > 45，走廊兩側看得見）",
    "ok": true,
    "extra": {
-    "p95": 84,
-    "p99": 98,
-    "mean": 29.7
+    "p95": 80,
+    "p99": 95,
+    "mean": 35.5
    }
   },
   {
    "name": "黑色佔比合理（暗是刻意的，但不能全黑）",
    "ok": true,
    "extra": {
-    "mean": 29.7,
-    "litPct": 44.3
+    "mean": 35.5,
+    "litPct": 52.4
    }
   },
   {
@@ -116,15 +116,15 @@
    "name": "關掉手電筒畫面顯著變暗",
    "ok": true,
    "extra": {
-    "p95on": 84,
-    "p95off": 9
+    "p95on": 80,
+    "p95off": 12
    }
   },
   {
    "name": "電量隨時間下降",
    "ok": true,
    "extra": {
-    "batt": 0.9887
+    "batt": 0.9862
    }
   },
   {

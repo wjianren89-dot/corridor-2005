@@ -1,0 +1,345 @@
+{
+ "total": 45,
+ "pass": 45,
+ "fail": [],
+ "rows": [
+  {
+   "name": "單機·初始為標題畫面",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·Esc 進入暫停",
+   "ok": true,
+   "extra": {
+    "on": true,
+    "view": "menu",
+    "confirm": null,
+    "items": [
+     "mz-resume",
+     "mz-pm-restart",
+     "mz-set-open",
+     "mz-pm-help",
+     "mz-pm-title"
+    ],
+    "focus": "mz-resume",
+    "desc": "回到走廊。手電筒還亮著。",
+    "audioDucked": true,
+    "screen": "on"
+   }
+  },
+  {
+   "name": "單機·暫停選單五個選項齊備",
+   "ok": true,
+   "extra": [
+    "mz-resume",
+    "mz-pm-restart",
+    "mz-set-open",
+    "mz-pm-help",
+    "mz-pm-title"
+   ]
+  },
+  {
+   "name": "單機·選項文字：繼續遊戲/重新開始/選項設置/操作說明/返回主標題",
+   "ok": true,
+   "extra": "PAUSED·錄影暫停 暫 停 存活0:00 磁帶0 / 5 理智100 走廊在等你。● 01繼 續 遊 戲Esc 02重 新 開 始 03選 項 設 置 04操 作 說 明 05返 回 主 標 題 回到走廊。手電筒還亮著。 本作不會自動存檔 · 返回主標題後本局進度將會遺失"
+  },
+  {
+   "name": "單機·預設焦點在「繼續遊戲」、底噪已壓低",
+   "ok": true,
+   "extra": {
+    "focus": "mz-resume",
+    "ducked": true
+   }
+  },
+  {
+   "name": "單機·暫停時存活時間凍結",
+   "ok": true,
+   "extra": {
+    "t0": 0.15,
+    "t1": 0.15
+   }
+  },
+  {
+   "name": "單機·暫停選單再按 Esc 回到走廊",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·暫停面板顯示存活 / 磁帶 / 理智",
+   "ok": true,
+   "extra": "PAUSED·錄影暫停 暫 停 存活1:40 磁帶3 / 5 理智100 走廊在等你。● 01繼 續 遊 戲Esc 02重 新 開 始 03選 項 設 置 04操 作 說 明 05"
+  },
+  {
+   "name": "單機·選單可開啟選項設置（仍為 paused）",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·設定關閉後回到暫停選單（未被 Esc 一併關掉）",
+   "ok": true,
+   "extra": {
+    "on": true,
+    "view": "menu",
+    "confirm": null,
+    "items": [
+     "mz-resume",
+     "mz-pm-restart",
+     "mz-set-open",
+     "mz-pm-help",
+     "mz-pm-title"
+    ],
+    "focus": "mz-resume",
+    "desc": "回到走廊。手電筒還亮著。",
+    "audioDucked": true,
+    "screen": "on"
+   }
+  },
+  {
+   "name": "單機·↓ 移到「重新開始」且說明列更新",
+   "ok": true,
+   "extra": {
+    "focus": "mz-pm-restart",
+    "desc": "從便利店後門重新開始。本局進度會清空。"
+   }
+  },
+  {
+   "name": "單機·↓ 移到「選項設置」",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·↑ 回到「繼續遊戲」",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·操作說明子頁（顯示按鍵與提示）",
+   "ok": true,
+   "extra": {
+    "view": "help",
+    "focus": "mz-pm-help-back"
+   }
+  },
+  {
+   "name": "單機·說明頁 Esc 退回主選單",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·重新開始需二次確認（預設焦點在取消）",
+   "ok": true,
+   "extra": {
+    "confirm": "restart",
+    "focus": "mz-pm-confirm-no"
+   }
+  },
+  {
+   "name": "單機·確認框選取消 → 回主選單",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·確認重開 → 回到走廊且本局數值清空",
+   "ok": true,
+   "extra": {
+    "mode": "playing",
+    "on": false,
+    "time": 0.05,
+    "tapes": 0,
+    "hud": true
+   }
+  },
+  {
+   "name": "單機·返回主標題需二次確認（提示進度不保存）",
+   "ok": true,
+   "extra": {
+    "confirm": "title",
+    "focus": "mz-pm-confirm-no"
+   }
+  },
+  {
+   "name": "單機·返回確認 Esc → 回主選單",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·返回主標題 → mode=title、HUD 收起、數值復位",
+   "ok": true,
+   "extra": {
+    "mode": "title",
+    "view": null,
+    "hud": false,
+    "osd": false
+   }
+  },
+  {
+   "name": "單機·標題面板恢復（可再推門進去）",
+   "ok": true,
+   "extra": "CORRIDOR ENGINE FROM SURVEILLANCE · 2005 長廊·2005 二〇〇五 · 十人聯機"
+  },
+  {
+   "name": "單機·從標題再次開局正常且 Esc 暫停仍可用",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·再開局後 Esc 暫停正常",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "單機·死亡畫面出現「返回主標題」",
+   "ok": true,
+   "extra": {
+    "mode": "dead",
+    "hasBtn": true
+   }
+  },
+  {
+   "name": "單機·死亡後返回主標題",
+   "ok": true,
+   "extra": {
+    "mode": "title"
+   }
+  },
+  {
+   "name": "聯機·Esc 打開選單（資料仍為 playing，世界不暫停）",
+   "ok": true,
+   "extra": {
+    "open": true,
+    "view": "menu",
+    "items": [
+     "mz-pm-resume",
+     "mz-pm-settings",
+     "mz-pm-help",
+     "mz-pm-leave"
+    ],
+    "focus": "mz-pm-resume"
+   }
+  },
+  {
+   "name": "聯機·選單四個選項齊備",
+   "ok": true,
+   "extra": [
+    "mz-pm-resume",
+    "mz-pm-settings",
+    "mz-pm-help",
+    "mz-pm-leave"
+   ]
+  },
+  {
+   "name": "聯機·選單文字：繼續遊戲/選項設置/操作說明/離開房間",
+   "ok": true,
+   "extra": "PAUSED·聯機中 暫 停 走廊不會等你 —— 其他人還在走。 01繼 續 遊 戲Esc 02選 項 設 置 03操 作 說 明 04離 開 房 間 回到走廊。其他人還在等你。 操 作 說 明 W A S D 移動 · Shift 奔跑 "
+  },
+  {
+   "name": "聯機·預設焦點在「繼續遊戲」",
+   "ok": true,
+   "extra": "mz-pm-resume"
+  },
+  {
+   "name": "聯機·另一名玩家不受影響（仍在 playing、無選單）",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "聯機·開選單前確實有在移動（按鍵前進）",
+   "ok": true,
+   "extra": {
+    "key": "KeyW",
+    "movedBefore": 0.86
+   }
+  },
+  {
+   "name": "聯機·選單打開時角色停在原地（20Hz 送零輸入）",
+   "ok": true,
+   "extra": {
+    "drift": 0
+   }
+  },
+  {
+   "name": "聯機·↓ 移到「選項設置」",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "聯機·↑ 回到「繼續遊戲」",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "聯機·選單可開啟選項設置",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "聯機·設定關閉後回到選單（未被同一個 Esc 關掉）",
+   "ok": true,
+   "extra": {
+    "open": true,
+    "view": "menu",
+    "items": [
+     "mz-pm-resume",
+     "mz-pm-settings",
+     "mz-pm-help",
+     "mz-pm-leave"
+    ],
+    "focus": "mz-pm-resume"
+   }
+  },
+  {
+   "name": "聯機·操作說明子頁（顯示按鍵與提示）",
+   "ok": true,
+   "extra": {
+    "view": "help",
+    "focus": "mz-pm-help-back"
+   }
+  },
+  {
+   "name": "聯機·說明頁 Esc 退回主選單",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "聯機·Esc 關閉選單回到遊戲",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "聯機·離開房間需二次確認（預設焦點在取消）",
+   "ok": true,
+   "extra": {
+    "view": "confirm",
+    "focus": "mz-pm-leave-no"
+   }
+  },
+  {
+   "name": "聯機·確認框選取消 → 回主選單",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "聯機·離開房間 → 回到大廳並顯示提示",
+   "ok": true,
+   "extra": {
+    "phase": "lobby",
+    "menu": false,
+    "on": false,
+    "hidden": false,
+    "msg": "已離開房間（房主已轉交給其他隊友）。可以重新建立或加入房間。",
+    "ws": false
+   }
+  },
+  {
+   "name": "聯機·另一名玩家仍在遊戲中（房間未被關掉）",
+   "ok": true,
+   "extra": null
+  },
+  {
+   "name": "全程無 JavaScript 例外",
+   "ok": true,
+   "extra": []
+  }
+ ]
+}

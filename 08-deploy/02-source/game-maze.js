@@ -58,14 +58,25 @@
     ctx: null, master: null, ready: false, muted: false,
     drone: null, wind: null, heartT: 0, unwatch: [],
     ch: { sfx: 1, music: 1, voice: 1 },
+    vol: 1, ducked: false,     // vol=主音量；ducked=暫停時把總音量壓低（選單裡只剩悶響）
 
     applyVolume(a) {
       if (!a) return;
       this.ch = { sfx: a.sfx_volume, music: a.music_volume, voice: a.voice_volume };
+      this.vol = a.master_volume;
       if (!this.ctx) return;
-      if (this.master) this.master.gain.value = 0.85 * a.master_volume;
+      if (this.master) this.master.gain.value = 0.85 * a.master_volume * (this.ducked ? 0.12 : 1);
       if (this.drone) this.drone.gain.value = 0.055 * a.ambient_volume;
       if (this.wind) this.wind.gain.value = 0.05 * a.ambient_volume;
+    },
+
+    // 暫停選單：底噪壓到 12%，回到走廊再恢復（不直接切斷，保留「走廊在等你」的壓迫感）
+    duck(on) {
+      this.ducked = !!on;
+      if (!this.ctx || !this.master) return;
+      const v = 0.85 * (this.vol == null ? 1 : this.vol) * (this.ducked ? 0.12 : 1);
+      try { this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.06); }
+      catch (e) { this.master.gain.value = v; }
     },
 
     init() {
@@ -105,6 +116,12 @@
     },
 
     resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
+
+    // 回到主標題：整條音訊掛起，下次開局由 resume() 喚醒
+    suspend() {
+      if (!this.ctx || this.ctx.state !== 'running') return;
+      try { const p = this.ctx.suspend(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    },
 
     // 一次性噪音爆破（腳步、撞擊、抓扯）
     burst(o) {
@@ -2157,7 +2174,10 @@
           <div>存活<b>${s.time}</b></div>
           <div>磁帶<b>${s.tapes} / ${TAPE_TOTAL}</b></div>
         </div>
-        <button class="mz-again" id="mz-again">再 走 一 次</button>
+        <div class="mz-end-btns">
+          <button class="mz-again" id="mz-again">再 走 一 次</button>
+          <button class="mz-again mz-again-ghost" id="mz-to-title">返 回 主 標 題</button>
+        </div>
       </div>`,
     won: (s) => `
       <div class="mz-panel mz-end mz-win">
@@ -2168,28 +2188,133 @@
           <div>耗時<b>${s.time}</b></div>
           <div>理智<b>${Math.round(s.sanity)}</b></div>
         </div>
-        <button class="mz-again" id="mz-again">再 走 一 次</button>
+        <div class="mz-end-btns">
+          <button class="mz-again" id="mz-again">再 走 一 次</button>
+          <button class="mz-again mz-again-ghost" id="mz-to-title">返 回 主 標 題</button>
+        </div>
       </div>`,
-    paused: () => `
-      <div class="mz-panel">
-        <h1 style="font-size:clamp(28px,4vw,40px)">暫 停</h1>
+    // ── ESC 暫停選單（恐怖遊戲慣例：縱向清單＋說明列＋二次確認）──
+    // view: menu（主選單）| help（操作說明）| confirm（重新開始 / 返回主標題 的二次確認）
+    paused: (s) => {
+      const view = s.view || 'menu';
+      const head = `
+        <div class="mz-pause-tag"><i></i>PAUSED<span>·</span>錄影暫停</div>
+        <h1>暫 停</h1>
         <div class="mz-sep"></div>
-        <p class="mz-lead">走廊在等你。</p>
-        <button class="mz-again" id="mz-resume">繼 續 走</button>
-        <button class="mz-set-link" id="mz-set-open">設　置</button>
-      </div>`
+        <div class="mz-pause-stat">
+          <div>存活<b>${s.time}</b></div>
+          <div>磁帶<b>${s.tapes} / ${TAPE_TOTAL}</b></div>
+          <div>理智<b>${Math.round(s.sanity)}</b></div>
+        </div>`;
+      if (view === 'help') {
+        return `
+        <div class="mz-panel mz-pause mz-pause-sub mz-pause-help">
+          ${head}
+          <div class="mz-pause-cap">操 作 說 明</div>
+          <ul class="mz-how mz-pause-keys">
+            <li><b>W A S D</b> 移動 · <b>Shift</b> 奔跑 · <b>滑鼠</b> 移動即轉視角</li>
+            <li><b>F</b> 手電筒 · <b>[ ]</b> 或 <b>- =</b> 調整視角靈敏度</li>
+            <li><b>Esc</b> 暫停；暫停時再按一次 <b>Esc</b> 回到走廊</li>
+            <li>方向鍵 <b>↑ ↓</b> 選擇 · <b>Enter</b> 確認 · <b>Esc</b> 返回上一層</li>
+            <li>找齊 <b>5 支磁帶</b>，回到那扇<b>亮著紅燈的門</b>。</li>
+            <li>不要盯著它看。你看它越久，它離你越近。</li>
+          </ul>
+          <div class="mz-pause-menu">
+            <button class="mz-pm-item mz-pm-primary" id="mz-pm-help-back"><i>←</i><span>返 回 暫 停 選 單</span></button>
+          </div>
+        </div>`;
+      }
+      if (view === 'confirm') {
+        const toTitle = s.action === 'title';
+        return `
+        <div class="mz-panel mz-pause mz-pause-sub mz-pause-confirm" data-confirm="${toTitle ? 'title' : 'restart'}">
+          ${head}
+          <p class="mz-pause-warn">${toTitle
+            ? '返回主標題？<br><b>本局進度不會保存</b>，你將回到便利店的後門。'
+            : '重新開始？<br><b>已收集的磁帶與存活時間</b>都會清空。'}</p>
+          <div class="mz-pause-menu mz-pause-menu-row">
+            <button class="mz-pm-item mz-pm-primary" id="mz-pm-confirm-no"><i>←</i><span>取 消</span></button>
+            <button class="mz-pm-item ${toTitle ? 'mz-pm-danger' : ''}" id="mz-pm-confirm-yes"><span>${toTitle ? '確 認 返 回' : '確 認 重 開'}</span></button>
+          </div>
+        </div>`;
+      }
+      return `
+      <div class="mz-panel mz-pause">
+        ${head}
+        <p class="mz-lead">走廊在等你。<span class="mz-pause-blink">●</span></p>
+        <div class="mz-pause-menu" role="menu" aria-label="暫停選單">
+          <button class="mz-pm-item mz-pm-primary" id="mz-resume" role="menuitem" data-desc="回到走廊。手電筒還亮著。"><i>01</i><span>繼 續 遊 戲</span><em>Esc</em></button>
+          <button class="mz-pm-item" id="mz-pm-restart" role="menuitem" data-desc="從便利店後門重新開始。本局進度會清空。"><i>02</i><span>重 新 開 始</span></button>
+          <button class="mz-pm-item" id="mz-set-open" role="menuitem" data-desc="調整畫面、聲音、操作、遊戲與無障礙設定。"><i>03</i><span>選 項 設 置</span></button>
+          <button class="mz-pm-item" id="mz-pm-help" role="menuitem" data-desc="查看操作按鍵與通關提示。"><i>04</i><span>操 作 說 明</span></button>
+          <button class="mz-pm-item mz-pm-danger" id="mz-pm-title" role="menuitem" data-desc="回到主標題畫面。本局進度不會保存。"><i>05</i><span>返 回 主 標 題</span></button>
+        </div>
+        <p class="mz-pause-desc" id="mz-pause-desc">↑ ↓ 選擇 · Enter 確認 · Esc 繼續</p>
+        <p class="mz-pause-foot">本作不會自動存檔 · 返回主標題後本局進度將會遺失</p>
+      </div>`;
+    }
   };
+
+  function pauseData(view, action) {
+    return {
+      view: view || 'menu', action: action || '',
+      time: fmtTime(state.time), tapes: state.tapes, sanity: state.sanity
+    };
+  }
+
+  // 暫停面板的預設焦點：主選單停在「繼續遊戲」；二次確認停在「取消」（防手滑）；說明頁停在「返回」
+  function focusPauseDefault() {
+    if (state.mode !== 'paused') return;
+    const box = hud.screen.querySelector('.mz-pause');
+    if (!box) return;
+    const el = box.classList.contains('mz-pause-confirm') ? $('mz-pm-confirm-no')
+      : box.classList.contains('mz-pause-help') ? $('mz-pm-help-back')
+      : $('mz-resume');
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+  }
+
+  // 切換暫停面板的子頁（menu / help / confirm），不改變 state.mode
+  function showPause(view, action) {
+    if (state.mode !== 'paused') return;
+    showScreen('paused', pauseData(view, action));
+  }
+
+  function bindPause() {
+    const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+    on('mz-pm-restart', () => showPause('confirm', 'restart'));
+    on('mz-pm-title', () => showPause('confirm', 'title'));
+    on('mz-pm-help', () => showPause('help'));
+    on('mz-pm-help-back', () => showPause('menu'));
+    on('mz-pm-confirm-no', () => showPause('menu'));
+    on('mz-pm-confirm-yes', () => {
+      const box = hud.screen.querySelector('.mz-pause-confirm');
+      const act = box && box.getAttribute('data-confirm');
+      if (act === 'title') toTitle(); else beginRun();
+    });
+    // 滑鼠移到／鍵盤移到哪一項，說明列就跟著換
+    const desc = $('mz-pause-desc');
+    hud.screen.querySelectorAll('.mz-pm-item[data-desc]').forEach(el => {
+      const set = () => { if (desc) desc.textContent = el.getAttribute('data-desc'); };
+      el.addEventListener('mouseenter', set);
+      el.addEventListener('focus', set);
+    });
+    focusPauseDefault();
+  }
 
   function showScreen(kind, data) {
     if (!kind) { hud.screen.classList.remove('on'); hud.screen.innerHTML = ''; if (L3) L3.setActive(false); return; }
-    hud.screen.innerHTML = SCREENS[kind](data || {});
+    let d = data || {};
+    if (kind === 'paused') d = Object.assign(pauseData(), d);
+    hud.screen.innerHTML = SCREENS[kind](d);
     hud.screen.classList.add('on');
     if (L3) L3.setActive(kind === 'title');
-    const s = $('mz-start'), a = $('mz-again'), r = $('mz-resume'), o = $('mz-set-open');
+    const s = $('mz-start'), a = $('mz-again'), r = $('mz-resume'), o = $('mz-set-open'), t = $('mz-to-title');
     if (s) s.onclick = () => beginRun();
     if (a) a.onclick = () => beginRun();
     if (r) r.onclick = () => resumeRun();
     if (o && SET) o.onclick = () => SET.show();
+    if (t) t.onclick = () => toTitle();
+    if (kind === 'paused') bindPause();
     // 標題面板：學生角色選擇（存 localStorage，與聯機版共用；3D 教室裡即時換人）
     if (kind === 'title' && window.MZAvatars) {
       window.MZAvatars.picker($('mz-avatars'), function (id) { if (L3) L3.setAvatar(id); });
@@ -2605,10 +2730,37 @@
     if (hud.sens) hud.sens.textContent = (sensIdx + 1) + '/' + SENS_STEPS.length;
   }
 
+  // 暫停選單的鍵盤操作：↑ ↓ 選擇、Enter / Space 確認、Esc（或自訂的暫停鍵）繼續遊戲 / 退回上一層
+  function pauseMenuKey(e) {
+    const items = Array.from(hud.screen.querySelectorAll('.mz-pm-item'));
+    if (!items.length) return;
+    const cur = items.indexOf(document.activeElement);
+    if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      const step = e.code === 'ArrowDown' ? 1 : -1;
+      items[(cur + step + items.length) % items.length].focus();
+      return;
+    }
+    if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
+      e.preventDefault();
+      (cur >= 0 ? items[cur] : items[0]).click();
+      return;
+    }
+    if (e.code === bound('pause') || e.code === 'Escape') {
+      e.preventDefault();
+      // 主選單：再按一次 Esc = 繼續遊戲；子頁（說明 / 確認）：Esc = 退回主選單
+      if ($('mz-resume')) resumeRun(); else showPause('menu');
+      return;
+    }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Tab') e.preventDefault();
+  }
+
   function bindInput() {
     addEventListener('keydown', e => {
+      if (SET && SET.isOpen()) { keys[e.code] = false; return; }
+      if (e.defaultPrevented) return;                       // 已被設定面板攔下的按鍵，不再進暫停選單
       keys[e.code] = true;
-      if (SET && SET.isOpen()) return;
+      if (state.mode === 'paused') { keys[e.code] = false; pauseMenuKey(e); return; }
       if (e.code === bound('flashlight') && state.mode === 'playing') toggleFlash();
       if (e.code === bound('pause') && state.mode === 'playing') pauseRun();
       // 轉視角靈敏度：[ ] 或 - = 增減檔位（同步回設定面板）
@@ -3151,7 +3303,7 @@
   }
 
   function beginRun() {
-    AU.init(); AU.resume();
+    AU.init(); AU.resume(); AU.duck(false);
     resetWorld();
     state.mode = 'playing';
     showScreen(null);
@@ -3166,14 +3318,44 @@
   function pauseRun() {
     if (state.mode !== 'playing') return;
     state.mode = 'paused';
-    showScreen('paused');
+    for (const k in keys) keys[k] = false;
+    if (document.exitPointerLock) document.exitPointerLock();
+    wasPointerLocked = false;
+    if (AU.duck) AU.duck(true);          // 底噪壓低，像被隔在門外
+    showPause('menu');
   }
 
   function resumeRun() {
     if (state.mode !== 'paused') return;
     state.mode = 'playing';
+    if (AU.duck) AU.duck(false);
+    if (AU.resume) AU.resume();
     showScreen(null);
     lockPointer();
+  }
+
+  // 返回主標題：從暫停選單（經二次確認）或死亡 / 勝利畫面呼叫。
+  // 本作沒有自動存檔，這裡把世界、數值、音訊、HUD 全部復位回 boot() 後的標題狀態。
+  function toTitle() {
+    if (state.mode !== 'paused' && state.mode !== 'dead' && state.mode !== 'won') return;
+    if (document.exitPointerLock) document.exitPointerLock();
+    for (const k in keys) keys[k] = false;
+    wasPointerLocked = false;
+    if (AU.duck) AU.duck(false);
+    if (AU.suspend) AU.suspend();
+    resetWorld();
+    subTimer = 0;
+    hud.sub.classList.remove('on');
+    hud.red.style.opacity = '';
+    hud.vignette.style.opacity = '';
+    hud.flash.classList.remove('on');
+    hud.glitch.classList.remove('on');
+    hud.popup.classList.remove('on');
+    hud.face.classList.remove('on');
+    hud.root.classList.remove('on');
+    hud.osd.classList.remove('on');
+    state.mode = 'title';
+    showScreen('title');
   }
 
   /* ==========================================================
@@ -3187,7 +3369,9 @@
     if (SET) SET.init({
       onChange: applySettings,
       onApply: applySettings,
-      onOpen: () => { if (state.mode === 'playing') pauseRun(); }
+      onOpen: () => { if (state.mode === 'playing') pauseRun(); },
+      // 設定面板關閉（Esc / × / 取消 / 確定）後，若仍在暫停選單就把焦點還給它
+      onClose: () => { if (state.mode === 'paused') focusPauseDefault(); }
     });
     layoutWorld();
     buildScene();
@@ -3240,6 +3424,23 @@
       return { reachable: ok, total: N * N, all: ok === N * N };
     },
     start() { beginRun(); },
+    /** ESC 暫停選單（回歸測試用） */
+    pause() { pauseRun(); },
+    resume() { resumeRun(); },
+    toTitle() { toTitle(); },
+    pauseState() {
+      const box = hud.screen.querySelector('.mz-pause');
+      return {
+        on: hud.screen.classList.contains('on'),
+        view: box ? (box.classList.contains('mz-pause-confirm') ? 'confirm' : box.classList.contains('mz-pause-help') ? 'help' : 'menu') : null,
+        confirm: box ? (box.getAttribute('data-confirm') || null) : null,
+        items: box ? Array.from(box.querySelectorAll('.mz-pm-item')).map(b => b.id) : [],
+        focus: (document.activeElement && document.activeElement.id) || null,
+        desc: (hud.screen.querySelector('#mz-pause-desc') || {}).textContent || null,
+        audioDucked: !!AU.ducked,
+        screen: hud.screen.className
+      };
+    },
     go(cx, cy) { player.x = wx(cx); player.z = wz(cy); },
     look(yaw, pitch) { player.yaw = yaw; if (pitch != null) player.pitch = pitch; },
     /** 滑鼠視角狀態（回歸測試用）：yaw/pitch、輸入路徑與免按鍵旗標 */
