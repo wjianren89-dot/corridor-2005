@@ -1,14 +1,19 @@
 {
-  "generatedAt": "2026-12-09T07:21:47.122Z",
+  "generatedAt": "2026-12-16T13:05:39.925Z",
   "algorithm": "sha256",
-  "note": "《長廊 · 2005》十人聯機版交付；2026-12-09 加入滑鼠視角（Pointer Lock + 拖曳兜底）",
+  "note": "2026-12-16 待機大廳可走動（tools/lobby_nav.py 由 GLB 生成 0.15m 導航位圖 lobby-nav.json base64 內聯；lobby3d 鍵盤走位、課桌碰撞滑動、Idle/Walk/Run 切換；出生點改到 [0.88,0,0.60]）；avatar.cjs 29/29。2026-12-16 追加 8 名學生角色（Polyfork CC BY 4.0，glb_slim.py 精簡後 base64 內聯）：單機/聯機共用選擇（localStorage）、3D 教室即時預覽、WS avatar 廣播、遠端玩家 ghost 改用 SkinnedMesh + Idle/Walk/Run 動畫；avatar.cjs 29/29。2026-12-16 等待面板靠左上角並收起 HUD，凸顯 FBX 教室畫面（單機/聯機同步）；2026-12-16 HorrorLevel.fbx 转 GLB 并接入等待大厅：单机标题待机与联机等待共用同一 3D 场景（零外部请求，加载失败回退 2D 封面）；GLB 由 fbx_to_glb.py 解析碰撞体剔除、材质合批；GLTFLoader 内联；双轨守门 9/9。2026-12-15 全面覆蓋舊「境居任務所」品牌：新增單檔大廳 lobby.html（動態血腥封面＋血裂標題＋設定面板，零外部請求），根路由 / 改由大廳提供；服務端健康檢查/啟動日誌/API 提示改為長廊 2005；舊 SSR 首頁下線但 API 保持相容；README/概覽/使用說明與歸檔文檔重新命名。《長廊 · 2005》十人聯機版交付；2026-12-13 待機界面接入動態封面（血腥走廊背景+血裂宋體標題，base64 內聯）；提升轉視角靈敏度並加入 5 檔可調（[ ] / - =）；2026-12-13 改為免按鍵轉視角（移動滑鼠即轉，Pointer Lock 仍是無邊界加分路徑）；2026-12-13 設定面板接入兩版遊戲（五分頁 43 控件，共用模組內聯，FOV/音量/按鍵/無障礙即時生效）；2026-12-14 場景參考圖落地（發光紅字/成排課桌/吊頂格柵/樓梯扶手/CRT，單機聯機同步）；2026-12-14 代入固定「1F 循環殘留層」關卡（教室A/B/C＋儲藏室＋主走廊＋兩側走廊＋循環轉角＋樓梯間，三條循環路線，固定道具與刷新點）；2026-12-14 聯機版同步同一關卡骨架（maze-shared.js carveLoopLayout，15/19/23/27 四檔等比映射），修復 sealZones 開口去重與 pickHatches 確定性降級，maze-net 62/62 加入雙軌守門；2026-12-10 加入追擊實體（Backrooms × 中式千禧年夢核：2.56m 校服瘦長人形／學生證笑臉／空洞黑眼／CRT 掃描線／相位故障／快速追擊）",
   "tests": {
     "server.cjs": "20/20",
     "maze.cjs": "23/23",
     "maze-y2k.cjs": "29/29",
-    "maze-net.cjs": "56/56",
+    "maze-net.cjs": "68/68",
     "maze-online-view.cjs": "23/23",
-    "maze-mouselook.cjs": "18/18"
+    "maze-mouselook.cjs": "29/29",
+    "maze-examhall.cjs": "19/19",
+    "maze-chase.cjs": "21/21",
+    "maze-settings.cjs": "35/35",
+    "maze-lobby3d.cjs": "9/9",
+    "avatar.cjs": "29/29"
   },
   "files": {
     ".gitattributes": {
@@ -28,12 +33,12 @@
       "sha256": "d19e1ed64cb2bdcd33ebe3c534add7996a05a2e1c07c584a6226f39a99ee4e52"
     },
     "02-source/build-maze-online.cjs": {
-      "bytes": 2746,
-      "sha256": "c8a668ebde3a6cb45f31ab8db577109cb56339197637249dd5300513dbf26394"
+      "bytes": 4031,
+      "sha256": "f1e1c74048a21f35c7e9b2cd183f59f4096a0bebc59431819a9ff86ef6e820b6"
     },
     "02-source/build-maze.cjs": {
-      "bytes": 2010,
-      "sha256": "ab97176542f77b8eb9c095aab351864cfc82e9355a407468ce7d9e3356c427b2"
+      "bytes": 2918,
+      "sha256": "b5b7a54ad54fe1c9cd29dd57efb401c5b96920b055c0edf59d466365e75b0123"
     },
     "02-source/build-style-preview.cjs": {
       "bytes": 931,
@@ -108,20 +113,20 @@
       "sha256": "9e3f136960aede063d15d9275881a3051fc7f01fc6c076601703f57963376826"
     },
     "02-source/game-maze-online.css": {
-      "bytes": 10554,
-      "sha256": "fed7791ee7592a8d0bd59f1ebfb350df5b48182362ae6486522d32b22cd3f11d"
+      "bytes": 18771,
+      "sha256": "c915776dc2b0d9ea7963fc9d7a73b8e16e664b8ead8561e568afdca16dd840e1"
     },
     "02-source/game-maze-online.js": {
-      "bytes": 44806,
-      "sha256": "c88f2c7258acf8cffea9f3c8393ac0ce8c587d1bb1a98b0bc51f2745068c19d7"
+      "bytes": 75580,
+      "sha256": "93393fab05dfc397ebb28b5d25194a5cd4e9c6814068d94cda52b7e5ed98530d"
     },
     "02-source/game-maze.css": {
-      "bytes": 12983,
-      "sha256": "6a2ed0e5784556332adbdf0c26ab2b897606f0539f43e8948003a9e2d0af98ac"
+      "bytes": 19709,
+      "sha256": "7513c28cb4d27b75370e089ec3704d54a0119ff1c89016771d47bf142550e3e2"
     },
     "02-source/game-maze.js": {
-      "bytes": 103409,
-      "sha256": "ac872e7b4f33e7b6ac0e1b54db195ec8b826eeb366a96339f9113016f96861bc"
+      "bytes": 138767,
+      "sha256": "3d4c1a9ad04bf8f740810a86bb21f9192d467cfbd6d8dbcaf2723f01a6f7fd3f"
     },
     "02-source/game-place05.css": {
       "bytes": 5582,
@@ -184,16 +189,16 @@
       "sha256": "2c40322761818456e66458aab7237365984c472f4be6f83809bbaae985ee8a95"
     },
     "02-source/maze-hud.html": {
-      "bytes": 1913,
-      "sha256": "d1ebb201c850e6a8a8cb8f1980a069f2601bc58e277db33efd711eb3fc29004f"
+      "bytes": 2005,
+      "sha256": "66233a875cd9724a579a09155df6dcbf192e393b1465d300ef46ac25d812d9f6"
     },
     "02-source/maze-online-hud.html": {
-      "bytes": 3130,
-      "sha256": "f4e196982cfca21b240b82ed5064f9b765cbf460ee39cffecb948d827cae0a03"
+      "bytes": 4925,
+      "sha256": "2f0f814dd1f27670a4de43ae614c207a0698d36e5abc6e818e03feafd3bf9290"
     },
     "02-source/maze-shared.js": {
-      "bytes": 29567,
-      "sha256": "496341795ba5ff41212b66d67cb9731cec9507b9e75819135432541527dcb29b"
+      "bytes": 32392,
+      "sha256": "94370702c60b8fc1db85114cd9109c8cb7286e0768e5acd4a506878fc3982b89"
     },
     "02-source/package.json": {
       "bytes": 348,
@@ -343,6 +348,10 @@
       "bytes": 1314681,
       "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
     },
+    "03-tests/maze-examhall.cjs": {
+      "bytes": 4130,
+      "sha256": "47eba7a359b22dd509d56dc4c845d35628ead2c032d694940c20d2af1cb6ed69"
+    },
     "04-docs/GitHub_相关代码调研.md": {
       "bytes": 22560,
       "sha256": "2cd0a84f3e35892803f9aa170baa5ee4f1048428c7e262c825068dd74853a777"
@@ -395,14 +404,6 @@
       "bytes": 1251,
       "sha256": "ea7ce64f577fbc451a3b509dd316d9273dadd070e1a39c1c65a9a5e167a8fcd1"
     },
-    "04-docs/境居任務所-美术风格提案.md": {
-      "bytes": 27249,
-      "sha256": "3892a8244ac6be8e08a5b8da221e0106fdc847524c7e06c41224c7702b5c20a6"
-    },
-    "04-docs/境居任務所_遊玩與開發說明.md": {
-      "bytes": 41441,
-      "sha256": "28dd3bf88698b61c0f9c4ff92440455662f2eae0339c6c5ceb34f40a2e6730e6"
-    },
     "04-docs/家具款式参考与模型清单.md": {
       "bytes": 5228,
       "sha256": "1731a1a61b9272782ea919d9693153b3b363f68d1163d8a241f538c14a17f00d"
@@ -436,8 +437,8 @@
       "sha256": "58ee8b397791b951da91c117b8b63a48f671e4459b068c7e632049aa5606684d"
     },
     "04-docs/長廊2005_恐怖迷宮說明.md": {
-      "bytes": 14690,
-      "sha256": "feddeb21509590bd38b2aba6b0af3dc0ddcc97433001ca247982368f81b1a9e7"
+      "bytes": 19850,
+      "sha256": "c68d62fc20d6211a6c32b718fa6139f3a4bc52c3a4073bbfa8251521ea27cab7"
     },
     "05-delivery/Loft回廊界面.png": {
       "bytes": 405340,
@@ -460,24 +461,24 @@
       "sha256": "b52312456f4ee02c003a0f21f9dfe4acacc72131ea257ea50c85ecdc358c0449"
     },
     "05-delivery/index.html": {
-      "bytes": 667495,
-      "sha256": "c8daa81482b98218a1d15916de9cd7ce998f9ae77e9b44998e4f1b8d9cd7a846"
+      "bytes": 667490,
+      "sha256": "c7a973ac74271067908786406a57b76122720e28a72866e0797974751f258308"
     },
     "05-delivery/maze-online.html": {
-      "bytes": 1402716,
-      "sha256": "0b24d3464f6406b347cd07c2aa6815166240fe26594a7d1250408cd34f4aa2f8"
+      "bytes": 10697237,
+      "sha256": "290bc5e76918db7192747206eed391645cd69a65a95293b2d0d8b978f3bbd4ef"
     },
     "05-delivery/maze.html": {
-      "bytes": 1432919,
-      "sha256": "b1d0d4ecde4f5b6537e763baac598625d736ba30c9798b871c037f8208ff9976"
+      "bytes": 10726005,
+      "sha256": "90648b4f2d56bd736cbdec74f40391fa9125eac12ed76cdc2b868134ad242531"
     },
     "05-delivery/五种风格家具预览.png": {
       "bytes": 423250,
       "sha256": "d47f32e853d726f1713721056153cdd7509fb237db3d5d4cd02bd7c9a828ad02"
     },
     "05-delivery/使用说明.md": {
-      "bytes": 4601,
-      "sha256": "8c75610b5b991ccbfe6a639220260fbfa365c4922a69ed1ec10b855fe71f5d09"
+      "bytes": 5612,
+      "sha256": "8104d7b3a50c1df485904a11c281a8f73977d5f99fae5d33030194f32c8874be"
     },
     "05-delivery/光影天气版更新说明.md": {
       "bytes": 977,
@@ -499,17 +500,9 @@
       "bytes": 2588,
       "sha256": "2651f0f4a8a15722a3d0dab5b63beecbd07edc8472d42a497ec70aa1fc536bd0"
     },
-    "07-server/data/leaderboard.json": {
-      "bytes": 428,
-      "sha256": "ae42956274efe1f897c1850ed20681de98861663b3c21883e188e137a01a5ca4"
-    },
-    "07-server/data/saves.json": {
-      "bytes": 1572,
-      "sha256": "1f1b606553dd6c85ecc19ce5d6a2c22c0d5ec8d0f4bb09d0548a0eb15eb70641"
-    },
     "07-server/maze-net/maze-room.js": {
-      "bytes": 27092,
-      "sha256": "7f5f83c3f0700ff7ad8b2a410a16517aa3a56ecf47aebf0b0f788bf52821639c"
+      "bytes": 27435,
+      "sha256": "bd2a7fe3163db8db89456b40c4faa57ab1e8d5d6868e0d3414b2fd220dc73d60"
     },
     "07-server/maze-net/ws-mini.js": {
       "bytes": 6249,
@@ -520,20 +513,20 @@
       "sha256": "fe23c6a96d59805f100c1a659f52a14a1f8608036c4709728c189985eb288be0"
     },
     "07-server/package.json": {
-      "bytes": 343,
-      "sha256": "cd198e802bd19fe09b2c4aeb7e224fb40fdc63012182ecdf4f86ce403865a409"
+      "bytes": 360,
+      "sha256": "ba446e7d0e327810214ed68acdb3a9c2f809f3ac16f9369220a2233aaee5d786"
     },
     "07-server/server.js": {
-      "bytes": 10170,
-      "sha256": "5663a7ee4576d6ba3b5bb8f36d5bee42ccb1f1c5ad8aeb177e22849a16258aff"
+      "bytes": 10007,
+      "sha256": "29a794f919f75ca386cda9ca1842a92deaca658e99711b2ad62f11ddf0bb0cfd"
     },
     "07-server/src/data.js": {
       "bytes": 2892,
       "sha256": "7cbf907139658fdb14c3c994e394ca9b90fba58c4981b601af5ae7790da5508b"
     },
     "07-server/src/ssr.js": {
-      "bytes": 12727,
-      "sha256": "e1948d4cd9430278c7524768e10b722dce29a3464e6b1e1ecb9294d3e132110e"
+      "bytes": 12736,
+      "sha256": "b43a4fb87b2159d24f5a20018e13e2b30b80781730c8f914021093b0b5b25e4e"
     },
     "07-server/src/store.js": {
       "bytes": 3449,
@@ -548,12 +541,12 @@
       "sha256": "9f8b2e5fd19f03c7a4668612235a0abce0259c31e2ead6c2350a0d4469a29108"
     },
     "08-deploy/02-source/build-maze-online.cjs": {
-      "bytes": 2746,
-      "sha256": "c8a668ebde3a6cb45f31ab8db577109cb56339197637249dd5300513dbf26394"
+      "bytes": 4031,
+      "sha256": "f1e1c74048a21f35c7e9b2cd183f59f4096a0bebc59431819a9ff86ef6e820b6"
     },
     "08-deploy/02-source/build-maze.cjs": {
-      "bytes": 2010,
-      "sha256": "ab97176542f77b8eb9c095aab351864cfc82e9355a407468ce7d9e3356c427b2"
+      "bytes": 2918,
+      "sha256": "b5b7a54ad54fe1c9cd29dd57efb401c5b96920b055c0edf59d466365e75b0123"
     },
     "08-deploy/02-source/build-style-preview.cjs": {
       "bytes": 931,
@@ -624,20 +617,20 @@
       "sha256": "1c53f231d7324ae64223709d9f6122bf48c464552f0f8645579cb0d0da8d5aad"
     },
     "08-deploy/02-source/game-maze-online.css": {
-      "bytes": 10554,
-      "sha256": "fed7791ee7592a8d0bd59f1ebfb350df5b48182362ae6486522d32b22cd3f11d"
+      "bytes": 18771,
+      "sha256": "c915776dc2b0d9ea7963fc9d7a73b8e16e664b8ead8561e568afdca16dd840e1"
     },
     "08-deploy/02-source/game-maze-online.js": {
-      "bytes": 44806,
-      "sha256": "c88f2c7258acf8cffea9f3c8393ac0ce8c587d1bb1a98b0bc51f2745068c19d7"
+      "bytes": 75580,
+      "sha256": "93393fab05dfc397ebb28b5d25194a5cd4e9c6814068d94cda52b7e5ed98530d"
     },
     "08-deploy/02-source/game-maze.css": {
-      "bytes": 12983,
-      "sha256": "6a2ed0e5784556332adbdf0c26ab2b897606f0539f43e8948003a9e2d0af98ac"
+      "bytes": 19709,
+      "sha256": "7513c28cb4d27b75370e089ec3704d54a0119ff1c89016771d47bf142550e3e2"
     },
     "08-deploy/02-source/game-maze.js": {
-      "bytes": 103409,
-      "sha256": "ac872e7b4f33e7b6ac0e1b54db195ec8b826eeb366a96339f9113016f96861bc"
+      "bytes": 138767,
+      "sha256": "3d4c1a9ad04bf8f740810a86bb21f9192d467cfbd6d8dbcaf2723f01a6f7fd3f"
     },
     "08-deploy/02-source/game-place05.css": {
       "bytes": 5522,
@@ -696,16 +689,16 @@
       "sha256": "2c40322761818456e66458aab7237365984c472f4be6f83809bbaae985ee8a95"
     },
     "08-deploy/02-source/maze-hud.html": {
-      "bytes": 1913,
-      "sha256": "d1ebb201c850e6a8a8cb8f1980a069f2601bc58e277db33efd711eb3fc29004f"
+      "bytes": 2005,
+      "sha256": "66233a875cd9724a579a09155df6dcbf192e393b1465d300ef46ac25d812d9f6"
     },
     "08-deploy/02-source/maze-online-hud.html": {
-      "bytes": 3130,
-      "sha256": "f4e196982cfca21b240b82ed5064f9b765cbf460ee39cffecb948d827cae0a03"
+      "bytes": 4925,
+      "sha256": "2f0f814dd1f27670a4de43ae614c207a0698d36e5abc6e818e03feafd3bf9290"
     },
     "08-deploy/02-source/maze-shared.js": {
-      "bytes": 29567,
-      "sha256": "496341795ba5ff41212b66d67cb9731cec9507b9e75819135432541527dcb29b"
+      "bytes": 32392,
+      "sha256": "94370702c60b8fc1db85114cd9109c8cb7286e0768e5acd4a506878fc3982b89"
     },
     "08-deploy/02-source/style-furniture.js": {
       "bytes": 21359,
@@ -839,21 +832,29 @@
       "bytes": 1314681,
       "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
     },
+    "08-deploy/03-tests/maze-examhall.cjs": {
+      "bytes": 4130,
+      "sha256": "47eba7a359b22dd509d56dc4c845d35628ead2c032d694940c20d2af1cb6ed69"
+    },
+    "08-deploy/03-tests/maze-mouselook.cjs": {
+      "bytes": 8397,
+      "sha256": "6155d34c56787d7f5dbd292f67674b40685421fe90a1760cca47afa5038b4230"
+    },
     "08-deploy/03-tests/maze-net.cjs": {
-      "bytes": 19376,
-      "sha256": "ac6d7ef89a8c6e2e519589ef8d1a3cbbccc87cc304fe06c26c89113c6fea785b"
+      "bytes": 21523,
+      "sha256": "e50f48aeeb545ab0180713b6eb41f9363c71d81d72c341cf6e6130e664c29bb5"
     },
     "08-deploy/03-tests/maze-online-view.cjs": {
-      "bytes": 10093,
-      "sha256": "0b646cc0f8d9580212dbd80becadd4efda0ce02cc14937d4e1f2a78820335c9e"
+      "bytes": 10755,
+      "sha256": "0bad145ae8ad629123d78d88427addb529fb96dbf2e0306b00a73fca9582a1cf"
     },
     "08-deploy/03-tests/maze-y2k.cjs": {
       "bytes": 12471,
       "sha256": "f9af00245a822e06a3c6c6730c64d51841542da141a6c39f4b551b2e1b7fc635"
     },
     "08-deploy/03-tests/maze.cjs": {
-      "bytes": 10982,
-      "sha256": "1f3ac891c4ddc53340042dd97623704c22b30953f7dbfa319f11106517ca4d9f"
+      "bytes": 10919,
+      "sha256": "f5b166db37080a391ba857cb454b897451c5f05a597aecf820dd006ff337b23e"
     },
     "08-deploy/04-docs/技術-聯機架構與開源篩選.md": {
       "bytes": 38672,
@@ -864,72 +865,64 @@
       "sha256": "f0ac9e42cd516363dd3abae2caa1d5b757a501cb0eabe299ce6de5fae539edea"
     },
     "08-deploy/04-docs/長廊2005_恐怖迷宮說明.md": {
-      "bytes": 14690,
-      "sha256": "feddeb21509590bd38b2aba6b0af3dc0ddcc97433001ca247982368f81b1a9e7"
+      "bytes": 19850,
+      "sha256": "c68d62fc20d6211a6c32b718fa6139f3a4bc52c3a4073bbfa8251521ea27cab7"
     },
     "08-deploy/05-delivery/index-設計闖關版.html": {
       "bytes": 1110478,
       "sha256": "4b5a1040fd5a26764491e297fa37596af1404a507e3fd2828df32ef9f09c4d2c"
     },
     "08-deploy/05-delivery/maze-online.html": {
-      "bytes": 1402716,
-      "sha256": "0b24d3464f6406b347cd07c2aa6815166240fe26594a7d1250408cd34f4aa2f8"
+      "bytes": 10697237,
+      "sha256": "290bc5e76918db7192747206eed391645cd69a65a95293b2d0d8b978f3bbd4ef"
     },
     "08-deploy/05-delivery/maze.html": {
-      "bytes": 1432919,
-      "sha256": "b1d0d4ecde4f5b6537e763baac598625d736ba30c9798b871c037f8208ff9976"
-    },
-    "08-deploy/07-server/data/leaderboard.json": {
-      "bytes": 2,
-      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
-    },
-    "08-deploy/07-server/data/saves.json": {
-      "bytes": 1989,
-      "sha256": "cc3824170115134da022606557d227c13c0597f536658c50c76fc51b9fa42a7c"
+      "bytes": 10726005,
+      "sha256": "90648b4f2d56bd736cbdec74f40391fa9125eac12ed76cdc2b868134ad242531"
     },
     "08-deploy/07-server/maze-net/maze-room.js": {
-      "bytes": 27092,
-      "sha256": "7f5f83c3f0700ff7ad8b2a410a16517aa3a56ecf47aebf0b0f788bf52821639c"
+      "bytes": 27435,
+      "sha256": "bd2a7fe3163db8db89456b40c4faa57ab1e8d5d6868e0d3414b2fd220dc73d60"
     },
     "08-deploy/07-server/maze-net/ws-mini.js": {
       "bytes": 6249,
       "sha256": "f74bb67abc6e0fa5c38a0f6219b0dac6f1f13f8a9f1cc7e00428ea8406ea6247"
     },
     "08-deploy/07-server/server.js": {
-      "bytes": 10170,
-      "sha256": "5663a7ee4576d6ba3b5bb8f36d5bee42ccb1f1c5ad8aeb177e22849a16258aff"
+      "bytes": 10007,
+      "sha256": "29a794f919f75ca386cda9ca1842a92deaca658e99711b2ad62f11ddf0bb0cfd"
     },
     "08-deploy/07-server/src/data.js": {
       "bytes": 2892,
       "sha256": "7cbf907139658fdb14c3c994e394ca9b90fba58c4981b601af5ae7790da5508b"
     },
     "08-deploy/07-server/src/ssr.js": {
-      "bytes": 12727,
-      "sha256": "e1948d4cd9430278c7524768e10b722dce29a3464e6b1e1ecb9294d3e132110e"
+      "bytes": 12736,
+      "sha256": "b43a4fb87b2159d24f5a20018e13e2b30b80781730c8f914021093b0b5b25e4e"
     },
     "08-deploy/07-server/src/store.js": {
       "bytes": 3449,
       "sha256": "4f7d82fa2272ec8461f9b1e418400121b8ddaf0afcb0ddcb7c3b8b2806088dac"
     },
     "08-deploy/MANIFEST-SHA256-十人聯機版.json": {
-      "bytes": 15683,
-      "sha256": "48dadc7291784af3943da891ef9b1ea5fcc0079083c905077ee2f08d97f56e85"
+      "bytes": 44210,
+      "sha256": "856beb55d5ae14a00bbb2f95cfe5396b15d3ca1baf8413f45baaecc22302b5d9"
     },
     "08-deploy/README.md": {
-      "bytes": 29350,
-      "sha256": "20526a1a7b90ea98439ba572c2c0add69ca19c2f4c75982891b3a680b08a70bd"
+      "bytes": 39955,
+      "sha256": "00e54737877d39d5b13d3adbedd1b35f28950c6e957b42491349159148170279"
     },
     "08-deploy/package.json": {
-      "bytes": 266,
-      "sha256": "aa634062c6f7dc3092ac830f1354e4a4db8161a351118869c12376911826e82e"
+      "bytes": 390,
+      "sha256": "b3cd17b6deb473a4f5a0a876ec032e41b703c8fe5a564161738b0dee03c32a55"
     },
     "08-deploy/start.bat": {
-      "bytes": 1257,
-      "sha256": "d6991bda71077d237fe136e6ed8a5773f5b03b4da0292f786d715b8369cde1f3"
+      "bytes": 1263,
+      "sha256": "6dfa9b606a0ff710cad53972a1b40c876c23d851ae793ac90b7884472c29c820"
     },
     "MANIFEST-SHA256-十人聯機版.json": {
-      "bytes": 15683,
-      "sha256": "48dadc7291784af3943da891ef9b1ea5fcc0079083c905077ee2f08d97f56e85"
+      "bytes": 44210,
+      "sha256": "856beb55d5ae14a00bbb2f95cfe5396b15d3ca1baf8413f45baaecc22302b5d9"
     },
     "MANIFEST-SHA256-千禧年層.json": {
       "bytes": 1859,
@@ -940,9 +933,245 @@
       "sha256": "927e5cd50c20f62811a7d592560932e3c4182ca954cf3bdf8a1cd4c017770bf9"
     },
     "README.md": {
-      "bytes": 31485,
-      "sha256": "901859684c1b5ee007b048e6a6795d714d2957e3e5b6d743f0120c9739bfb3af"
+      "bytes": 39955,
+      "sha256": "00e54737877d39d5b13d3adbedd1b35f28950c6e957b42491349159148170279"
+    },
+    "03-tests/maze-net.cjs": {
+      "bytes": 21523,
+      "sha256": "e50f48aeeb545ab0180713b6eb41f9363c71d81d72c341cf6e6130e664c29bb5"
+    },
+    "03-tests/maze-chase.cjs": {
+      "bytes": 4938,
+      "sha256": "f0300446945512fdf24bbe50775ece8952a35f7cf7c05593740ca6978bb66e7a"
+    },
+    "08-deploy/03-tests/maze-chase.cjs": {
+      "bytes": 4938,
+      "sha256": "f0300446945512fdf24bbe50775ece8952a35f7cf7c05593740ca6978bb66e7a"
+    },
+    "03-tests/maze-online-view.cjs": {
+      "bytes": 10755,
+      "sha256": "0bad145ae8ad629123d78d88427addb529fb96dbf2e0306b00a73fca9582a1cf"
+    },
+    "02-source/game-settings.js": {
+      "bytes": 17319,
+      "sha256": "17a09efdc045425f61ade744595eae1cec1492a02a4ae6988d3344f47f723383"
+    },
+    "02-source/game-settings.css": {
+      "bytes": 5492,
+      "sha256": "eb590ba04db9e12a0fb078981a75a30a0fc3f3f7f70365116cd42a818b65f4e9"
+    },
+    "03-tests/maze-settings.cjs": {
+      "bytes": 4710,
+      "sha256": "3e72861bc8fc2a1330808e751098c05b6e2f62ee7848c8a1b3d9932124e2e41d"
+    },
+    "08-deploy/02-source/game-settings.js": {
+      "bytes": 17319,
+      "sha256": "17a09efdc045425f61ade744595eae1cec1492a02a4ae6988d3344f47f723383"
+    },
+    "08-deploy/02-source/game-settings.css": {
+      "bytes": 5492,
+      "sha256": "eb590ba04db9e12a0fb078981a75a30a0fc3f3f7f70365116cd42a818b65f4e9"
+    },
+    "08-deploy/03-tests/maze-settings.cjs": {
+      "bytes": 4710,
+      "sha256": "3e72861bc8fc2a1330808e751098c05b6e2f62ee7848c8a1b3d9932124e2e41d"
+    },
+    "02-source/build-lobby.cjs": {
+      "bytes": 1073,
+      "sha256": "298738a940025df0fd3f89e2fa6a1fb6cb413de8250d1655898df2072443c70d"
+    },
+    "02-source/lobby.template.html": {
+      "bytes": 5856,
+      "sha256": "23e4a754dce822f26b991684b55d92955836b028c9713a910e847488f7bfd498"
+    },
+    "05-delivery/lobby.html": {
+      "bytes": 213257,
+      "sha256": "8af5651adbac44a765d975a2c55ac08ab0f14ccf904fd20b81b94181c66116b9"
+    },
+    "04-docs/长廊2005-旧版设计与开发归档.md": {
+      "bytes": 41441,
+      "sha256": "28dd3bf88698b61c0f9c4ff92440455662f2eae0339c6c5ceb34f40a2e6730e6"
+    },
+    "04-docs/长廊2005-旧版美术风格归档.md": {
+      "bytes": 27249,
+      "sha256": "3892a8244ac6be8e08a5b8da221e0106fdc847524c7e06c41224c7702b5c20a6"
+    },
+    "02-source/lobby3d.js": {
+      "bytes": 15585,
+      "sha256": "6a49912f9e051f98d8a243368969f4e106c03b7ea2c4202b50e37e7cf9125f94"
+    },
+    "02-source/build-lobby3d.cjs": {
+      "bytes": 4399,
+      "sha256": "2a20fda2e6cd19617672702e41eb8e5a17c8f6cac5015d171ab64856b6276ee7"
+    },
+    "02-source/horror-lobby.glb": {
+      "bytes": 3356792,
+      "sha256": "733a99b8fc5026028e8a80d97e8b7c11d60cc17bc24cbd20f4ee88445145278e"
+    },
+    "02-source/horror-lobby.json": {
+      "bytes": 321,
+      "sha256": "84a8fdd35dca03b283ac838f132adc958c06b0feb8d409fc8aca14ad03d0f2a9"
+    },
+    "02-source/vendor/GLTFLoader.source.js": {
+      "bytes": 110273,
+      "sha256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    "02-source/tools/fbx_to_glb.py": {
+      "bytes": 13796,
+      "sha256": "000c6c916b3091fe93b08a34d256b60f93bf63190714eccf63f4909434680f5f"
+    },
+    "03-tests/maze-lobby3d.cjs": {
+      "bytes": 4731,
+      "sha256": "4dafc752160b9b41e29b6daf74560afcf8ad5c19238a3e4f5c5bd21c471a4e12"
+    },
+    "08-deploy/02-source/lobby3d.js": {
+      "bytes": 15585,
+      "sha256": "6a49912f9e051f98d8a243368969f4e106c03b7ea2c4202b50e37e7cf9125f94"
+    },
+    "08-deploy/02-source/build-lobby3d.cjs": {
+      "bytes": 4399,
+      "sha256": "2a20fda2e6cd19617672702e41eb8e5a17c8f6cac5015d171ab64856b6276ee7"
+    },
+    "08-deploy/02-source/horror-lobby.glb": {
+      "bytes": 3356792,
+      "sha256": "733a99b8fc5026028e8a80d97e8b7c11d60cc17bc24cbd20f4ee88445145278e"
+    },
+    "08-deploy/02-source/horror-lobby.json": {
+      "bytes": 321,
+      "sha256": "84a8fdd35dca03b283ac838f132adc958c06b0feb8d409fc8aca14ad03d0f2a9"
+    },
+    "08-deploy/02-source/vendor/GLTFLoader.source.js": {
+      "bytes": 110273,
+      "sha256": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    "08-deploy/02-source/tools/fbx_to_glb.py": {
+      "bytes": 13796,
+      "sha256": "000c6c916b3091fe93b08a34d256b60f93bf63190714eccf63f4909434680f5f"
+    },
+    "08-deploy/03-tests/maze-lobby3d.cjs": {
+      "bytes": 4731,
+      "sha256": "4dafc752160b9b41e29b6daf74560afcf8ad5c19238a3e4f5c5bd21c471a4e12"
+    },
+    "08-deploy/02-source/lobby.template.html": {
+      "bytes": 5856,
+      "sha256": "23e4a754dce822f26b991684b55d92955836b028c9713a910e847488f7bfd498"
+    },
+    "08-deploy/05-delivery/lobby.html": {
+      "bytes": 213257,
+      "sha256": "8af5651adbac44a765d975a2c55ac08ab0f14ccf904fd20b81b94181c66116b9"
+    },
+    "02-source/avatars.js": {
+      "bytes": 7287,
+      "sha256": "4a98156ba10465324b0df248b508810035de880c23145e0a0d45af8ecac88f1f"
+    },
+    "08-deploy/02-source/avatars.js": {
+      "bytes": 7287,
+      "sha256": "4a98156ba10465324b0df248b508810035de880c23145e0a0d45af8ecac88f1f"
+    },
+    "02-source/avatars/avatars.json": {
+      "bytes": 1782,
+      "sha256": "d5a7bc46c801562e4243b85efc9b7fcc677f94f0da8cc59f67eb9643a69ed3b5"
+    },
+    "08-deploy/02-source/avatars/avatars.json": {
+      "bytes": 1782,
+      "sha256": "d5a7bc46c801562e4243b85efc9b7fcc677f94f0da8cc59f67eb9643a69ed3b5"
+    },
+    "02-source/avatars/blazer-boy.glb": {
+      "bytes": 397252,
+      "sha256": "89922b3f320d3fbae931197282e385fb884e53b18613c4cea36e917f6ce94d1e"
+    },
+    "08-deploy/02-source/avatars/blazer-boy.glb": {
+      "bytes": 397252,
+      "sha256": "89922b3f320d3fbae931197282e385fb884e53b18613c4cea36e917f6ce94d1e"
+    },
+    "02-source/avatars/blazer-girl.glb": {
+      "bytes": 406952,
+      "sha256": "de787cca2ca60e7ce3593c18c98a3c84d31a1142e6c46dce5e1613bb3fa26262"
+    },
+    "08-deploy/02-source/avatars/blazer-girl.glb": {
+      "bytes": 406952,
+      "sha256": "de787cca2ca60e7ce3593c18c98a3c84d31a1142e6c46dce5e1613bb3fa26262"
+    },
+    "02-source/avatars/gown.glb": {
+      "bytes": 413012,
+      "sha256": "2cd47c047f29bea938fd29f11711e09b0e4080ad68ef9033770f7dd00a45f3fc"
+    },
+    "08-deploy/02-source/avatars/gown.glb": {
+      "bytes": 413012,
+      "sha256": "2cd47c047f29bea938fd29f11711e09b0e4080ad68ef9033770f7dd00a45f3fc"
+    },
+    "02-source/avatars/hoodie.glb": {
+      "bytes": 350924,
+      "sha256": "9e815ea854289e9fc7006d465307517e18e6a1b38abb3b425b55f24879f42d01"
+    },
+    "08-deploy/02-source/avatars/hoodie.glb": {
+      "bytes": 350924,
+      "sha256": "9e815ea854289e9fc7006d465307517e18e6a1b38abb3b425b55f24879f42d01"
+    },
+    "02-source/avatars/labcoat.glb": {
+      "bytes": 402956,
+      "sha256": "780d61e53f08eb56bd0d23622189beef0f1a51ed91f4fa54a14b5b9aff660b2c"
+    },
+    "08-deploy/02-source/avatars/labcoat.glb": {
+      "bytes": 402956,
+      "sha256": "780d61e53f08eb56bd0d23622189beef0f1a51ed91f4fa54a14b5b9aff660b2c"
+    },
+    "02-source/avatars/plaid.glb": {
+      "bytes": 457100,
+      "sha256": "7f6814050ed4d3c5b639b790daeb892cab97d91c44939b8c3b167952389ef012"
+    },
+    "08-deploy/02-source/avatars/plaid.glb": {
+      "bytes": 457100,
+      "sha256": "7f6814050ed4d3c5b639b790daeb892cab97d91c44939b8c3b167952389ef012"
+    },
+    "02-source/avatars/sailor.glb": {
+      "bytes": 463780,
+      "sha256": "9d4741a97f35474429b8303948334b8a721b80842509e28df109d65f4ba0ae91"
+    },
+    "08-deploy/02-source/avatars/sailor.glb": {
+      "bytes": 463780,
+      "sha256": "9d4741a97f35474429b8303948334b8a721b80842509e28df109d65f4ba0ae91"
+    },
+    "02-source/avatars/tracksuit.glb": {
+      "bytes": 429908,
+      "sha256": "860181d9004e1cd88c7e2a0181420307c36ef1109a2d01d33c825e9222874b4c"
+    },
+    "08-deploy/02-source/avatars/tracksuit.glb": {
+      "bytes": 429908,
+      "sha256": "860181d9004e1cd88c7e2a0181420307c36ef1109a2d01d33c825e9222874b4c"
+    },
+    "02-source/tools/glb_slim.py": {
+      "bytes": 8783,
+      "sha256": "51915b1c2430b1a0564b5d8993088bde73cb1b3d790457331e0cc11e2995e9a3"
+    },
+    "08-deploy/02-source/tools/glb_slim.py": {
+      "bytes": 8783,
+      "sha256": "51915b1c2430b1a0564b5d8993088bde73cb1b3d790457331e0cc11e2995e9a3"
+    },
+    "03-tests/avatar.cjs": {
+      "bytes": 19887,
+      "sha256": "1350bd7b80f9f31e1a19fb846a747cd0adea53e54867eafc8d07b88aa0f9ec33"
+    },
+    "08-deploy/03-tests/avatar.cjs": {
+      "bytes": 19887,
+      "sha256": "1350bd7b80f9f31e1a19fb846a747cd0adea53e54867eafc8d07b88aa0f9ec33"
+    },
+    "02-source/lobby-nav.json": {
+      "bytes": 2797,
+      "sha256": "69a68c469783ebe6f6dcc86dbbdc13fe279b8b9b5801194638682dffaf238299"
+    },
+    "08-deploy/02-source/lobby-nav.json": {
+      "bytes": 2797,
+      "sha256": "69a68c469783ebe6f6dcc86dbbdc13fe279b8b9b5801194638682dffaf238299"
+    },
+    "02-source/tools/lobby_nav.py": {
+      "bytes": 7416,
+      "sha256": "3cfec46c46bf89d46f41dad1fb14839e55a4b1e1e41ab086cc388fb6d2950414"
+    },
+    "08-deploy/02-source/tools/lobby_nav.py": {
+      "bytes": 7416,
+      "sha256": "3cfec46c46bf89d46f41dad1fb14839e55a4b1e1e41ab086cc388fb6d2950414"
     }
   },
-  "totalBytes": 22102280
+  "totalBytes": 73844807
 }

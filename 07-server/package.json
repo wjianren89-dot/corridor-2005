@@ -1,8 +1,8 @@
 {
-  "name": "jingju-server",
+  "name": "corridor-2005-server",
   "version": "1.0.0",
   "private": true,
-  "description": "境居任務所 · Node.js/Express 服務端動態版（SSR 外殼 + 存檔 API + 排行榜）",
+  "description": "《長廊 · 2005》Node.js/Express 服務端（大廳 + 單機/聯機迷宮 + 存檔 API + WebSocket）",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

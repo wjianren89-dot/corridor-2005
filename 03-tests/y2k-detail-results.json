@@ -1,0 +1,179 @@
+{
+  "date": "2026-11-30",
+  "browser": "Microsoft Edge headless",
+  "feature": "遊戲版千禧家具精細曲面建模",
+  "totals": {
+    "meshes": 280,
+    "tris": 106138,
+    "custom": 130,
+    "rounded": 29,
+    "blob": 42,
+    "plainBox": 0
+  },
+  "perKind": {
+    "y2k-cloud-sofa": {
+      "meshes": 29,
+      "tris": 7512,
+      "verts": 4907,
+      "custom": 12,
+      "rounded": 3,
+      "blob": 8,
+      "plainBox": 0,
+      "types": [
+        "BoxGeometry",
+        "BufferGeometry",
+        "SphereGeometry",
+        "CylinderGeometry"
+      ]
+    },
+    "y2k-bubble-chair": {
+      "meshes": 22,
+      "tris": 8532,
+      "verts": 5165,
+      "custom": 10,
+      "rounded": 0,
+      "blob": 2,
+      "plainBox": 0,
+      "types": [
+        "BufferGeometry",
+        "SphereGeometry"
+      ]
+    },
+    "y2k-cloud-table": {
+      "meshes": 18,
+      "tris": 8624,
+      "verts": 5227,
+      "custom": 4,
+      "rounded": 0,
+      "blob": 13,
+      "plainBox": 0,
+      "types": [
+        "SphereGeometry",
+        "BufferGeometry"
+      ]
+    },
+    "y2k-chrome-cabinet": {
+      "meshes": 47,
+      "tris": 5452,
+      "verts": 3977,
+      "custom": 28,
+      "rounded": 4,
+      "blob": 0,
+      "plainBox": 0,
+      "types": [
+        "BoxGeometry",
+        "BufferGeometry",
+        "SphereGeometry",
+        "CylinderGeometry"
+      ]
+    },
+    "y2k-lava-lamp": {
+      "meshes": 18,
+      "tris": 8100,
+      "verts": 4945,
+      "custom": 5,
+      "rounded": 0,
+      "blob": 4,
+      "plainBox": 0,
+      "types": [
+        "BufferGeometry",
+        "CylinderGeometry",
+        "SphereGeometry"
+      ]
+    },
+    "y2k-neon-lamp": {
+      "meshes": 16,
+      "tris": 8448,
+      "verts": 5040,
+      "custom": 7,
+      "rounded": 0,
+      "blob": 0,
+      "plainBox": 0,
+      "types": [
+        "BufferGeometry",
+        "SphereGeometry"
+      ]
+    },
+    "y2k-imac": {
+      "meshes": 21,
+      "tris": 7020,
+      "verts": 4896,
+      "custom": 5,
+      "rounded": 9,
+      "blob": 2,
+      "plainBox": 0,
+      "types": [
+        "SphereGeometry",
+        "BoxGeometry",
+        "BufferGeometry",
+        "CylinderGeometry"
+      ]
+    },
+    "y2k-disco": {
+      "meshes": 18,
+      "tris": 7784,
+      "verts": 5189,
+      "custom": 16,
+      "rounded": 0,
+      "blob": 0,
+      "plainBox": 0,
+      "types": [
+        "BufferGeometry",
+        "SphereGeometry"
+      ]
+    },
+    "y2k-beaded-screen": {
+      "meshes": 22,
+      "tris": 29408,
+      "verts": 18362,
+      "custom": 8,
+      "rounded": 1,
+      "blob": 0,
+      "plainBox": 0,
+      "types": [
+        "BufferGeometry",
+        "SphereGeometry",
+        "BoxGeometry"
+      ]
+    },
+    "y2k-rug": {
+      "meshes": 51,
+      "tris": 10490,
+      "verts": 6591,
+      "custom": 33,
+      "rounded": 0,
+      "blob": 13,
+      "plainBox": 0,
+      "types": [
+        "SphereGeometry",
+        "BufferGeometry"
+      ]
+    },
+    "y2k-gameboy": {
+      "meshes": 18,
+      "tris": 4768,
+      "verts": 3437,
+      "custom": 2,
+      "rounded": 12,
+      "blob": 0,
+      "plainBox": 0,
+      "types": [
+        "BoxGeometry",
+        "BufferGeometry",
+        "SphereGeometry",
+        "CylinderGeometry"
+      ]
+    }
+  },
+  "checks": [
+    "11 款千禧家具全部可独立建模并输出几何统计",
+    "每件家具均含旋转体/扫掠管/合并曲面，且完全不含裸立方体",
+    "合计 280 个部件 / 106138 三角面 / 130 个自绘曲面 / 29 个圆角盒 / 42 个有机曲面",
+    "泡泡椅开口壳、珠帘合并珠串、迪斯科镜片、云朵地毯等专项细节达标",
+    "导出 11 款家具细节图鉴 17-y2k-catalogue.png",
+    "导出 6 张 512x384 单件高分辨率特写",
+    "精细建模与离线渲染无 JavaScript 例外、无外部请求"
+  ],
+  "errors": [],
+  "externalRequests": []
+}

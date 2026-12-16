@@ -57,6 +57,16 @@
   const AU = {
     ctx: null, master: null, ready: false, muted: false,
     drone: null, wind: null, heartT: 0, unwatch: [],
+    ch: { sfx: 1, music: 1, voice: 1 },
+
+    applyVolume(a) {
+      if (!a) return;
+      this.ch = { sfx: a.sfx_volume, music: a.music_volume, voice: a.voice_volume };
+      if (!this.ctx) return;
+      if (this.master) this.master.gain.value = 0.85 * a.master_volume;
+      if (this.drone) this.drone.gain.value = 0.055 * a.ambient_volume;
+      if (this.wind) this.wind.gain.value = 0.05 * a.ambient_volume;
+    },
 
     init() {
       if (this.ctx) return;
@@ -107,7 +117,7 @@
       bp.frequency.value = o.freq || 900;
       bp.Q.value = o.q || 1.2;
       const g = ctx.createGain();
-      const peak = o.gain == null ? 0.22 : o.gain;
+      const peak = (o.gain == null ? 0.22 : o.gain) * (this.ch[o.ch || 'sfx'] == null ? 1 : this.ch[o.ch || 'sfx']);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(peak, t + (o.atk || 0.006));
       g.gain.exponentialRampToValueAtTime(0.0001, t + (o.dur || 0.16));
@@ -123,7 +133,7 @@
       osc.frequency.setValueAtTime(o.f0, t);
       if (o.f1 != null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.f1), t + (o.dur || 0.3));
       const g = ctx.createGain();
-      const peak = o.gain == null ? 0.15 : o.gain;
+      const peak = (o.gain == null ? 0.15 : o.gain) * (this.ch[o.ch || 'sfx'] == null ? 1 : this.ch[o.ch || 'sfx']);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(peak, t + (o.atk || 0.01));
       g.gain.exponentialRampToValueAtTime(0.0001, t + (o.dur || 0.3));
@@ -453,6 +463,45 @@
     return g;
   }
 
+  /* ----------------------------------------------------------
+     4b · 固定關卡：1F 循環殘留層
+     ----------------------------------------------------------
+     把使用者提供的 ASCII 關卡「刻」進迷宮：教室 A/B/C、儲藏室、
+     主走廊、兩條側走廊、循環轉角走廊、樓梯間，以及三條循環路線。
+     做法：先拿 genMaze 的連通底圖（保證 529 格全可達 + 有環路），
+     再把上述區域的牆「拆掉」——只減牆、不增牆，連通性因此只增不減。
+     ---------------------------------------------------------- */
+  function genLoopMaze(n) {
+    const g = genMaze(n);
+    const openH = (y, x0, x1) => {
+      for (let x = x0; x < x1; x++) { g[y][x].E = 0; g[y][x + 1].W = 0; }
+    };
+    const openV = (x, y0, y1) => {
+      for (let y = y0; y < y1; y++) { g[y][x].S = 0; g[y + 1][x].N = 0; }
+    };
+    const room = (x0, y0, x1, y1) => {
+      for (let y = y0; y <= y1; y++) openH(y, x0, x1);
+      for (let x = x0; x <= x1; x++) openV(x, y0, y1);
+    };
+
+    // ---- 走廊 ----
+    openH(10, 2, 20); openH(11, 2, 20);   // 主走廊（東西橫貫，雙向循環）
+    openH(6, 4, 18);                       // 北側橫廊（連教室C / 兩側走廊頂）
+    openH(18, 4, 18);                      // 循環轉角走廊（南橫廊，可繞回）
+    openV(4, 6, 18);                       // 側走廊1（西，一路向下到轉角）
+    openV(18, 6, 16);                      // 側走廊2（東，含教室B支線）
+    openV(11, 5, 20);                      // 短走廊→主走廊→中豎→轉角→樓梯間
+
+    // ---- 房間 ----
+    room(9, 2, 13, 5);     // 教室C（高污染核心）
+    room(2, 13, 6, 16);    // 教室A（起始）
+    room(10, 13, 12, 15);  // 儲藏室（小）
+    room(16, 13, 20, 16);  // 教室B
+    room(10, 20, 12, 22);  // 樓梯間（出口，往 2F / B1）
+
+    return g;
+  }
+
   const wx = cx => (cx - (N - 1) / 2) * CELL;
   const wz = cy => (cy - (N - 1) / 2) * CELL;
   const cellOf = (x, z) => [
@@ -547,6 +596,22 @@
   let clock = null;
 
   const canvas = $('mz-canvas');
+  const SET = window.MZSettings || null;
+  const L3 = window.MZLobby3D || null;   // 與聯機版共用的 FBX 待機大廳
+
+  // 設定面板映射出的執行期開關（舊行為為預設值）
+  let setShake = 1, setInvertY = false, setPaperFlutter = true, setFlicker = 0.7;
+  let setSanFx = 1, setAggro = 1, setDifficulty = 1, setHintMul = 1;
+  let setProximity = true, setNoJumpscare = false, setReduceFlicker = false;
+  const KEYMAP_DEFAULT = {
+    forward: 'KeyW', backward: 'KeyS', left: 'KeyA', right: 'KeyD',
+    run: 'ShiftLeft', interact: 'KeyE', flashlight: 'KeyF',
+    crouch: 'ControlLeft', pause: 'Escape'
+  };
+  function bound(name) {
+    const c = SET ? SET.code(name) : KEYMAP_DEFAULT[name];
+    return /^[A-Z]$/.test(c) ? 'Key' + c : c;
+  }
 
   function initRenderer() {
     renderer = new THREE.WebGLRenderer({
@@ -908,7 +973,8 @@
     red: $('mz-red'), vignette: $('mz-vignette'), grain: $('mz-grain'),
     flash: $('mz-flash'), screen: $('mz-screen'),
     glitch: $('mz-glitch'), osd: $('mz-osd'), tc: $('mz-tc'),
-    crt: $('mz-crt'), popup: $('mz-popup'), face: $('mz-face')
+    crt: $('mz-crt'), popup: $('mz-popup'), face: $('mz-face'),
+    sens: $('mz-sens')
   };
 
   let subTimer = 0;
@@ -930,6 +996,55 @@
     }
     g.putImageData(d, 0, 0);
     return c.toDataURL();
+  }
+
+  /* ---------------- 設定面板 → 執行期參數 ---------------- */
+  function applySettings(s) {
+    if (!s) return;
+    const g = s.graphics, a = s.audio, c = s.controls, gm = s.gameplay, ac = s.accessibility;
+
+    setShake = g.camera_shake && !ac.reduce_camera_shake ? 1 : 0;
+    setInvertY = !!c.invert_y;
+    setPaperFlutter = !!g.paper_flutter;
+    setFlicker = ac.reduce_flicker ? 0 : g.fluorescent_flicker_intensity;
+    setSanFx = gm.san_effect_intensity;
+    setProximity = !!a.entity_proximity_sound;
+    setNoJumpscare = !!ac.disable_jumpscare_closeup;
+    setReduceFlicker = !!ac.reduce_flicker;
+    const diff = { easy: 0.82, normal: 1, hard: 1.14, nightmare: 1.28 };
+    setDifficulty = diff[gm.difficulty] || 1;
+    setAggro = 0.7 + gm.entity_aggression * 0.6;
+    const hint = { high: 0.5, medium: 1, low: 1.8, off: 99999 };
+    setHintMul = hint[gm.hint_frequency] || 1;
+
+    if (camera) { camera.fov = clamp(g.fov, 70, 100); camera.updateProjectionMatrix(); }
+    if (renderer && !SAFE) {
+      const q = { low: 0.75, medium: 1, high: Math.min(devicePixelRatio || 1, 1.5), custom: 1.15 };
+      const res = { '1920x1080': 1, '1600x900': 0.94, '1366x768': 0.86, '1280x720': 0.8 };
+      renderer.setPixelRatio(Math.max(0.6, Math.min(1.75, (q[g.quality_preset] || 1) * (res[g.resolution] || 1))));
+      if (renderer.setSize) renderer.setSize(innerWidth, innerHeight, false);
+    }
+    if (scene && scene.fog && scene.fog.density != null) {
+      const f = { low: 0.72, medium: 1, high: 1.28 };
+      scene.fog.density = (scene.userData.baseFogDensity || scene.fog.density) * (f[g.volumetric_fog_quality] || 1);
+      if (!scene.userData.baseFogDensity) scene.userData.baseFogDensity = scene.fog.density / (f[g.volumetric_fog_quality] || 1);
+    }
+    if (hud.grain) hud.grain.style.opacity = g.film_grain_scanline && !ac.reduce_flicker ? '' : '0';
+    if (hud.crt) hud.crt.style.display = g.film_grain_scanline && !ac.reduce_flicker ? '' : 'none';
+    if (EXAM.dust) EXAM.dust.visible = !!g.dust_particles;
+    AU.applyVolume(a);
+
+    const idx = clamp(Math.round(c.mouse_sensitivity * 5) - 1, 0, SENS_STEPS.length - 1);
+    sensIdx = idx;
+    if (hud.sens) hud.sens.textContent = (sensIdx + 1) + '/' + SENS_STEPS.length;
+    document.body.classList.toggle('mzs-no-hints', !c.show_key_hints);
+    document.body.classList.toggle('mzs-no-subs', !gm.subtitles);
+    document.body.classList.toggle('mzs-sub-small', gm.subtitle_size === 'small');
+    document.body.classList.toggle('mzs-sub-large', gm.subtitle_size === 'large');
+    document.body.classList.toggle('mzs-high-contrast', !!ac.high_contrast_ui);
+    document.body.classList.toggle('mzs-cb-protanopia', ac.colorblind_mode === 'protanopia');
+    document.body.classList.toggle('mzs-cb-tritanopia', ac.colorblind_mode === 'tritanopia');
+    document.documentElement.lang = gm.language === 'zh_CN' ? 'zh-CN' : 'zh-Hant';
   }
 
   /* ==========================================================
@@ -1010,12 +1125,19 @@
       g.strokeStyle = 'rgba(196,176,156,.30)'; g.lineWidth = .8;
       g.beginPath(); g.moveTo(24, 64.4); g.quadraticCurveTo(40, 67.2, 56, 63.4); g.stroke();
     } else if (variant === 1) {
-      // 笑：嘴角拉到頰骨外側，牙齒排得太整齊
-      eye(28, 37, 6.6, 4.0, true);
-      eye(52, 37, 6.6, 4.0, true);
-      g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 1.4;
-      g.beginPath(); g.arc(28, 35, 8.4, .5, 2.6); g.stroke();
-      g.beginPath(); g.arc(52, 35, 8.4, .5, 2.6); g.stroke();
+      // 追擊實體的學生證笑臉：沒有眼白、沒有瞳孔的兩個黑洞，
+      // 配一條嘴角超出臉緣、牙齒多到數不清的固定笑。
+      const voidEye = (x, y, rx, ry) => {
+        g.fillStyle = 'rgba(176,184,112,.34)';
+        g.beginPath(); g.ellipse(x, y, rx + 2.4, ry + 2.2, 0, 0, 7); g.fill();
+        g.fillStyle = '#030305';
+        g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill();
+      };
+      voidEye(28, 37, 7.6, 5.6);
+      voidEye(52, 37, 7.6, 5.6);
+      g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(28, 35, 9.0, .5, 2.6); g.stroke();
+      g.beginPath(); g.arc(52, 35, 9.0, .5, 2.6); g.stroke();
       // 嘴：寬到幾乎超出臉緣
       g.fillStyle = '#07060a';
       g.beginPath();
@@ -1033,13 +1155,19 @@
       g.moveTo(16, 59); g.quadraticCurveTo(40, 79, 64, 58);
       g.quadraticCurveTo(40, 66, 16, 59);
       g.fill();
-      // 牙
+      // 牙：15 顆，多到不像人的齒列
       g.fillStyle = '#ded6c2';
-      for (let i = 0; i < 11; i++) {
-        const x = 15 + i * 4.7;
-        const top = 56 + Math.abs(Math.sin(i / 10 * Math.PI)) * 4.2;
-        g.fillRect(x, top, 3.0 + (i % 2) * 0.9, 4.0 + (i % 2) * 1.8);
+      for (let i = 0; i < 15; i++) {
+        const x = 12.5 + i * 3.7;
+        const top = 56 + Math.abs(Math.sin(i / 14 * Math.PI)) * 4.2;
+        g.fillRect(x, top, 2.4 + (i % 2) * 0.8, 4.0 + (i % 2) * 1.8);
       }
+      // 證件照的上下裁切邊 + 不及格分數：提醒你它是從學生證上撕下來的
+      g.fillStyle = 'rgba(42,44,28,.82)';
+      g.fillRect(0, 0, FACE_S, 4);
+      g.fillRect(0, FACE_S - 4, FACE_S, 4);
+      g.fillStyle = '#c9c693'; g.font = '6px monospace';
+      g.fillText('38', 68, 8);
     } else {
       // 錯位：三隻眼、黑洞鼻、歪嘴
       eye(26, 35, 6.8, 5.4, false);
@@ -1141,7 +1269,7 @@
   let shakeAmt = 0, shakeT = 0;
 
   function shake(amt, dur) {
-    shakeAmt = Math.max(shakeAmt, amt);
+    shakeAmt = Math.max(shakeAmt, amt * setShake);
     shakeT = Math.max(shakeT, dur || 0.3);
   }
 
@@ -1159,6 +1287,7 @@
     slam(variant, opt) {
       opt = opt || {};
       if (!this.el || !this.ctx) return false;
+      if (setNoJumpscare && !opt.force) return false;
       if (!opt.force && (this.busy > 0 || this.cool > 0)) return false;
       this.cool = opt.cooldown == null ? 1.6 : opt.cooldown;
       this.busy = 0.34;
@@ -1193,7 +1322,7 @@
 
     glitch() {
       const g = hud.glitch;
-      if (!g) return;
+      if (!g || setReduceFlicker) return;
       g.classList.remove('on');
       void g.offsetWidth;
       g.classList.add('on');
@@ -1222,6 +1351,357 @@
     props: [], frames: [], lights: [], ghosts: [],
     t: 0, modemT: 0, ringT: 0, ghostT: 0, screenT: 0
   };
+
+  /* ==========================================================
+     7.8 · 考場層：被紅筆改寫的試卷 / 教室（2006 中式大學）
+     提示詞落地：層層疊疊的發黃試卷、重複的名字與不及格分數、
+     黑板瘋狂粉筆字、舊木課桌、閃爍螢光燈、漂浮灰塵、霧環。
+     全部程序化 CanvasTexture + 自發光材質，不新增真實光源。
+     ========================================================== */
+  var EXAM = {
+    name: '李秀蘭', score: 38, line: '你被改寫了',
+    paperMat: null, boardMat: null, wallMesh: null,
+    desks: [], tubes: [], dust: null, ring: null, cellList: [],
+    glyphMat: null, glyphs: [], ceilingGrid: [], rails: [], crts: [],
+    t: 0, cells: 0
+  };
+
+  // 數千張發黃試卷：層疊、紅筆重複同一名字與分數、塗改到破裂
+  function txExamPaper() {
+    return canvasTex(512, 512, (g, w, h) => {
+      g.fillStyle = '#8e8259'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 120; i++) {
+        g.save();
+        g.translate(Math.random() * w, Math.random() * h);
+        g.rotate((Math.random() - 0.5) * 0.7);
+        const pw = 70 + Math.random() * 120, ph = 96 + Math.random() * 120;
+        const y = 176 + Math.random() * 52;
+        g.fillStyle = `rgb(${y},${y - 10},${y - 38})`;
+        g.fillRect(-pw / 2, -ph / 2, pw, ph);
+        g.fillStyle = 'rgba(60,48,28,.35)';
+        g.fillRect(-pw / 2, -ph / 2, 2, ph);
+        g.textAlign = 'left';
+        g.fillStyle = 'rgba(146,24,18,.86)';
+        g.font = `bold ${10 + Math.random() * 4}px sans-serif`;
+        g.fillText(EXAM.name, -pw / 2 + 7, -ph / 2 + 16);
+        g.font = `bold ${14 + Math.random() * 6}px sans-serif`;
+        g.fillText(String(EXAM.score), -pw / 2 + 7, -ph / 2 + 38);
+        for (let k = 0; k < 4 + (Math.random() * 4 | 0); k++) {
+          g.fillStyle = `rgba(150,26,20,${0.25 + Math.random() * 0.4})`;
+          g.fillRect(-pw / 2 + 6, -ph / 2 + 48 + k * 9, pw * (0.4 + Math.random() * 0.5), 2);
+        }
+        if (Math.random() < 0.42) {
+          g.strokeStyle = 'rgba(20,16,12,.75)'; g.lineWidth = 2 + Math.random() * 2;
+          const cx = (Math.random() - 0.5) * pw, cy = (Math.random() - 0.5) * ph;
+          g.beginPath();
+          g.moveTo(cx - 14, cy - 14); g.lineTo(cx + 14, cy + 14);
+          g.moveTo(cx + 14, cy - 14); g.lineTo(cx - 14, cy + 14);
+          g.stroke();
+        }
+        // 撕口：用細鋸齒缺口 + 深色紙纖維，避免大三角貼紙感
+        if (Math.random() < 0.3) {
+          g.fillStyle = '#5c5236'; g.beginPath();
+          g.moveTo(pw / 2, -ph / 2);
+          for (let s = 0; s <= 8; s++) {
+            const notch = s % 2 === 0 ? 2 : 7 + Math.random() * 6;
+            g.lineTo(pw / 2 - notch, -ph / 2 + s * ph / 8);
+          }
+          g.lineTo(pw / 2, ph / 2); g.closePath(); g.fill();
+        }
+        g.restore();
+      }
+      stains(g, w, h, 30, 0.75);
+      cracks(g, w, h, 14);
+    });
+  }
+
+  // 黑板：瘋狂重疊、不斷重複同一句話的粉筆字
+  function txExamBoard() {
+    return canvasTex(512, 512, (g, w, h) => {
+      g.fillStyle = '#0c1510'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 400; i++) {
+        g.fillStyle = `rgba(205,210,190,${Math.random() * 0.05})`;
+        g.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 20, 1);
+      }
+      g.textAlign = 'center';
+      g.font = 'bold 22px sans-serif';
+      for (let i = 0; i < 200; i++) {
+        g.save();
+        g.translate(Math.random() * w, Math.random() * h);
+        g.rotate((Math.random() - 0.5) * 0.5);
+        g.fillStyle = `rgba(222,226,208,${0.05 + Math.random() * 0.12})`;
+        g.fillText(EXAM.line, 0, 0);
+        g.restore();
+      }
+      for (let i = 0; i < 9; i++) {
+        g.save();
+        g.translate(w * (0.12 + Math.random() * 0.76), 40 + i * 52 + Math.random() * 18);
+        g.rotate((Math.random() - 0.5) * 0.18);
+        g.font = `bold ${26 + Math.random() * 16}px sans-serif`;
+        g.fillStyle = `rgba(235,238,220,${0.5 + Math.random() * 0.45})`;
+        g.fillText(EXAM.line, 0, 0);
+        g.restore();
+      }
+      stains(g, w, h, 8, 0.25);
+    });
+  }
+
+  // 發光紅字：半透明粉紅手寫「38 / 李秀蘭」，懸浮在試卷牆前（參考圖最醒目元素）
+  // 透明底 + Additive 混合，不滿張鋪色，只讓字本身發光，像被紅筆改寫的幽靈分數。
+  function txExamGlyph() {
+    return canvasTex(512, 256, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const line = (txt, y, size, glow, a) => {
+        g.save();
+        g.font = `900 ${size}px "Noto Sans TC","Microsoft JhengHei",sans-serif`;
+        g.shadowColor = `rgba(255,86,120,${glow})`;
+        g.shadowBlur = 26;
+        g.fillStyle = `rgba(255,196,214,${a})`;
+        g.fillText(txt, w / 2, y);
+        g.shadowBlur = 8;
+        g.fillText(txt, w / 2, y);
+        g.restore();
+      };
+      line(String(EXAM.score), h * 0.34, 108, 0.95, 0.96);
+      line(EXAM.name, h * 0.72, 74, 0.85, 0.92);
+    });
+  }
+
+  function buildExamHall() {
+    EXAM.t = 0; EXAM.cells = 0; EXAM.cellList = [];
+    EXAM.desks = []; EXAM.tubes = [];
+    const dist = bfsDist(startCell[0], startCell[1]);
+    const maxD = dist[exitCell[1]][exitCell[0]] || 1;
+    const span = N * CELL;
+    const sx = wx(startCell[0]), sz = wz(startCell[1]);
+
+    EXAM.paperMat = new THREE.MeshStandardMaterial({
+      map: txExamPaper(), roughness: 0.98, metalness: 0, color: 0xa89b70, side: THREE.DoubleSide
+    });
+    EXAM.boardMat = new THREE.MeshStandardMaterial({
+      map: txExamBoard(), roughness: 1, metalness: 0, color: 0x9aa08c, side: THREE.DoubleSide
+    });
+
+    // 1) 深處牆面全部覆蓋試卷（一個 InstancedMesh，1 draw call）
+    const cand = [];
+    for (const b of wallBoxes) {
+      const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
+      if (Math.hypot(cx - sx, cz - sz) < CELL * 4) continue;
+      cand.push({ b, cx, cz });
+    }
+    if (cand.length) {
+      const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), EXAM.paperMat, cand.length * 2);
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+      const up = new THREE.Vector3(0, 1, 0);
+      const pos = new THREE.Vector3(), scl = new THREE.Vector3();
+      let ii = 0;
+      for (const it of cand) {
+        const b = it.b, alongX = (b.x1 - b.x0) > (b.z1 - b.z0);
+        const len = alongX ? (b.x1 - b.x0) : (b.z1 - b.z0);
+        for (let side = -1; side <= 1; side += 2) {
+          if (alongX) {
+            pos.set(it.cx, WALL_H / 2, side < 0 ? b.z0 - 0.012 : b.z1 + 0.012);
+            q.setFromAxisAngle(up, side < 0 ? Math.PI : 0);
+          } else {
+            pos.set(side < 0 ? b.x0 - 0.012 : b.x1 + 0.012, WALL_H / 2, it.cz);
+            q.setFromAxisAngle(up, side < 0 ? -Math.PI / 2 : Math.PI / 2);
+          }
+          scl.set(len * 0.98, WALL_H * 0.94, 1);
+          m4.compose(pos, q, scl);
+          inst.setMatrixAt(ii++, m4);
+        }
+      }
+      inst.count = ii;
+      inst.instanceMatrix.needsUpdate = true;
+      inst.frustumCulled = false;
+      scene.add(inst);
+      EXAM.wallMesh = inst;
+    }
+
+    // 2) 選 4 個深處教室格：黑板 + 舊木課桌 + 自發光螢光燈
+    const taken = new Set();
+    tapeCells.forEach(t => taken.add(t.join(',')));
+    taken.add(startCell.join(',')); taken.add(exitCell.join(','));
+    const pool = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const d = dist[y][x];
+      if (d < maxD * 0.5 || d > maxD * 0.94 || taken.has(x + ',' + y)) continue;
+      pool.push([x, y]);
+    }
+    const wood = new THREE.MeshStandardMaterial({ color: 0x6b4f32, roughness: 0.88 });
+    for (let k = 0; k < 4 && pool.length; k++) {
+      const c = pool.splice((Math.random() * pool.length) | 0, 1)[0];
+      const gx = wx(c[0]), gz = wz(c[1]);
+      EXAM.cells++; EXAM.cellList.push([c[0], c[1]]);
+
+      const bg = new THREE.Group();
+      const board = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.05), EXAM.boardMat);
+      board.position.y = 1.62; bg.add(board);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.82, 1.16, 0.06),
+        new THREE.MeshStandardMaterial({ color: 0x2b2419, roughness: 0.9 }));
+      frame.position.set(0, 1.62, -0.04); bg.add(frame);
+      bg.position.set(gx, 0, gz - 0.75);
+      bg.rotation.y = Math.random() * Math.PI * 2;
+      scene.add(bg); EXAM.desks.push(bg);
+
+      // 2×2 成排課桌（參考圖的教室）：兩列兩排，桌面放一張泛黃試卷
+      const paperTop = new THREE.MeshStandardMaterial({ color: 0xa89b70, roughness: 1 });
+      for (let row = 0; row < 2; row++) for (let col = 0; col < 2; col++) {
+        const dg = new THREE.Group();
+        const top = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.045, 0.44), wood);
+        top.position.y = 0.72; dg.add(top);
+        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.28), paperTop);
+        sheet.rotation.x = -Math.PI / 2; sheet.position.y = 0.745; dg.add(sheet);
+        for (const ox of [-0.28, 0.28]) for (const oz of [-0.17, 0.17]) {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.70, 0.035), wood);
+          leg.position.set(ox, 0.35, oz); dg.add(leg);
+        }
+        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.32), wood);
+        seat.position.set(0, 0.44, 0.48); dg.add(seat);
+        dg.position.set(gx + (col ? 0.5 : -0.62), 0, gz + (row ? 0.62 : -0.18));
+        dg.rotation.y = (Math.random() - 0.5) * 0.12;
+        scene.add(dg); EXAM.desks.push(dg);
+      }
+
+      // 礦棉板吊頂格柵（教室上方 0.9×0.9 淺框）：參考圖天花板格線
+      const gridG = new THREE.Group();
+      const gridMat = new THREE.MeshBasicMaterial({ color: 0x6b6a54, transparent: true, opacity: 0.30, depthWrite: false });
+      for (let gi = -1; gi <= 1; gi++) {
+        const bx = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.02, 0.03), gridMat);
+        bx.position.set(0, 2.965, gi * 0.58); gridG.add(bx);
+        const bz = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 1.75), gridMat);
+        bz.position.set(gi * 0.58, 2.965, 0); gridG.add(bz);
+      }
+      gridG.position.set(gx, 0, gz); scene.add(gridG); EXAM.ceilingGrid.push(gridG);
+
+      // 教室角落的老 CRT（參考圖 3/4）：綠光螢幕
+      const crt = new THREE.Group();
+      const shell = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.36),
+        new THREE.MeshStandardMaterial({ color: 0x3a3733, roughness: 0.85 }));
+      crt.add(shell);
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.22),
+        new THREE.MeshBasicMaterial({ color: 0x7fe08a }));
+      scr.position.z = 0.185; crt.add(scr);
+      crt.position.set(gx + 0.86, 0.72, gz - 0.72);
+      crt.rotation.y = (Math.random() - 0.5) * 0.6;
+      scene.add(crt); EXAM.crts.push(crt);
+
+      for (let t = 0; t < 2; t++) {
+        const tm = new THREE.MeshBasicMaterial({ color: 0x93a85e });
+        const tube = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.045, 0.11), tm);
+        tube.position.set(gx + (t ? 0.5 : -0.5), 2.82, gz);
+        tube.rotation.y = Math.random() * Math.PI;
+        const halo = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, 0.28),
+          new THREE.MeshBasicMaterial({ color: 0x8fa356, transparent: true, opacity: 0.16, depthWrite: false }));
+        tube.add(halo);
+        scene.add(tube);
+        EXAM.tubes.push({ mat: tm, phase: Math.random() * 7 });
+      }
+    }
+
+    // 3) 大量漂浮灰塵
+    const cnt = 700, arr = new Float32Array(cnt * 3);
+    for (let i = 0; i < cnt; i++) {
+      arr[i * 3] = (Math.random() - 0.5) * span;
+      arr[i * 3 + 1] = 0.15 + Math.random() * 2.8;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * span;
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    EXAM.dust = new THREE.Points(pg, new THREE.PointsMaterial({
+      color: 0xd6cfae, size: 0.024, transparent: true, opacity: 0.5,
+      depthWrite: false, sizeAttenuation: true
+    }));
+    EXAM.dust.frustumCulled = false;
+    scene.add(EXAM.dust);
+
+    // 4) 環繞持續動態的霧環（窗外與走廊外側）
+    const ring = new THREE.Group(), rad = span * 0.52, seg = 10;
+    for (let i = 0; i < seg; i++) {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(2 * Math.PI * rad / seg * 1.25, 6.5),
+        new THREE.MeshBasicMaterial({ color: 0x768341, transparent: true, opacity: 0.13,
+          depthWrite: false, side: THREE.DoubleSide })
+      );
+      const a = i * Math.PI * 2 / seg;
+      m.position.set(Math.cos(a) * rad, 2.8, Math.sin(a) * rad);
+      m.rotation.y = -a + Math.PI / 2;
+      ring.add(m);
+    }
+    scene.add(ring); EXAM.ring = ring;
+
+    // 5) 試卷牆上的發光紅字：沿牆面貼「38 / 李秀蘭」幽靈分數（透明底 Additive）
+    EXAM.glyphMat = new THREE.MeshBasicMaterial({
+      map: txExamGlyph(), transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+      side: THREE.DoubleSide, fog: true
+    });
+    const glyphCand = [];
+    for (const b of wallBoxes) {
+      const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
+      if (Math.hypot(cx - sx, cz - sz) < CELL * 4) continue;
+      glyphCand.push({ b, cx, cz });
+    }
+    if (glyphCand.length) {
+      const step = Math.max(1, Math.floor(glyphCand.length / 16));
+      let gi = 0;
+      for (let idx = 0; idx < glyphCand.length && gi < 16; idx += step, gi++) {
+        const it = glyphCand[idx], b = it.b;
+        const alongX = (b.x1 - b.x0) > (b.z1 - b.z0);
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.5), EXAM.glyphMat);
+        if (alongX) {
+          m.position.set(it.cx, 1.45 + (gi % 3) * 0.32, b.z0 - 0.02);
+          m.rotation.y = Math.PI;
+        } else {
+          m.position.set(b.x0 - 0.02, 1.45 + (gi % 3) * 0.32, it.cz);
+          m.rotation.y = -Math.PI / 2;
+        }
+        scene.add(m); EXAM.glyphs.push(m);
+      }
+    }
+
+    // 6) 樓梯間扶手（參考圖 1/2）：出口格的白色金屬欄杆
+    const ex = wx(exitCell[0]), ez = wz(exitCell[1]);
+    const railMat = new THREE.MeshStandardMaterial({ color: 0xc9cbc0, roughness: 0.45, metalness: 0.4 });
+    for (const side of [-1, 1]) {
+      const rg = new THREE.Group();
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.6), railMat);
+      bar.rotation.x = -0.38; bar.position.set(side * 0.78, 1.0, 0); rg.add(bar);
+      for (const pz of [-0.72, 0.72]) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.95, 0.05), railMat);
+        post.position.set(side * 0.78, 0.48, pz); rg.add(post);
+      }
+      rg.position.set(ex, 0, ez); scene.add(rg); EXAM.rails.push(rg);
+    }
+  }
+
+  function updateExamHall(dt) {
+    if (!EXAM.tubes.length && !EXAM.dust) return;
+    EXAM.t += dt;
+    const t = EXAM.t;
+    for (const tb of EXAM.tubes) {
+      const f = 0.55 + 0.45 * Math.sin(t * 23 + tb.phase) + (Math.random() < 0.06 ? -0.5 : 0);
+      const k = clamp(0.55 + (f - 0.55) * (0.25 + setFlicker * 0.75), 0.08, 1);
+      tb.mat.color.setRGB(0.58 * k + 0.08, 0.66 * k + 0.08, 0.36 * k + 0.04);
+    }
+    if (EXAM.dust) {
+      const p = EXAM.dust.geometry.attributes.position;
+      for (let i = 0; i < p.count; i += 4) {
+        let y = p.getY(i) + dt * 0.055;
+        if (y > 3.0) y = 0.12;
+        p.setY(i, y);
+      }
+      p.needsUpdate = true;
+      EXAM.dust.rotation.y += dt * 0.004;
+    }
+    if (EXAM.ring) EXAM.ring.rotation.y += dt * 0.035;
+    // 發光紅字呼吸：像被反覆改寫的分數，忽明忽暗
+    if (EXAM.glyphMat) {
+      const pulse = 0.62 + 0.30 * Math.sin(t * 1.9) + (Math.random() < 0.02 ? -0.28 : 0);
+      EXAM.glyphMat.opacity = clamp(pulse, 0.18, 0.98) * (0.25 + setFlicker * 0.75);
+    }
+  }
 
   // 四張不同的雪花：輪播，不做即時重繪（避免每幀上傳貼圖）
   function staticFrames() {
@@ -1643,8 +2123,10 @@
 
   const SCREENS = {
     title: () => `
-      <div class="mz-panel">
-        <h1>長廊<span>2005</span></h1>
+      <div class="mz-panel mz-title-panel">
+        <div class="mz-kicker">CORRIDOR ENGINE　FROM SURVEILLANCE　·　2005</div>
+        <h1>長廊<span>·</span>2005</h1>
+        <div class="mz-subtitle">二〇〇五 · 十人聯機恐怖闖關 · 你們必須分開，才能一起出去</div>
         <div class="mz-sep"></div>
         <p class="mz-lead">二〇〇五年，凌晨四點。你推開便利店的後門，想抄近路回家。<br>
         門在身後合上。走廊裡沒有窗，也沒有盡頭。<br>
@@ -1656,8 +2138,15 @@
           <li>不要盯著它看。你看它越久，它離你越近。</li>
           <li>聽見磁帶在轉，就表示有人在錄。<b>錄的是你。</b></li>
         </ul>
+        <div class="mz-avatar-pick">
+          <div class="mz-avatar-cap">你 的 角 色</div>
+          <div class="mz-avatars" id="mz-avatars" role="radiogroup" aria-label="選擇你的學生角色"></div>
+          <div class="mz-movehint"><b>WASD</b>／方向鍵 在教室走動 · 按住 <b>Shift</b> 奔跑</div>
+        </div>
         <button id="mz-start">推 門 進 去</button>
+        <button id="mz-set-open" class="mz-set-link">設　置</button>
         <p class="mz-tip">建議戴耳機 · 請在安靜的房間裡玩</p>
+        <p class="mz-credit">學生角色模型：Polyfork（CC BY 4.0）· 所選角色會站在教室裡（聯機時也是隊友看到的你）</p>
       </div>`,
     dead: (s) => `
       <div class="mz-panel mz-end mz-death">
@@ -1687,17 +2176,24 @@
         <div class="mz-sep"></div>
         <p class="mz-lead">走廊在等你。</p>
         <button class="mz-again" id="mz-resume">繼 續 走</button>
+        <button class="mz-set-link" id="mz-set-open">設　置</button>
       </div>`
   };
 
   function showScreen(kind, data) {
-    if (!kind) { hud.screen.classList.remove('on'); hud.screen.innerHTML = ''; return; }
+    if (!kind) { hud.screen.classList.remove('on'); hud.screen.innerHTML = ''; if (L3) L3.setActive(false); return; }
     hud.screen.innerHTML = SCREENS[kind](data || {});
     hud.screen.classList.add('on');
-    const s = $('mz-start'), a = $('mz-again'), r = $('mz-resume');
+    if (L3) L3.setActive(kind === 'title');
+    const s = $('mz-start'), a = $('mz-again'), r = $('mz-resume'), o = $('mz-set-open');
     if (s) s.onclick = () => beginRun();
     if (a) a.onclick = () => beginRun();
     if (r) r.onclick = () => resumeRun();
+    if (o && SET) o.onclick = () => SET.show();
+    // 標題面板：學生角色選擇（存 localStorage，與聯機版共用；3D 教室裡即時換人）
+    if (kind === 'title' && window.MZAvatars) {
+      window.MZAvatars.picker($('mz-avatars'), function (id) { if (L3) L3.setAvatar(id); });
+    }
   }
 
   function fmtTime(t) {
@@ -1708,61 +2204,25 @@
   /* ==========================================================
      8 · 佈局：磁帶 / 電池位置
      ========================================================== */
+  // 固定關卡（1F 循環殘留層）的語意座標 → 格座標
+  //   教室A=起點  教室C=高污染核心  樓梯間=出口
+  const LOOP = {
+    start: [3, 14],                 // 教室A（西南）
+    exit: [11, 22],                 // 樓梯間（最南，出口門貼 S 外牆）
+    // 5 支磁帶：動線上的關鍵點——教室C(重要線索)/教室B/儲藏室/轉角/主走廊東
+    tapes: [[11, 3], [18, 14], [11, 14], [6, 18], [16, 10]],
+    batteries: [[4, 8], [18, 8]],   // 兩側走廊各一顆
+    fake: [13, 10]                  // 主走廊中段
+  };
+
   function layoutWorld() {
-    // 起點：角落；出口：離起點最遠的格
-    startCell = [0, 0];
-    mazeGrid = genMaze(N);
-    const dist = bfsDist(startCell[0], startCell[1]);
-
-    let far = [N - 1, N - 1], fv = -1;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      if (dist[y][x] > fv) { fv = dist[y][x]; far = [x, y]; }
-    }
-    exitCell = far;
-
-    // 磁帶：距離分佈拉開，避免全擠在一角
-    const maxD = fv;
-    const used = new Set([far.join(',')]);
-    const picks = [];
-    for (let i = 0; i < TAPE_TOTAL; i++) {
-      let best = null, bestScore = -1;
-      for (let k = 0; k < 220; k++) {
-        const x = (Math.random() * N) | 0, y = (Math.random() * N) | 0;
-        const key = x + ',' + y;
-        if (used.has(key)) continue;
-        const d = dist[y][x];
-        if (d < maxD * 0.22) continue;
-        const score = d / maxD + Math.random() * 0.35;
-        if (score > bestScore) { bestScore = score; best = [x, y]; }
-      }
-      if (!best) best = [(Math.random() * N) | 0, (Math.random() * N) | 0];
-      used.add(best.join(',')); picks.push(best);
-    }
-    tapeCells = picks;
-
-    // 電池：兩顆，放在中段
-    batteryCells = [];
-    for (let i = 0; i < 2; i++) {
-      for (let k = 0; k < 120; k++) {
-        const x = (Math.random() * N) | 0, y = (Math.random() * N) | 0;
-        const key = x + ',' + y;
-        if (used.has(key)) continue;
-        const d = dist[y][x];
-        if (d < maxD * 0.35 || d > maxD * 0.85) continue;
-        used.add(key); batteryCells.push([x, y]); break;
-      }
-    }
-
-    // 假磁帶：外觀一樣，標籤被劃掉。撿起來什麼都沒有
-    fakeTapeCell = null;
-    for (let k = 0; k < 180; k++) {
-      const x = (Math.random() * N) | 0, y = (Math.random() * N) | 0;
-      const key = x + ',' + y;
-      if (used.has(key)) continue;
-      const d = dist[y][x];
-      if (d < maxD * 0.30 || d > maxD * 0.92) continue;
-      used.add(key); fakeTapeCell = [x, y]; break;
-    }
+    // 固定循環關卡：只拆牆、不築牆，連通性與環路由 genLoopMaze 保證
+    mazeGrid = genLoopMaze(N);
+    startCell = [LOOP.start[0], LOOP.start[1]];
+    exitCell = [LOOP.exit[0], LOOP.exit[1]];
+    tapeCells = LOOP.tapes.map(t => [t[0], t[1]]);
+    batteryCells = LOOP.batteries.map(b => [b[0], b[1]]);
+    fakeTapeCell = [LOOP.fake[0], LOOP.fake[1]];
   }
 
   let tapeCells = [], batteryCells = [], fakeTapeCell = null, fakeTape = null;
@@ -1794,39 +2254,168 @@
   }
 
   /* ==========================================================
-     9 · 怪物
+     9 · 追擊實體 —— Backrooms × 中式千禧年夢核
+     ----------------------------------------------------------
+     設計意圖：不是「一團黑的怪物」，而是「一張被印壞的學生證
+     長出了手腳」。它必須高到不正常（2.56m）、瘦到不像人、
+     穿著褪色的 2005 校服，臉永遠是同一張證件照：
+       · 兩個空洞的黑眼窩（沒有眼白，手電照進去也沒有反射）
+       · 一條固定過寬的笑，牙齒多到數不清
+       · CRT 掃描線、靜電噪點、逐行相位錯位
+     它會「相位跳動」：偶爾橫向拉寬一幀、笑臉左右滑一格，
+     在霧裡看起來像訊號壞掉，而不是生物在走路。
      ========================================================== */
+  const CHASE = {
+    faceTex: null, skinTex: null, phase: 0, glitches: 0, built: false,
+    height: 2.56, huntSpeed: 3.05
+  };
+
+  /** 學生證證件照：128×160，裡面的臉是被印壞的「李秀蘭 / 38」 */
+  function chaseIdTex(variant) {
+    const W = 128, H = 160;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+
+    // 病態黃綠的證件底 + 過曝，像被日光燈曬了十年的塑膠卡
+    g.fillStyle = '#b9b67f'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#c9c693'; g.fillRect(6, 16, W - 12, 96);
+    g.strokeStyle = '#34361f'; g.lineWidth = 2;
+    g.strokeRect(3, 3, W - 6, H - 6);
+    g.fillStyle = '#292b1c'; g.fillRect(3, 3, W - 6, 13);
+    g.fillStyle = '#dcd9a6'; g.font = '9px monospace';
+    g.fillText('學生證 STUDENT ID 2005', 7, 11);
+
+    // 證件照：橢圓臉 + 空洞眼 + 過寬笑臉
+    const fx = 64, fy = 64 + (variant ? 2 : 0);
+    g.fillStyle = variant ? '#8e8a70' : '#a09c80';
+    g.beginPath(); g.ellipse(fx, fy, 33, 42, 0, 0, 7); g.fill();
+    // 額頭反光：保留了「幾乎是真人證件照」的最小線索
+    g.fillStyle = 'rgba(232,226,190,.18)';
+    g.beginPath(); g.ellipse(fx, fy - 24, 17, 8, 0, 0, 7); g.fill();
+    // 眼：純黑，沒有眼白、沒有瞳孔 —— 洞
+    g.fillStyle = '#050506';
+    g.beginPath(); g.ellipse(fx - 14, fy - 7, 9.5, 7.5, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(fx + 14, fy + (variant ? -3 : -7), 9.5, 7.5, 0, 0, 7); g.fill();
+    // 固定過寬的笑：嘴角超出臉緣，牙齒數不清
+    g.fillStyle = '#070506';
+    g.beginPath();
+    g.moveTo(fx - 34, fy + 13);
+    g.quadraticCurveTo(fx, fy + 52, fx + 34, fy + 11);
+    g.quadraticCurveTo(fx, fy + 29, fx - 34, fy + 13);
+    g.fill();
+    g.fillStyle = '#e8e3ca';
+    for (let i = 0; i < 15; i++) {
+      g.fillRect(fx - 31 + i * 4.2, fy + 19 + Math.abs(Math.sin(i * 1.7)) * 3, 3, 5 + (i % 3));
+    }
+
+    // 資料欄：重複的名字與不及格的分數 —— 和考場層同一個夢
+    g.fillStyle = '#2b2d1e'; g.font = 'bold 14px monospace';
+    g.fillText('李秀蘭', 10, 127);
+    g.fillText('38', 105, 127);
+    g.font = '8px monospace';
+    g.fillText('機械工程系 2005 秋', 10, 145);
+    g.fillText('NOT VALID', 82, 145);
+
+    // CRT 掃描線（每 2px 一條暗線）
+    for (let y = 0; y < H; y += 2) {
+      g.fillStyle = 'rgba(0,0,0,.24)'; g.fillRect(0, y, W, 1);
+    }
+
+    // 靜電噪點 + 逐行相位錯位
+    const im = g.getImageData(0, 0, W, H), d = im.data;
+    for (let y = 0; y < H; y++) {
+      if (Math.random() < .07) {
+        const sh = (Math.random() * 11 - 5) | 0;
+        for (let x = 0; x < W; x++) {
+          const sx = ((x - sh) % W + W) % W;
+          for (let k = 0; k < 3; k++) d[(y * W + x) * 4 + k] = d[(y * W + sx) * 4 + k];
+        }
+      }
+    }
+    for (let i = 0; i < d.length; i += 4) {
+      const n = (Math.random() - .5) * 28;
+      d[i] += n; d[i + 1] += n; d[i + 2] += n;
+    }
+    g.putImageData(im, 0, 0);
+
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.magFilter = THREE.NearestFilter;
+    t.minFilter = THREE.NearestFilter;
+    return t;
+  }
+
+  /** 校服布料：褪色黃綠底 + 掃描線，被手電照到也不會變白紙板 */
+  function chaseUniformTex() {
+    const W = 64, H = 64;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    g.fillStyle = '#8c8f68'; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 2) {
+      g.fillStyle = 'rgba(0,0,0,.20)'; g.fillRect(0, y, W, 1);
+    }
+    for (let i = 0; i < 320; i++) {
+      const v = 110 + ((Math.random() * 70) | 0);
+      g.fillStyle = 'rgba(' + v + ',' + (v + 4) + ',' + (v - 28) + ',.35)';
+      g.fillRect((Math.random() * W) | 0, (Math.random() * H) | 0, 1, 1 + ((Math.random() * 3) | 0));
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.magFilter = THREE.NearestFilter;
+    t.minFilter = THREE.NearestFilter;
+    return t;
+  }
+
   function buildMonster() {
     const g = new THREE.Group();
-    // 不受光材質：它在任何光照下都只是一團黑。
-    // 用 Standard 的話，手電筒貼臉一照就會被烘成灰白，整隻看起來像紙板。
-    const skin = new THREE.MeshBasicMaterial({ color: 0x050607, fog: true });
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.02, 0.26), skin);
-    torso.position.y = 1.32; g.add(torso);
-    const hip = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.30, 0.24), skin);
-    hip.position.y = 0.72; g.add(hip);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.25), skin);
-    head.position.y = 1.98; g.add(head);
+    if (!CHASE.faceTex) CHASE.faceTex = chaseIdTex(0);
+    if (!CHASE.skinTex) CHASE.skinTex = chaseUniformTex();
 
-    // 眼：唯一看得見的東西
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff3020 });
-    const eyeGeo = new THREE.SphereGeometry(0.026, 6, 6);
-    const e1 = new THREE.Mesh(eyeGeo, eyeMat); e1.position.set(-0.062, 2.02, 0.13); g.add(e1);
-    const e2 = new THREE.Mesh(eyeGeo, eyeMat); e2.position.set(0.062, 2.02, 0.13); g.add(e2);
+    // 校服：上衣褪色黃綠，褲子深灰綠。MeshBasic 不被光烘白，維持夢核的平。
+    const shirt = new THREE.MeshBasicMaterial({ map: CHASE.skinTex, color: 0xa8aa84, fog: true });
+    const pants = new THREE.MeshBasicMaterial({ map: CHASE.skinTex, color: 0x4a4d43, fog: true });
+    const skin = new THREE.MeshBasicMaterial({ map: CHASE.skinTex, color: 0x8c8f72, fog: true });
 
-    const limb = (w, h, x, y) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), skin);
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.30, 1.05, 0.17), shirt);
+    torso.position.y = 1.66; g.add(torso);
+    const hip = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.26, 0.17), pants);
+    hip.position.y = 1.06; g.add(hip);
+    const neck = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.09), skin);
+    neck.position.y = 2.25; g.add(neck);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.28, 0.19), skin);
+    head.position.y = 2.42; g.add(head);
+
+    // 證件照貼在臉前：玩家看到的就是那張不會變的笑臉
+    const faceMat = new THREE.MeshBasicMaterial({ map: CHASE.faceTex, fog: true });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.205, 0.255), faceMat);
+    face.position.set(0, 2.42, 0.098); g.add(face);
+
+    // 眼窩：黑洞。手電照上去沒有反光，比紅眼更像「裡沒有人」。
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x050606 });
+    const eyeGeo = new THREE.SphereGeometry(0.028, 8, 6);
+    const e1 = new THREE.Mesh(eyeGeo, eyeMat); e1.position.set(-0.048, 2.47, 0.106); g.add(e1);
+    const e2 = new THREE.Mesh(eyeGeo, eyeMat); e2.position.set(0.048, 2.47, 0.106); g.add(e2);
+
+    // 四肢過長：手臂垂到膝蓋以下，走路時幾乎不甩，像被拉長的紙人
+    const limb = (w, h, x, y, mat) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), mat);
       m.position.set(x, y, 0); m.geometry.translate(0, -h / 2, 0);
       g.add(m); return m;
     };
-    const armL = limb(0.11, 1.16, -0.28, 1.78);
-    const armR = limb(0.11, 1.16, 0.28, 1.78);
-    const legL = limb(0.13, 0.74, -0.11, 0.74);
-    const legR = limb(0.13, 0.74, 0.11, 0.74);
+    const armL = limb(0.075, 1.52, -0.21, 2.10, shirt);
+    const armR = limb(0.075, 1.52, 0.21, 2.10, shirt);
+    const legL = limb(0.095, 1.05, -0.075, 1.05, pants);
+    const legR = limb(0.095, 1.05, 0.075, 1.05, pants);
 
     g.traverse(o => { if (o.isMesh) { o.castShadow = !SAFE; o.receiveShadow = false; } });
-    g.userData.parts = { torso, head, armL, armR, legL, legR, e1, e2 };
+    g.userData.parts = { torso, head, armL, armR, legL, legR, e1, e2, face, neck, hip };
     g.userData.eyes = [e1, e2];
+    g.userData.chase = { faceMat, shirt, pants, skin, phase: 0, glitches: 0 };
+    g.userData.height = CHASE.height;
+    CHASE.built = true;
     return g;
   }
 
@@ -1853,7 +2442,7 @@
     const sees = see && dist < sightRange;
 
     if (sees || (dist < 6 && player.speed > 4.2)) {
-      mon.alert = Math.min(1, mon.alert + dt * 1.6);
+      mon.alert = Math.min(1, mon.alert + dt * 1.6 * setAggro);
     } else {
       mon.alert = Math.max(0, mon.alert - dt * 0.32);
     }
@@ -1887,8 +2476,9 @@
       if (p && p.length > 1) { mon.path = p; mon.pi = 1; }
     }
 
-    // 沿路徑移動
-    let speed = mon.state === 'hunt' ? 2.62 : 1.15;
+    // 沿路徑移動：追擊時明顯快於玩家慢走，貼近時再加速撲上來
+    let speed = (mon.state === 'hunt' ? CHASE.huntSpeed : 1.15) * setDifficulty * setAggro;
+    if (mon.state === 'hunt' && dist < 6) speed *= 1.18;
     if (mon.path && mon.pi < mon.path.length) {
       const [tx, ty] = mon.path[mon.pi];
       const gx = wx(tx), gz = wz(ty);
@@ -1911,25 +2501,39 @@
     if (dist < 0.95) killPlayer();
     state.closest = Math.min(state.closest, dist);
 
-    // 擺肢
+    // 擺肢：長手臂甩得很大，但小腿幾乎不彎 —— 像被拖著走的紙人
     const t = performance.now() / 1000;
-    const sw = mon.state === 'hunt' ? 9.5 : 4.2;
-    const amp = mon.state === 'hunt' ? 0.85 : 0.32;
+    const sw = mon.state === 'hunt' ? 11.5 : 4.2;
+    const amp = mon.state === 'hunt' ? 1.05 : 0.30;
     const p = mon.mesh.userData.parts;
     p.armL.rotation.x = Math.sin(t * sw) * amp;
     p.armR.rotation.x = -Math.sin(t * sw) * amp;
-    p.legL.rotation.x = -Math.sin(t * sw) * amp * 0.9;
-    p.legR.rotation.x = Math.sin(t * sw) * amp * 0.9;
-    p.torso.position.y = 1.32 + Math.abs(Math.sin(t * sw)) * 0.03;
-    p.head.rotation.z = Math.sin(t * sw * 0.5) * 0.06;
+    p.legL.rotation.x = -Math.sin(t * sw) * amp * 0.45;
+    p.legR.rotation.x = Math.sin(t * sw) * amp * 0.45;
+    p.torso.position.y = 1.66 + Math.abs(Math.sin(t * sw)) * 0.035;
+    p.head.rotation.z = Math.sin(t * sw * 0.5) * 0.05;
 
-    // 視線注視時，眼睛更亮
-    const eyeBoost = sees ? 1 : 0.35;
-    mon.mesh.userData.eyes.forEach(e => e.material.color.setRGB(1 * eyeBoost, 0.10 * eyeBoost, 0.06 * eyeBoost));
+    /* ---- 相位故障：它不是生物，是一段壞掉的訊號 ----
+       偶爾橫向拉寬一幀、證件笑臉左右滑一格、整隻不見一幀。
+       在濃霧與閃爍日光燈下，玩家會以為是自己的眼睛壞了。 */
+    const U = mon.mesh.userData, ch = U.chase;
+    ch.phase += dt;
+    const glitch = Math.sin(t * 21) > 0.94 || Math.sin(t * 37) > 0.975;
+    if (glitch) { ch.glitches++; CHASE.glitches++; }
+    mon.mesh.scale.x = glitch ? 1.07 : 1 + Math.sin(t * 14) * 0.018;
+    mon.mesh.scale.z = 1 + Math.sin(t * 19) * 0.02;
+    p.face.position.x = glitch ? (Math.random() * 0.05 - 0.025) : Math.sin(t * 26) * 0.005;
+    ch.faceMat.color.setRGB(glitch ? 1.5 : 1, glitch ? 0.82 : 1, glitch ? 0.45 : 1);
+    // 黑洞眼：被注視時根本不發光；故障那一幀才泛起病態的黃綠
+    const eyeV = glitch ? 0.32 : 0.02;
+    U.eyes.forEach(e => e.material.color.setRGB(eyeV * 0.4, eyeV, eyeV * 0.2));
+    // 追擊中偶爾「相位消失」一幀：走廊忽然空了，下一幀它更近
+    const phaseBlink = mon.state === 'hunt' && Math.sin(ch.phase * 2.7) > 0.994;
+    mon.mesh.visible = !phaseBlink;
 
     if (mon.state === 'hunt' && dist < 11) {
       mon.growlT -= dt;
-      if (mon.growlT <= 0) { mon.growlT = rnd(2.2, 4.5); AU.growl(); }
+      if (mon.growlT <= 0) { mon.growlT = rnd(2.2, 4.5); if (setProximity) AU.growl(); }
     }
 
     /* ---- 它在黑暗裡換位置 ----
@@ -1959,12 +2563,13 @@
       mon.blinkT = rnd(13, 24);
     }
 
-    /* ---- 貼臉：它貼到兩公尺內，你还站著 ---- */
-    if (mon.state === 'hunt' && sees && dist < 2.7 && dist > 1.15) {
+    /* ---- 貼臉：證件笑臉直接懟到鏡頭前 ----
+       2.7m 內必觸發；1.7m 內用「大突臉」——整張笑臉填滿畫面。 */
+    if (mon.state === 'hunt' && sees && dist < 2.7 && dist > 1.05) {
       mon.faceCD = (mon.faceCD || 0) - dt;
       if (mon.faceCD <= 0) {
-        mon.faceCD = 9;
-        SCARE.slam(dist < 2.0 ? 0 : 1, { shake: 1.5, cooldown: 5 });
+        mon.faceCD = dist < 1.7 ? 7 : 9;
+        SCARE.slam(1, { big: dist < 1.7, shake: 1.7, cooldown: 5 });
       }
     } else {
       mon.faceCD = 0;
@@ -1978,36 +2583,66 @@
      ========================================================== */
   const keys = Object.create(null);
   let pointerLocked = false;
-  let dragLook = false;          // 按住左鍵拖曳轉視角：Pointer Lock 失敗時的兜底
+  let dragLook = false;          // 保留舊狀態（左鍵按住）；轉視角已不依賴此旗標
   let wasPointerLocked = false;  // 只有「鎖定成功後再釋放」才暫停；從未鎖定成功不誤暫停
   let lastCX = 0, lastCY = 0;
+  let lookX = 0, lookY = 0, hasLookPos = false; // 未鎖定時的免按鍵視角基準
 
-  // 套用視角增量（pointer lock 與拖曳兜底共用）
+  // 滑鼠靈敏度：5 檔可調，預設第 3 檔（0.0030，比舊版 0.0022 更跟手）
+  const SENS_STEPS = [0.0018, 0.0024, 0.0030, 0.0038, 0.0048];
+  let sensIdx = 2;
+  // 套用視角增量（pointer lock 與未鎖定直接移動共用同一檔位）
   function applyLook(dx, dy) {
-    const s = 0.0022;
+    const s = SENS_STEPS[sensIdx];
     player.yaw -= dx * s;
-    player.pitch = clamp(player.pitch - dy * s, -1.15, 1.15);
+    player.pitch = clamp(player.pitch - (setInvertY ? -dy : dy) * s, -1.15, 1.15);
+  }
+  function setSens(idx) {
+    const next = clamp(idx, 0, SENS_STEPS.length - 1);
+    if (next === sensIdx) return;
+    sensIdx = next;
+    say('轉視角靈敏度　<b>' + (sensIdx + 1) + '/' + SENS_STEPS.length + '</b>　' + SENS_STEPS[sensIdx].toFixed(4), 1.6);
+    if (hud.sens) hud.sens.textContent = (sensIdx + 1) + '/' + SENS_STEPS.length;
   }
 
   function bindInput() {
     addEventListener('keydown', e => {
       keys[e.code] = true;
-      if (e.code === 'KeyF' && state.mode === 'playing') toggleFlash();
-      if (e.code === 'Escape' && state.mode === 'playing') pauseRun();
+      if (SET && SET.isOpen()) return;
+      if (e.code === bound('flashlight') && state.mode === 'playing') toggleFlash();
+      if (e.code === bound('pause') && state.mode === 'playing') pauseRun();
+      // 轉視角靈敏度：[ ] 或 - = 增減檔位（同步回設定面板）
+      if (e.code === 'BracketLeft' || e.code === 'Minus') {
+        setSens(sensIdx - 1);
+        if (SET) SET.set('controls.mouse_sensitivity', (sensIdx + 1) / 5);
+      }
+      if (e.code === 'BracketRight' || e.code === 'Equal') {
+        setSens(sensIdx + 1);
+        if (SET) SET.set('controls.mouse_sensitivity', (sensIdx + 1) / 5);
+      }
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     });
     addEventListener('keyup', e => { keys[e.code] = false; });
     addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
-    // 視角：① Pointer Lock（可用時，滑鼠直接控制）② 拖曳兜底（鎖定失敗時按住左鍵拖）
+    // 視角：① Pointer Lock（移動即轉，無邊界）② 未鎖定時也直接用滑鼠位移轉視角（免按鍵）
     addEventListener('mousemove', e => {
       if (state.mode !== 'playing') return;
       if (pointerLocked) {
-        applyLook(e.movementX, e.movementY);
-      } else if (dragLook) {
-        applyLook(e.clientX - lastCX, e.clientY - lastCY);
-        lastCX = e.clientX; lastCY = e.clientY;
+        hasLookPos = false;
+        applyLook(e.movementX || 0, e.movementY || 0);
+        return;
       }
+      // movementX/Y 是相對於上一個滑鼠事件的位移；部分環境為 0，退回 client 座標差。
+      // 兩個來源只取其一，避免重複累加。
+      let dx = 0, dy = 0;
+      if ((e.movementX || 0) !== 0 || (e.movementY || 0) !== 0) {
+        dx = e.movementX || 0; dy = e.movementY || 0;
+      } else if (hasLookPos) {
+        dx = e.clientX - lookX; dy = e.clientY - lookY;
+      }
+      lookX = e.clientX; lookY = e.clientY; hasLookPos = true;
+      if (dx || dy) applyLook(dx, dy);
     });
     document.addEventListener('pointerlockchange', () => {
       pointerLocked = document.pointerLockElement === canvas;
@@ -2018,7 +2653,7 @@
         pauseRun();
       }
     });
-    // 拖曳兜底：左鍵按住畫面即可轉視角，不依賴 Pointer Lock
+    // 保留舊的按住拖曳狀態（免按鍵已可轉視角；此路徑仍相容既有操作習慣）
     canvas.addEventListener('mousedown', e => {
       if (e.button !== 0 || state.mode !== 'playing') return;
       if (pointerLocked) return;
@@ -2028,6 +2663,7 @@
     canvas.addEventListener('click', () => {
       if (state.mode === 'playing' && !pointerLocked) lockPointer();
     });
+    if (hud.sens) hud.sens.textContent = (sensIdx + 1) + '/' + SENS_STEPS.length;
     addEventListener('resize', () => {
       if (!renderer) return;
       camera.aspect = innerWidth / innerHeight;
@@ -2079,15 +2715,15 @@
 
   function updatePlayer(dt) {
     let ix = 0, iz = 0;
-    if (keys.KeyW || keys.ArrowUp) iz -= 1;
-    if (keys.KeyS || keys.ArrowDown) iz += 1;
-    if (keys.KeyA || keys.ArrowLeft) ix -= 1;
-    if (keys.KeyD || keys.ArrowRight) ix += 1;
+    if (keys[bound('forward')] || keys.ArrowUp) iz -= 1;
+    if (keys[bound('backward')] || keys.ArrowDown) iz += 1;
+    if (keys[bound('left')] || keys.ArrowLeft) ix -= 1;
+    if (keys[bound('right')] || keys.ArrowRight) ix += 1;
 
     const len = Math.hypot(ix, iz);
     if (len > 0) { ix /= len; iz /= len; }
 
-    const sprintKey = (keys.ShiftLeft || keys.ShiftRight);
+    const sprintKey = (keys[bound('run')] || keys.ShiftRight);
     const wantRun = sprintKey && len > 0 && state.sanity > 8;
     const speed = wantRun ? 5.15 : 3.05;
     player.speed = len > 0 ? speed : 0;
@@ -2150,7 +2786,7 @@
         state.walkTimer = 0;
         cell.visits++;
         if (cell.visits === 3 && state.hintCooldown <= 0) {
-          state.hintCooldown = 22;
+          state.hintCooldown = 22 * setHintMul;
           say('<span class="q">這裡</span>你確定剛剛走過這個轉角。', 3.2);
           AU.distThud();
         }
@@ -2245,7 +2881,7 @@
         setTimeout(() => winGame(), 700);
       } else if (!exitDoor.open) {
         if (state.hintCooldown <= 1) {
-          state.hintCooldown = 7;
+          state.hintCooldown = 7 * setHintMul;
           say(`<span class="q">門鎖著</span>還差 ${TAPE_TOTAL - state.tapes} 支磁帶。`, 2.8);
           AU.burst({ type: 'lowpass', freq: 300, gain: 0.14, dur: 0.2 });
         }
@@ -2322,7 +2958,7 @@
       pl.position.set(o.l.x, WALL_H - 0.3, o.l.z);
       // 日光燈的抖動
       const t = performance.now() / 1000;
-      const flutter = 0.72 + Math.sin(t * 37 + i * 2.1) * 0.06 + Math.sin(t * 11.3 + i) * 0.10;
+      const flutter = 0.72 + (setPaperFlutter ? Math.sin(t * 37 + i * 2.1) * 0.06 + Math.sin(t * 11.3 + i) * 0.10 : 0);
       const rarity = (Math.random() < 0.0016) ? 0.15 : 1;   // 偶發的熄滅
       pl.intensity = o.l.base * 9.0 * flutter * rarity * clamp(1 - o.d / 16, 0, 1);
       o.l.mesh.material.emissiveIntensity = 1.1 * flutter * rarity;
@@ -2385,7 +3021,7 @@
 
     // 歸零：不直接死，但開始嚴重失真＋心跳狂飆
     const insane = clamp((70 - state.sanity) / 70, 0, 1);
-    hud.red.style.opacity = String(insane * 0.82);
+    hud.red.style.opacity = String(insane * 0.82 * setSanFx);
     hud.vignette.style.opacity = String(0.62 + insane * 0.34);
 
     // 心跳
@@ -2438,6 +3074,9 @@
     const dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
     lastT = now;
 
+    // 標題待機：FBX 大廳載入成功時由它接管畫布，失敗時沿用原本迷宮鏡頭
+    if (state.mode === 'title' && L3 && L3.tick(now)) return;
+
     if (state.mode === 'playing') {
       state.time += dt;
       updatePlayer(dt);
@@ -2446,6 +3085,7 @@
       updateLights(dt);
       updateSanity(dt);
       updateY2K(dt);
+      updateExamHall(dt);
       updateHUD(dt);
     } else if (state.mode === 'title') {
       updateLights(dt);
@@ -2482,6 +3122,9 @@
     doorSlam = null; exitDoor = null; exitLight = null; doorLight = null;
     mon.mesh = null; mon.path = null;
     fakeTape = null; Y2K.fakeExit = null; Y2K.props = []; Y2K.ghosts = [];
+    EXAM.wallMesh = null; EXAM.dust = null; EXAM.ring = null; EXAM.glyphMat = null;
+    EXAM.desks = []; EXAM.tubes = []; EXAM.glyphs = [];
+    EXAM.ceilingGrid = []; EXAM.rails = []; EXAM.crts = [];
     shakeAmt = 0; shakeT = 0; SCARE.busy = 0; SCARE.cool = 0;
 
     layoutWorld();
@@ -2492,6 +3135,7 @@
     buildExit();
     populate();
     buildY2K();
+    buildExamHall();
     monsterReset();
 
     player.x = wx(startCell[0]);
@@ -2499,6 +3143,7 @@
     player.yaw = Math.PI;          // 面向走廊深處
     player.pitch = 0;
     player.vx = player.vz = 0;
+    hasLookPos = false;            // 重新開局時重建免按鍵視角基準
 
     state.tapes = 0; state.batt = 1; state.sanity = 100; state.time = 0;
     state.closest = 99; state.flashOn = true; state.hintCooldown = 0;
@@ -2536,8 +3181,14 @@
      ========================================================== */
   function boot() {
     initRenderer();
+    if (L3) L3.init({ renderer: renderer, host: $('mz-screen') });
     hud.grain.style.backgroundImage = `url(${grainTexture()})`;
     SCARE.init();
+    if (SET) SET.init({
+      onChange: applySettings,
+      onApply: applySettings,
+      onOpen: () => { if (state.mode === 'playing') pauseRun(); }
+    });
     layoutWorld();
     buildScene();
     buildMazeGeometry();
@@ -2546,6 +3197,7 @@
     buildExit();
     populate();
     buildY2K();
+    buildExamHall();
     monsterReset();
 
     player.x = wx(startCell[0]);
@@ -2567,6 +3219,7 @@
      ========================================================== */
   window.__MZ = {
     version: '1.0.0',
+    lobby3d() { return L3 ? L3.state() : null; },
     get state() { return state; },
     get maze() { return mazeGrid; },
     get tapeCells() { return tapeCells; },
@@ -2589,14 +3242,19 @@
     start() { beginRun(); },
     go(cx, cy) { player.x = wx(cx); player.z = wz(cy); },
     look(yaw, pitch) { player.yaw = yaw; if (pitch != null) player.pitch = pitch; },
-    /** 滑鼠視角狀態（回歸測試用）：yaw/pitch 與兩種輸入路徑 */
+    /** 滑鼠視角狀態（回歸測試用）：yaw/pitch、輸入路徑與免按鍵旗標 */
     lookState() {
       return {
         yaw: +player.yaw.toFixed(5), pitch: +player.pitch.toFixed(5),
         pointerLocked: pointerLocked, dragLook: dragLook, wasPointerLocked: wasPointerLocked,
-        sens: 0.0022,
+        freeLook: true, hasLookPos: hasLookPos,
+        sens: SENS_STEPS[sensIdx], sensIdx: sensIdx, sensSteps: SENS_STEPS.slice(),
       };
     },
+    resetLookBaseline() { hasLookPos = false; },
+    setSens(idx) { setSens(idx); return SENS_STEPS[sensIdx]; },
+    settings() { return SET ? JSON.parse(JSON.stringify(SET.state)) : null; },
+    openSettings() { if (SET) SET.show(); },
     moveMonster(cx, cy) { mon.x = wx(cx); mon.z = wz(cy); mon.path = null; mon.cx = cx; mon.cy = cy; mon.mesh.position.set(mon.x, 0, mon.z); },
     freezeMonster(on) { monFrozen = !!on; },
     setSanity(v) { state.sanity = clamp(v, 0, 100); },
@@ -2605,8 +3263,49 @@
     scareTry(v, o) { return SCARE.slam(v == null ? 0 : v, o || {}); },
     ghostVisible() { const g = Y2K.ghosts[0]; return !!(g && g.g.visible); },
     crtCells() { return Y2K.props.map(p => [p.cx, p.cy]); },
+    /** 考場層狀態（回歸測試用）：試卷牆 / 黑板 / 螢光燈 / 灰塵 / 霧環 */
+    examState() {
+      return {
+        name: EXAM.name, score: EXAM.score, line: EXAM.line,
+        cells: EXAM.cells, cellList: EXAM.cellList.slice(), wallMesh: !!EXAM.wallMesh,
+        deskObjs: EXAM.desks.length, tubeObjs: EXAM.tubes.length,
+        dust: !!EXAM.dust, dustCount: EXAM.dust ? EXAM.dust.geometry.attributes.position.count : 0,
+        ring: !!EXAM.ring,
+        glyphObjs: EXAM.glyphs.length, gridObjs: EXAM.ceilingGrid.length,
+        railObjs: EXAM.rails.length, crtObjs: EXAM.crts.length,
+        tubeColor: EXAM.tubes.length ? EXAM.tubes[0].mat.color.getHexString() : null,
+        paperSize: EXAM.paperMat && EXAM.paperMat.map ?
+          EXAM.paperMat.map.image.width + 'x' + EXAM.paperMat.map.image.height : null,
+        boardSize: EXAM.boardMat && EXAM.boardMat.map ?
+          EXAM.boardMat.map.image.width + 'x' + EXAM.boardMat.map.image.height : null
+      };
+    },
     scareState() { return { cool: +SCARE.cool.toFixed(2), busy: +SCARE.busy.toFixed(2), faces: SCARE.cache.length, count: SCARE.count, last: SCARE.last }; },
     faceSizes() { return SCARE.cache.map(c => c.width + 'x' + c.height); },
+    /** 追擊實體狀態（回歸測試用）：證件臉 / 校服 / CRT / 相位 / 追擊 */
+    chaseState() {
+      const m = mon.mesh;
+      if (!m) return null;
+      const u = m.userData, p = u.parts;
+      return {
+        built: CHASE.built, height: u.height,
+        state: mon.state, alert: +mon.alert.toFixed(2),
+        huntSpeed: CHASE.huntSpeed,
+        faceTex: CHASE.faceTex ? CHASE.faceTex.image.width + 'x' + CHASE.faceTex.image.height : null,
+        skinTex: CHASE.skinTex ? CHASE.skinTex.image.width + 'x' + CHASE.skinTex.image.height : null,
+        facePlane: !!p.face,
+        eyeCount: u.eyes.length,
+        eyeColor: u.eyes.length ? u.eyes[0].material.color.getHexString() : null,
+        faceX: p.face ? +p.face.position.x.toFixed(4) : null,
+        armLen: +p.armL.geometry.parameters.height.toFixed(2),
+        legLen: +p.legL.geometry.parameters.height.toFixed(2),
+        shirtColor: u.chase ? u.chase.shirt.color.getHexString() : null,
+        phase: +(u.chase ? u.chase.phase : 0).toFixed(2),
+        glitches: CHASE.glitches,
+        visible: m.visible,
+        scaleX: +m.scale.x.toFixed(3)
+      };
+    },
     fakeTapeCell() { return fakeTapeCell; },
     fakeTapeTaken() { return !!(fakeTape && fakeTape.userData.taken); },
     fakeExit() { const f = Y2K.fakeExit; return f ? { cx: f.cx, cy: f.cy, tripped: !!f.tripped } : null; },

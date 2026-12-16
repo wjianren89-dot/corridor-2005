@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "browser": "Microsoft Edge headless",
+  "feature": "角色視角 + 程序式人體模型（GitHub MIT 借鑑）",
+  "checks": [
+    "「角色視角」一鍵進入第一人稱，相機位置與眼睛高度吻合",
+    "程序式人體模型已套用：角色 44 個部件、住戶 45 個部件",
+    "第三人稱顯示完整人物，行走時腿部關節實際擺動（0 → -0.263）",
+    "角色視角按鈕可從第三人稱回到第一人稱，結束後恢復環繞控制",
+    "無 JavaScript 例外、無外部請求、原編輯器存檔未被覆寫"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "state": {
+    "character": true,
+    "explore": {
+      "enabled": false,
+      "level": 0,
+      "x": 4.799999999999999,
+      "z": 3.3160999999999996,
+      "yaw": 0,
+      "pitch": -0.05,
+      "person": "first",
+      "room": "入户",
+      "avatarVisible": null,
+      "model": "fallback",
+      "avatarParts": 0,
+      "residentParts": 0,
+      "avatarPose": null,
+      "walls": 23,
+      "obstacles": 24,
+      "walk": {
+        "radius": 0.26,
+        "doorGapMargin": 0.08,
+        "obb": 0
+      },
+      "pending": null,
+      "resident": null,
+      "nearResident": false,
+      "suspended": false
+    }
+  }
+}

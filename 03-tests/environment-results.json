@@ -1,0 +1,868 @@
+{
+  "date": "2026-12-01",
+  "browser": "Microsoft Edge headless",
+  "feature": "GitHub 開源環境與背景設計移植 + 千禧年 Y2K + 1984 城市 Logo + 西部1984／哥譚／復古未來三組場景主題",
+  "checks": [
+    "進入任務後自動安裝天空球、1984 背景板與後製，預設開啟 Chrometide 漸層天空／CRT 質感",
+    "Y2K 氛圍開關可完整切換天空漸層 uniform 與 CRT 後製，按鈕文案同步",
+    "黃金時刻＋多雲即時改變太陽方向、雲量、暖度與曝光",
+    "1984 城市氛圍開關可切換條紋落日背景板、剪影 uniform 與 CRT 色差，按鈕文案同步",
+    "三組場景主題可切換天空、背景剪影、室內染色與後製，並與 Y2K／1984 圖層互斥，按鈕循環同步",
+    "夜間雨天增加雲量與暗角，並縮短霧距，氣氛分層正常",
+    "千禧風格開關可完整還原與重新安裝環境，不會殘留天空或後製",
+    "WebGL 後製輸出非空像素，畫面正常顯示",
+    "環境流程無 JavaScript 例外、無外部請求，原編輯器存檔未被覆寫"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "themes": [
+    {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "west",
+      "themeTinted": true,
+      "preset": "morning",
+      "size": "866x741",
+      "exposure": 1.02,
+      "fog": null,
+      "uniforms": {
+        "sun": [
+          -196.77893997964364,
+          262.3719199728582,
+          262.3719199728582
+        ],
+        "rayleigh": 2,
+        "turbidity": 3.2,
+        "cloud": 0.36,
+        "warmth": 0.55
+      },
+      "y2kUniforms": {
+        "enabled": 0,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 0,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 0,
+        "horizon": "ff5fa2",
+        "zenith": "1a0140",
+        "sunTop": "fff0a0",
+        "sunBot": "ff2b8f",
+        "neon": "22e8ff"
+      },
+      "postCity": {
+        "enabled": 0
+      },
+      "themeUniforms": {
+        "enabled": 1,
+        "type": 1,
+        "horizon": "f2a860",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 1,
+        "top": "ffd79a",
+        "bot": "e3774a",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 1,
+        "type": 1
+      },
+      "bloom": 0.10285714285714286,
+      "bloomThreshold": 0.72,
+      "contrast": 1,
+      "contrastSetting": 1.14,
+      "vignette": 0.16
+    },
+    {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "gotham",
+      "themeTinted": true,
+      "preset": "morning",
+      "size": "866x741",
+      "exposure": 0.86,
+      "fog": null,
+      "uniforms": {
+        "sun": [
+          -196.77893997964364,
+          262.3719199728582,
+          262.3719199728582
+        ],
+        "rayleigh": 2,
+        "turbidity": 3.2,
+        "cloud": 0.36,
+        "warmth": 0.55
+      },
+      "y2kUniforms": {
+        "enabled": 0,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 0,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 0,
+        "horizon": "ff5fa2",
+        "zenith": "1a0140",
+        "sunTop": "fff0a0",
+        "sunBot": "ff2b8f",
+        "neon": "22e8ff"
+      },
+      "postCity": {
+        "enabled": 0
+      },
+      "themeUniforms": {
+        "enabled": 1,
+        "type": 2,
+        "horizon": "1d2a3d",
+        "zenith": "050713",
+        "ground": "05070f",
+        "accent": "58d8e4",
+        "building": "03050b"
+      },
+      "themeBackdrop": {
+        "type": 2,
+        "top": "2a3d52",
+        "bot": "080d18",
+        "accent": "58d8e4",
+        "ground": "05070f",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 1,
+        "type": 2
+      },
+      "bloom": 0.12342857142857143,
+      "bloomThreshold": 0.72,
+      "contrast": 1,
+      "contrastSetting": 1.14,
+      "vignette": 0.3
+    },
+    {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "retro",
+      "themeTinted": true,
+      "preset": "morning",
+      "size": "866x741",
+      "exposure": 1.06,
+      "fog": null,
+      "uniforms": {
+        "sun": [
+          -196.77893997964364,
+          262.3719199728582,
+          262.3719199728582
+        ],
+        "rayleigh": 2,
+        "turbidity": 3.2,
+        "cloud": 0.36,
+        "warmth": 0.55
+      },
+      "y2kUniforms": {
+        "enabled": 0,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 0,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 0,
+        "horizon": "ff5fa2",
+        "zenith": "1a0140",
+        "sunTop": "fff0a0",
+        "sunBot": "ff2b8f",
+        "neon": "22e8ff"
+      },
+      "postCity": {
+        "enabled": 0
+      },
+      "themeUniforms": {
+        "enabled": 1,
+        "type": 3,
+        "horizon": "40e0d0",
+        "zenith": "0b0e2d",
+        "ground": "0d1137",
+        "accent": "ff6b35",
+        "building": "d8e2e8"
+      },
+      "themeBackdrop": {
+        "type": 3,
+        "top": "9be8ff",
+        "bot": "ff9966",
+        "accent": "ff6b35",
+        "ground": "0d1137",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 1,
+        "type": 3
+      },
+      "bloom": 0.1645714285714286,
+      "bloomThreshold": 0.72,
+      "contrast": 1,
+      "contrastSetting": 1.14,
+      "vignette": 0.14
+    }
+  ],
+  "states": {
+    "morning": {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "none",
+      "themeTinted": false,
+      "preset": "morning",
+      "size": "866x741",
+      "exposure": 1,
+      "fog": null,
+      "uniforms": {
+        "sun": [
+          -196.77893997964364,
+          262.3719199728582,
+          262.3719199728582
+        ],
+        "rayleigh": 2,
+        "turbidity": 3.2,
+        "cloud": 0.36,
+        "warmth": 0.55
+      },
+      "y2kUniforms": {
+        "enabled": 1,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 1,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 1,
+        "horizon": "ff5fa2",
+        "zenith": "1a0140",
+        "sunTop": "fff0a0",
+        "sunBot": "ff2b8f",
+        "neon": "22e8ff"
+      },
+      "postCity": {
+        "enabled": 1
+      },
+      "themeUniforms": {
+        "enabled": 0,
+        "type": 0,
+        "horizon": "8fb8dc",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 0,
+        "top": "fff0a0",
+        "bot": "ff2b8f",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 0,
+        "type": 0
+      },
+      "bloom": 0.08886857142857142,
+      "bloomThreshold": 0.72,
+      "contrast": 1.14,
+      "contrastSetting": 1.14,
+      "vignette": 0.11
+    },
+    "golden": {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "none",
+      "themeTinted": false,
+      "preset": "golden",
+      "size": "866x741",
+      "exposure": 0.96,
+      "fog": {
+        "near": 18,
+        "far": 58,
+        "color": "c8e2eb"
+      },
+      "uniforms": {
+        "sun": [
+          307.4266714879975,
+          61.485334297599515,
+          279.47879226181595
+        ],
+        "rayleigh": 3,
+        "turbidity": 6.8500000000000005,
+        "cloud": 0.55,
+        "warmth": 1
+      },
+      "y2kUniforms": {
+        "enabled": 1,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 1,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 1,
+        "horizon": "ff2d95",
+        "zenith": "12002e",
+        "sunTop": "ffe66d",
+        "sunBot": "ff146e",
+        "neon": "00f0ff"
+      },
+      "postCity": {
+        "enabled": 1
+      },
+      "themeUniforms": {
+        "enabled": 0,
+        "type": 0,
+        "horizon": "8fb8dc",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 0,
+        "top": "ffe66d",
+        "bot": "ff146e",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 0,
+        "type": 0
+      },
+      "bloom": 0.1481142857142857,
+      "bloomThreshold": 0.72,
+      "contrast": 1.14,
+      "contrastSetting": 1.14,
+      "vignette": 0.15
+    },
+    "night": {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "none",
+      "themeTinted": false,
+      "preset": "night",
+      "size": "866x741",
+      "exposure": 0.68,
+      "fog": {
+        "near": 8,
+        "far": 34,
+        "color": "a6c8d6"
+      },
+      "uniforms": {
+        "sun": [
+          -218.65511819115557,
+          78.715842548816,
+          -349.84818910584886
+        ],
+        "rayleigh": 5,
+        "turbidity": 12.64,
+        "cloud": 0.88,
+        "warmth": 0
+      },
+      "y2kUniforms": {
+        "enabled": 1,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 1,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 1,
+        "horizon": "7a1fff",
+        "zenith": "03000f",
+        "sunTop": "4de8ff",
+        "sunBot": "ff2bd6",
+        "neon": "00ffd0"
+      },
+      "postCity": {
+        "enabled": 1
+      },
+      "themeUniforms": {
+        "enabled": 0,
+        "type": 0,
+        "horizon": "f2a860",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 0,
+        "top": "4de8ff",
+        "bot": "ff2bd6",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 0,
+        "type": 0
+      },
+      "bloom": 0.24685714285714286,
+      "bloomThreshold": 0.72,
+      "contrast": 1.14,
+      "contrastSetting": 1.14,
+      "vignette": 0.24
+    },
+    "y2kOff": {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": false,
+      "city": true,
+      "theme": "none",
+      "themeTinted": false,
+      "preset": "morning",
+      "size": "866x741",
+      "exposure": 1,
+      "fog": null,
+      "uniforms": {
+        "sun": [
+          -196.77893997964364,
+          262.3719199728582,
+          262.3719199728582
+        ],
+        "rayleigh": 2,
+        "turbidity": 3.2,
+        "cloud": 0.36,
+        "warmth": 0.55
+      },
+      "y2kUniforms": {
+        "enabled": 0,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 0,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 1,
+        "horizon": "ff5fa2",
+        "zenith": "1a0140",
+        "sunTop": "fff0a0",
+        "sunBot": "ff2b8f",
+        "neon": "22e8ff"
+      },
+      "postCity": {
+        "enabled": 1
+      },
+      "themeUniforms": {
+        "enabled": 0,
+        "type": 0,
+        "horizon": "8fb8dc",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 0,
+        "top": "fff0a0",
+        "bot": "ff2b8f",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 0,
+        "type": 0
+      },
+      "bloom": 0.12342857142857143,
+      "bloomThreshold": 0.72,
+      "contrast": 1.06,
+      "contrastSetting": 1.14,
+      "vignette": 0.11
+    },
+    "y2kOn": {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "none",
+      "themeTinted": false,
+      "preset": "morning",
+      "size": "866x741",
+      "exposure": 1,
+      "fog": null,
+      "uniforms": {
+        "sun": [
+          -196.77893997964364,
+          262.3719199728582,
+          262.3719199728582
+        ],
+        "rayleigh": 2,
+        "turbidity": 3.2,
+        "cloud": 0.36,
+        "warmth": 0.55
+      },
+      "y2kUniforms": {
+        "enabled": 1,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 1,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 1,
+        "horizon": "ff5fa2",
+        "zenith": "1a0140",
+        "sunTop": "fff0a0",
+        "sunBot": "ff2b8f",
+        "neon": "22e8ff"
+      },
+      "postCity": {
+        "enabled": 1
+      },
+      "themeUniforms": {
+        "enabled": 0,
+        "type": 0,
+        "horizon": "8fb8dc",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 0,
+        "top": "fff0a0",
+        "bot": "ff2b8f",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 0,
+        "type": 0
+      },
+      "bloom": 0.08886857142857142,
+      "bloomThreshold": 0.72,
+      "contrast": 1.14,
+      "contrastSetting": 1.14,
+      "vignette": 0.11
+    },
+    "cityOff": {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": false,
+      "theme": "none",
+      "themeTinted": false,
+      "preset": "golden",
+      "size": "866x741",
+      "exposure": 0.96,
+      "fog": {
+        "near": 18,
+        "far": 58,
+        "color": "c8e2eb"
+      },
+      "uniforms": {
+        "sun": [
+          307.4266714879975,
+          61.485334297599515,
+          279.47879226181595
+        ],
+        "rayleigh": 3,
+        "turbidity": 6.8500000000000005,
+        "cloud": 0.55,
+        "warmth": 1
+      },
+      "y2kUniforms": {
+        "enabled": 1,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 1,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 0,
+        "horizon": "ff2d95",
+        "zenith": "12002e",
+        "sunTop": "ffe66d",
+        "sunBot": "ff146e",
+        "neon": "00f0ff"
+      },
+      "postCity": {
+        "enabled": 0
+      },
+      "themeUniforms": {
+        "enabled": 0,
+        "type": 0,
+        "horizon": "8fb8dc",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 0,
+        "top": "ffe66d",
+        "bot": "ff146e",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": false
+      },
+      "postTheme": {
+        "enabled": 0,
+        "type": 0
+      },
+      "bloom": 0.1481142857142857,
+      "bloomThreshold": 0.72,
+      "contrast": 1.14,
+      "contrastSetting": 1.14,
+      "vignette": 0.15
+    },
+    "cityOn": {
+      "active": true,
+      "style": "aero",
+      "post": true,
+      "sky": true,
+      "backdrop": true,
+      "root": true,
+      "y2k": true,
+      "city": true,
+      "theme": "none",
+      "themeTinted": false,
+      "preset": "golden",
+      "size": "866x741",
+      "exposure": 0.96,
+      "fog": {
+        "near": 18,
+        "far": 58,
+        "color": "c8e2eb"
+      },
+      "uniforms": {
+        "sun": [
+          307.4266714879975,
+          61.485334297599515,
+          279.47879226181595
+        ],
+        "rayleigh": 3,
+        "turbidity": 6.8500000000000005,
+        "cloud": 0.55,
+        "warmth": 1
+      },
+      "y2kUniforms": {
+        "enabled": 1,
+        "horizon": "ffd8ec",
+        "zenith": "74cfe8",
+        "haze": "fff4d8",
+        "sun": "fff8e8",
+        "grid": "b9f6e8"
+      },
+      "postY2K": {
+        "enabled": 1,
+        "scan": 0.07,
+        "aberration": 0.0055,
+        "grain": 0.012,
+        "holo": 0.18,
+        "res": [
+          866,
+          741
+        ]
+      },
+      "cityUniforms": {
+        "enabled": 1,
+        "horizon": "ff2d95",
+        "zenith": "12002e",
+        "sunTop": "ffe66d",
+        "sunBot": "ff146e",
+        "neon": "00f0ff"
+      },
+      "postCity": {
+        "enabled": 1
+      },
+      "themeUniforms": {
+        "enabled": 0,
+        "type": 0,
+        "horizon": "8fb8dc",
+        "zenith": "8fb8dc",
+        "ground": "6b4526",
+        "accent": "ffdba0",
+        "building": "40301f"
+      },
+      "themeBackdrop": {
+        "type": 0,
+        "top": "ffe66d",
+        "bot": "ff146e",
+        "accent": "ffdba0",
+        "ground": "6b4526",
+        "visible": true
+      },
+      "postTheme": {
+        "enabled": 0,
+        "type": 0
+      },
+      "bloom": 0.1481142857142857,
+      "bloomThreshold": 0.72,
+      "contrast": 1.14,
+      "contrastSetting": 1.14,
+      "vignette": 0.15
+    }
+  }
+}

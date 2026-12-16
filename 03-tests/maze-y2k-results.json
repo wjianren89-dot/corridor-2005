@@ -1,0 +1,258 @@
+{
+  "at": "2026-12-16T12:59:19.170Z",
+  "rows": [
+    {
+      "name": "突臉畫布為 16:9（320×180，整數倍放大才不會糊）",
+      "ok": true,
+      "extra": {
+        "w": 320,
+        "h": 180,
+        "ratio": 1.78,
+        "sizes": [
+          "320x180",
+          "320x180",
+          "320x180"
+        ]
+      }
+    },
+    {
+      "name": "三張臉都已生成且尺寸一致",
+      "ok": true,
+      "extra": [
+        "320x180",
+        "320x180",
+        "320x180"
+      ]
+    },
+    {
+      "name": "每張臉中央都有內容（亮度 > 25）",
+      "ok": true,
+      "extra": [
+        55.2,
+        41.5,
+        50.4
+      ]
+    },
+    {
+      "name": "四角被徑向遮罩吃掉（純黑 < 12）——臉是從黑裡浮出來，不是貼紙",
+      "ok": true,
+      "extra": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "三張臉互不相同（不是同一張換色）",
+      "ok": true,
+      "extra": [
+        "255,0,46,255,0,30,0,0",
+        "0,0,98,0,3,0,0,0",
+        "0,0,15,0,0,23,0,0"
+      ]
+    },
+    {
+      "name": "突臉以全螢幕絕對定位、壓在 HUD 之上",
+      "ok": true,
+      "extra": {
+        "cls": true,
+        "pos": "absolute",
+        "z": "16",
+        "w": "1280px",
+        "h": "720px",
+        "anim": "mz-slam"
+      }
+    },
+    {
+      "name": "突臉有專門的 slam 動畫（不是淡入）",
+      "ok": true,
+      "extra": {
+        "anim": "mz-slam"
+      }
+    },
+    {
+      "name": "突臉確實改變了畫面（截圖位元組差異 > 8%）",
+      "ok": true,
+      "extra": {
+        "before": 259223,
+        "during": 56875
+      }
+    },
+    {
+      "name": "突臉有冷卻（連續觸發第二次被擋）",
+      "ok": true,
+      "extra": {
+        "a": 5,
+        "second": false,
+        "cool": 3.57,
+        "count": 5
+      }
+    },
+    {
+      "name": "假磁帶存在，且不佔用 5 支真磁帶的位置",
+      "ok": true,
+      "extra": {
+        "cell": [
+          13,
+          10
+        ],
+        "realCount": 5
+      }
+    },
+    {
+      "name": "假磁帶被撿起：不計數",
+      "ok": true,
+      "extra": {
+        "before": 0,
+        "after": 0
+      }
+    },
+    {
+      "name": "假磁帶被撿起：理智大幅下降（≥ 20）",
+      "ok": true,
+      "extra": {
+        "from": 100,
+        "to": 74
+      }
+    },
+    {
+      "name": "假出口存在，且離真出口 ≥ 8 格（不會誤導到同一個角落）",
+      "ok": true,
+      "extra": {
+        "cx": 22,
+        "cy": 0,
+        "tripped": false,
+        "distToReal": 25
+      }
+    },
+    {
+      "name": "走到假出口 → 觸發（tripped）",
+      "ok": true,
+      "extra": {
+        "tripped": true
+      }
+    },
+    {
+      "name": "假出口彈出 Windows 98 視窗（千禧年梗）",
+      "ok": true,
+      "extra": {
+        "popup": true,
+        "text": "長廊.exe 執行了一個非法操作，即將關閉。"
+      }
+    },
+    {
+      "name": "假出口會扣理智",
+      "ok": true,
+      "extra": {
+        "sanity": 54.6
+      }
+    },
+    {
+      "name": "走廊裡有 2 台 CRT",
+      "ok": true,
+      "extra": {
+        "crt": 2,
+        "ghosts": 1,
+        "frames": 5
+      }
+    },
+    {
+      "name": "CRT 使用螢光綠點光（G 通道最強）",
+      "ok": true,
+      "extra": {
+        "r": 0.5,
+        "g": 0.67,
+        "b": 0.6
+      }
+    },
+    {
+      "name": "CRT 螢幕是雪花貼圖，且持續輪播（1.5 秒內至少換過 2 種）",
+      "ok": true,
+      "extra": {
+        "screens": 2,
+        "distinct": 5
+      }
+    },
+    {
+      "name": "雪花共準備 5 幀",
+      "ok": true,
+      "extra": {
+        "frames": 5
+      }
+    },
+    {
+      "name": "白影可以出現在視線內",
+      "ok": true,
+      "extra": {
+        "showed": true,
+        "vis": true,
+        "still": false
+      }
+    },
+    {
+      "name": "白影 < 0.7s 內消失（一閃就沒，不是站在那裡）",
+      "ok": true,
+      "extra": {
+        "still": false
+      }
+    },
+    {
+      "name": "VHS 時間碼在跑（且格式為 00:mm:ss）",
+      "ok": true,
+      "extra": {
+        "a": "00:00:11",
+        "b": "00:00:13",
+        "on": true,
+        "opacity": 0.55,
+        "z": 17
+      }
+    },
+    {
+      "name": "CRT 掃描線壓在突臉之上（同一段錄影帶），選單之下",
+      "ok": true,
+      "extra": {
+        "opacity": 0.55,
+        "z": 17
+      }
+    },
+    {
+      "name": "被抓住 → 觸發突臉",
+      "ok": true,
+      "extra": {
+        "before": 6,
+        "after": 7
+      }
+    },
+    {
+      "name": "死亡突臉是「大」級（滿屏 + 長尾音）",
+      "ok": true,
+      "extra": {
+        "variant": 2,
+        "big": true,
+        "t": 1797425957568
+      }
+    },
+    {
+      "name": "死亡狀態機正確",
+      "ok": true,
+      "extra": {
+        "mode": "dead"
+      }
+    },
+    {
+      "name": "加入千禧年層後仍然零外部請求",
+      "ok": true,
+      "extra": {
+        "total": 1,
+        "external": []
+      }
+    },
+    {
+      "name": "全程無 JS 例外",
+      "ok": true,
+      "extra": {
+        "errs": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+ "total": 23,
+ "pass": 23,
+ "fail": [],
+ "rows": [
+  {
+   "name": "模組掛載（three r170 + __MZ）",
+   "ok": true,
+   "extra": {
+    "mz": true,
+    "three": "170",
+    "mode": "title"
+   }
+  },
+  {
+   "name": "零外部請求（完全離線）",
+   "ok": true,
+   "extra": {
+    "total": 1,
+    "external": []
+   }
+  },
+  {
+   "name": "初始為標題畫面",
+   "ok": true,
+   "extra": {
+    "mode": "title"
+   }
+  },
+  {
+   "name": "迷宮每一格都可達（無孤島）",
+   "ok": true,
+   "extra": {
+    "reachable": 529,
+    "total": 529,
+    "all": true
+   }
+  },
+  {
+   "name": "存在環路（不是純樹狀迷宮，能逃）",
+   "ok": true,
+   "extra": {
+    "innerWalls": 338,
+    "perfectTreeWalls": 484,
+    "loopBudget": 146
+   }
+  },
+  {
+   "name": "5 支磁帶位置互不重複",
+   "ok": true,
+   "extra": {
+    "n": 5,
+    "uniq": 5
+   }
+  },
+  {
+   "name": "出口離起點足夠遠（固定關卡 ≥15 格）",
+   "ok": true,
+   "extra": {
+    "far": 17
+   }
+  },
+  {
+   "name": "磁帶不會全部堆在起點旁",
+   "ok": true,
+   "extra": {
+    "dists": [
+     20,
+     18,
+     9,
+     8,
+     18
+    ]
+   }
+  },
+  {
+   "name": "按下開始 → 進入 playing",
+   "ok": true,
+   "extra": {
+    "mode": "playing",
+    "batt": 0.99979672
+   }
+  },
+  {
+   "name": "電量初始為滿",
+   "ok": true,
+   "extra": {
+    "batt": 0.99979672
+   }
+  },
+  {
+   "name": "畫面可讀（亮部 p95 > 45，走廊兩側看得見）",
+   "ok": true,
+   "extra": {
+    "p95": 84,
+    "p99": 98,
+    "mean": 29.7
+   }
+  },
+  {
+   "name": "黑色佔比合理（暗是刻意的，但不能全黑）",
+   "ok": true,
+   "extra": {
+    "mean": 29.7,
+    "litPct": 44.3
+   }
+  },
+  {
+   "name": "沒有大面積過曝（純白 < 6%）",
+   "ok": true,
+   "extra": {
+    "overPct": 0
+   }
+  },
+  {
+   "name": "關掉手電筒畫面顯著變暗",
+   "ok": true,
+   "extra": {
+    "p95on": 84,
+    "p95off": 9
+   }
+  },
+  {
+   "name": "電量隨時間下降",
+   "ok": true,
+   "extra": {
+    "batt": 0.9887
+   }
+  },
+  {
+   "name": "盯著怪物 → 理智下降",
+   "ok": true,
+   "extra": {
+    "sanity": 94.1,
+    "mon": [
+     14,
+     10
+    ]
+   }
+  },
+  {
+   "name": "走過磁帶自動拾取，計數 +1",
+   "ok": true,
+   "extra": {
+    "tapes": 1,
+    "hud": "1"
+   }
+  },
+  {
+   "name": "磁帶未集滿時出口不開（不會誤判勝利）",
+   "ok": true,
+   "extra": {
+    "mode": "playing",
+    "sub": "門鎖著還差 4 支磁帶。"
+   }
+  },
+  {
+   "name": "集滿 5 支磁帶並抵達出口 → 勝利",
+   "ok": true,
+   "extra": {
+    "tapes": 5,
+    "mode": "won"
+   }
+  },
+  {
+   "name": "勝利畫面出現",
+   "ok": true,
+   "extra": {
+    "text": "你出來了 門外"
+   }
+  },
+  {
+   "name": "怪物貼身 → 死亡",
+   "ok": true,
+   "extra": {
+    "mode": "dead"
+   }
+  },
+  {
+   "name": "死亡畫面出現",
+   "ok": true,
+   "extra": {
+    "text": "你停在這裡 走"
+   }
+  },
+  {
+   "name": "全程無 JS 例外",
+   "ok": true,
+   "extra": []
+  }
+ ]
+}

@@ -23,6 +23,10 @@ const BLEEDOUT_SEC = 90;
 const KILL_DIST = 0.95;
 const BLINK_MIN_GLOBAL_GAP = 2.5;
 
+function cleanAvatar(v) {
+  const s = String(v || '').toLowerCase();
+  return /^[a-z0-9-]{1,24}$/.test(s) ? s : '';
+}
 function nowMs() { return Date.now(); }
 function randCode() {
   let s = '';
@@ -59,10 +63,11 @@ class Room {
     this.endedAt = 0;
   }
 
-  add(conn, name, reconnectId) {
+  add(conn, name, reconnectId, avatar) {
     if (this.players.size >= MAX_PLAYERS && !reconnectId) return null;
     let id = reconnectId && this.players.has(reconnectId) ? reconnectId : this.nextId++;
     let p = this.players.get(id);
+    const av = cleanAvatar(avatar);
     if (!p) {
       const sp = this.world && this.world.spawnPoints.length
         ? this.world.spawnPoints[this.players.size % this.world.spawnPoints.length]
@@ -72,6 +77,7 @@ class Room {
         ? W0.spawnPoints[this.players.size % W0.spawnPoints.length] : { cx: 0, cy: 0 };
       p = {
         id, name: String(name || '勘查員').slice(0, 12),
+        avatar: av,                        // 學生角色 id（外觀，不影響任何判定）
         role: ['掌燈', '走線', '錄音'][this.players.size % 3],
         x: W0 ? MZ.wx(sp0.cx, W0.n, W0.cell) : 0,
         z: W0 ? MZ.wz(sp0.cy, W0.n, W0.cell) : 0,
@@ -86,6 +92,7 @@ class Room {
     }
     // 房主身份只認 id，不認名字（兩個「勘查員」同時在房也不會雙房主）
     if (!this.hostId) this.hostId = id;
+    if (av) p.avatar = av;                 // 重連／改選角色時一併更新
     p.conn = conn; p.connected = true; p.lastSeen = nowMs();
     return p;
   }

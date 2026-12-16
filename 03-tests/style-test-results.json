@@ -1,0 +1,268 @@
+{
+  "checks": [
+    "36款目录与模型缩略图加载",
+    "全部模型几何有效，无非数值顶点",
+    "五种风格筛选、整套搭配、模型变换换色、参考入口及保存恢复",
+    "灯具/座椅分类以及名称风格关键词检索",
+    "全部28款新家具可添加并混合保存恢复",
+    "兼容旧版8款家具的无theme字段方案",
+    "新家具鼠标拾取与地面拖动",
+    "桌面及390px窄屏布局无横向溢出，风格选择可用",
+    "全部流程无脚本或渲染错误"
+  ],
+  "shape": [
+    {
+      "kind": "sofa",
+      "style": "warm",
+      "vertices": 17944,
+      "meshes": 14,
+      "bad": false
+    },
+    {
+      "kind": "chair",
+      "style": "warm",
+      "vertices": 9124,
+      "meshes": 9,
+      "bad": false
+    },
+    {
+      "kind": "coffee",
+      "style": "warm",
+      "vertices": 4748,
+      "meshes": 7,
+      "bad": false
+    },
+    {
+      "kind": "cabinet",
+      "style": "warm",
+      "vertices": 57467,
+      "meshes": 43,
+      "bad": false
+    },
+    {
+      "kind": "plant",
+      "style": "warm",
+      "vertices": 16492,
+      "meshes": 67,
+      "bad": false
+    },
+    {
+      "kind": "lamp",
+      "style": "warm",
+      "vertices": 903,
+      "meshes": 4,
+      "bad": false
+    },
+    {
+      "kind": "table-lamp",
+      "style": "warm",
+      "vertices": 976,
+      "meshes": 4,
+      "bad": false
+    },
+    {
+      "kind": "pendant-lamp",
+      "style": "japanese",
+      "vertices": 808,
+      "meshes": 4,
+      "bad": false
+    },
+    {
+      "kind": "spot-light",
+      "style": "bauhaus",
+      "vertices": 2436,
+      "meshes": 7,
+      "bad": false
+    },
+    {
+      "kind": "rug",
+      "style": "warm",
+      "vertices": 1764,
+      "meshes": 1,
+      "bad": false
+    },
+    {
+      "kind": "side",
+      "style": "warm",
+      "vertices": 1047,
+      "meshes": 4,
+      "bad": false
+    },
+    {
+      "kind": "tropic-chair",
+      "style": "tropical",
+      "vertices": 3598,
+      "meshes": 25,
+      "bad": false
+    },
+    {
+      "kind": "tropic-sofa",
+      "style": "tropical",
+      "vertices": 5152,
+      "meshes": 18,
+      "bad": false
+    },
+    {
+      "kind": "tropic-table",
+      "style": "tropical",
+      "vertices": 3878,
+      "meshes": 36,
+      "bad": false
+    },
+    {
+      "kind": "tropic-lamp",
+      "style": "tropical",
+      "vertices": 10952,
+      "meshes": 28,
+      "bad": false
+    },
+    {
+      "kind": "tropic-screen",
+      "style": "tropical",
+      "vertices": 504,
+      "meshes": 21,
+      "bad": false
+    },
+    {
+      "kind": "nanyang-chair",
+      "style": "nanyang",
+      "vertices": 3388,
+      "meshes": 23,
+      "bad": false
+    },
+    {
+      "kind": "nanyang-sofa",
+      "style": "nanyang",
+      "vertices": 6820,
+      "meshes": 20,
+      "bad": false
+    },
+    {
+      "kind": "nanyang-cabinet",
+      "style": "nanyang",
+      "vertices": 2958,
+      "meshes": 20,
+      "bad": false
+    },
+    {
+      "kind": "nanyang-table",
+      "style": "nanyang",
+      "vertices": 2320,
+      "meshes": 15,
+      "bad": false
+    },
+    {
+      "kind": "nanyang-lamp",
+      "style": "nanyang",
+      "vertices": 1384,
+      "meshes": 7,
+      "bad": false
+    },
+    {
+      "kind": "bauhaus-chair",
+      "style": "bauhaus",
+      "vertices": 2379,
+      "meshes": 9,
+      "bad": false
+    },
+    {
+      "kind": "bauhaus-sofa",
+      "style": "bauhaus",
+      "vertices": 5814,
+      "meshes": 10,
+      "bad": false
+    },
+    {
+      "kind": "bauhaus-table",
+      "style": "bauhaus",
+      "vertices": 3402,
+      "meshes": 9,
+      "bad": false
+    },
+    {
+      "kind": "bauhaus-lamp",
+      "style": "bauhaus",
+      "vertices": 917,
+      "meshes": 4,
+      "bad": false
+    },
+    {
+      "kind": "bauhaus-shelf",
+      "style": "bauhaus",
+      "vertices": 897,
+      "meshes": 12,
+      "bad": false
+    },
+    {
+      "kind": "japan-chair",
+      "style": "japanese",
+      "vertices": 3648,
+      "meshes": 6,
+      "bad": false
+    },
+    {
+      "kind": "japan-sofa",
+      "style": "japanese",
+      "vertices": 8404,
+      "meshes": 13,
+      "bad": false
+    },
+    {
+      "kind": "japan-table",
+      "style": "japanese",
+      "vertices": 1584,
+      "meshes": 8,
+      "bad": false
+    },
+    {
+      "kind": "japan-lamp",
+      "style": "japanese",
+      "vertices": 6954,
+      "meshes": 24,
+      "bad": false
+    },
+    {
+      "kind": "japan-screen",
+      "style": "japanese",
+      "vertices": 1224,
+      "meshes": 51,
+      "bad": false
+    },
+    {
+      "kind": "med-chair",
+      "style": "mediterranean",
+      "vertices": 4924,
+      "meshes": 14,
+      "bad": false
+    },
+    {
+      "kind": "med-sofa",
+      "style": "mediterranean",
+      "vertices": 8100,
+      "meshes": 9,
+      "bad": false
+    },
+    {
+      "kind": "med-table",
+      "style": "mediterranean",
+      "vertices": 4159,
+      "meshes": 148,
+      "bad": false
+    },
+    {
+      "kind": "med-lamp",
+      "style": "mediterranean",
+      "vertices": 2093,
+      "meshes": 23,
+      "bad": false
+    },
+    {
+      "kind": "med-vases",
+      "style": "mediterranean",
+      "vertices": 1994,
+      "meshes": 11,
+      "bad": false
+    }
+  ],
+  "errors": []
+}

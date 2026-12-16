@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "browser": "Microsoft Edge headless",
+  "feature": "GitHub 開源機制移植：有界撤銷／重做 + 每日種子靈感盲盒 + 成就徽章",
+  "checks": [
+    "創意層安裝，撤銷／重做／靈感盲盒／成就四個按鈕可見",
+    "快照式撤銷／重做正確還原家具數量（0 → 1 → 0 → 1）",
+    "每日靈感盲盒：可重現種子、換卡、一鍵套用新增 4 件家具",
+    "成就面板列出 5 枚徽章，灵感与套用成就正確解鎖",
+    "無 JavaScript 例外、無外部請求、原編輯器存檔未被覆寫"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "state": {
+    "installed": true,
+    "undo": 3,
+    "redo": 0,
+    "stackMax": 25,
+    "card": {
+      "id": "retro",
+      "name": "千禧日光房",
+      "items": [
+        "y2k-cloud-sofa",
+        "y2k-cloud-table",
+        "y2k-beaded-screen",
+        "y2k-disco"
+      ],
+      "seed": 20261208
+    },
+    "stats": {
+      "undos": 1,
+      "redos": 1,
+      "ideas": 1,
+      "applied": 1
+    },
+    "badges": {
+      "idea": 1796634025478,
+      "apply": 1796634026175
+    }
+  }
+}

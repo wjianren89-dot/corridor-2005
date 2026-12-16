@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "browser": "Microsoft Edge headless",
+  "feature": "五種復古未來風格預覽",
+  "checks": [
+    "預覽頁自動接取委託並提供五種風格",
+    "五種風格皆實際改變背景、光照與材質並各自截圖",
+    "五種風格視覺參數彼此不同",
+    "可還原原始風格，不殘留樣式",
+    "新增虹彩珍珠風格（淡紫粉藍背景、虹彩材質與懸浮泡泡）",
+    "新增千禧晴空風格（Frutiger Aero：亮藍天空、白雲、青翠草地與透明水晶）",
+    "預覽流程沒有 JavaScript 例外與外部網路請求"
+  ],
+  "shots": [
+    {
+      "id": "chrome",
+      "file": "C:\\Users\\42629\\WorkBuddy\\2026-11-30-12-12-40\\WorkBuddy交接包-20261130\\project\\06-temp\\style-qa\\style-chrome.png",
+      "bg": "#8fa4b8",
+      "exposure": 1.06,
+      "materials": 110
+    },
+    {
+      "id": "holo",
+      "file": "C:\\Users\\42629\\WorkBuddy\\2026-11-30-12-12-40\\WorkBuddy交接包-20261130\\project\\06-temp\\style-qa\\style-holo.png",
+      "bg": "#9b7fd6",
+      "exposure": 1.06,
+      "materials": 110
+    },
+    {
+      "id": "glass",
+      "file": "C:\\Users\\42629\\WorkBuddy\\2026-11-30-12-12-40\\WorkBuddy交接包-20261130\\project\\06-temp\\style-qa\\style-glass.png",
+      "bg": "#8fdad2",
+      "exposure": 1.04,
+      "materials": 110
+    },
+    {
+      "id": "pearl",
+      "file": "C:\\Users\\42629\\WorkBuddy\\2026-11-30-12-12-40\\WorkBuddy交接包-20261130\\project\\06-temp\\style-qa\\style-pearl.png",
+      "bg": "#c8bce6",
+      "exposure": 0.96,
+      "materials": 110
+    },
+    {
+      "id": "aero",
+      "file": "C:\\Users\\42629\\WorkBuddy\\2026-11-30-12-12-40\\WorkBuddy交接包-20261130\\project\\06-temp\\style-qa\\style-aero.png",
+      "bg": "#79c8e8",
+      "exposure": 1.02,
+      "materials": 110
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

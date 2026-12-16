@@ -8,8 +8,10 @@
  *
  * 內聯順序（有依賴）：
  *   1. vendor/three.module.js  → const THREE={...}; window.THREE=THREE
- *   2. maze-shared.js          → UMD，瀏覽器端掛 window.MZ
- *   3. game-maze-online.js     → 讀 window.THREE / window.MZ
+ *   2. vendor/GLTFLoader.source.js → 去掉 ESM import，改讀 window.THREE
+ *   3. lobby3d.js              → 等待大廳 GLB 場景（base64 內聯）
+ *   4. maze-shared.js          → UMD，瀏覽器端掛 window.MZ
+ *   5. game-maze-online.js     → 讀 window.THREE / window.MZ
  * ==========================================================================*/
 const fs = require('fs');
 const path = require('path');
@@ -26,10 +28,23 @@ const specs = m[1].split(',').map(s => s.trim()).filter(Boolean).map(s => {
 });
 const THREE_INLINE = body + '\nconst THREE={' + specs.join(',') + '};\nwindow.THREE=THREE;\n';
 
+/* FBX 等待大廳內聯資產（與單機版共用同一個 helper） */
+const L3A = require('./build-lobby3d.cjs').lobbyAssets();
+const AV = require('./build-lobby3d.cjs').avatarAssets();
+const loaderInline = L3A.loaderInline, lobby3d = L3A.lobby3d;
+const lobbyB64 = L3A.lobbyB64, lobbyCfg = L3A.lobbyCfg;
+
 const shared = fs.readFileSync(path.join(source, 'maze-shared.js'), 'utf8');
 const game = fs.readFileSync(path.join(source, 'game-maze-online.js'), 'utf8');
-const css = fs.readFileSync(path.join(source, 'game-maze-online.css'), 'utf8');
+const settingsJs = fs.readFileSync(path.join(source, 'game-settings.js'), 'utf8');
+let css = fs.readFileSync(path.join(source, 'game-maze-online.css'), 'utf8') + '\n' +
+          fs.readFileSync(path.join(source, 'game-settings.css'), 'utf8');
 const hud = fs.readFileSync(path.join(source, 'maze-online-hud.html'), 'utf8');
+
+// 動態封面背景：內聯為 base64 data URI，維持零外部請求
+const coverB64 = fs.readFileSync(path.join(source, 'cover-bg.jpg')).toString('base64');
+const coverVar = `:root{--mz-cover-img:url("data:image/jpeg;base64,${coverB64}")}\n`;
+css = coverVar + css;
 
 const esc = s => s.replace(/<\/script/gi, '<\\/script');
 
@@ -47,7 +62,15 @@ const html = `<!DOCTYPE html>
 ${hud}
 <script type="module">
 ${esc(THREE_INLINE)}
+window.__MZ_LOBBY_GLB__ = "${lobbyB64}";
+window.__MZ_LOBBY_CFG__ = ${lobbyCfg};
+window.__MZ_LOBBY_NAV__ = ${L3A.lobbyNav};
+window.__MZ_AVATARS__ = ${AV.avatarsData};
+${esc(loaderInline)}
+${esc(AV.avatarsJs)}
+${esc(lobby3d)}
 ${esc(shared)}
+${esc(settingsJs)}
 ${esc(game)}
 </script>
 </body>
@@ -66,6 +89,9 @@ console.log(JSON.stringify({
   threeBytes: Buffer.byteLength(THREE_INLINE),
   sharedBytes: Buffer.byteLength(shared),
   gameBytes: Buffer.byteLength(game),
+  loaderBytes: Buffer.byteLength(loaderInline),
+  lobby3dBytes: Buffer.byteLength(lobby3d),
+  lobbyGlbBytes: Buffer.byteLength(lobbyB64),
   externalRefs: ext.length,
 }, null, 2));
 if (ext.length) { console.error('外部引用未清零'); process.exit(1); }

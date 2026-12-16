@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-03",
+  "browser": "Microsoft Edge headless",
+  "feature": "3D Game Shaders For Beginners 多通道 GLSL 移植（Cel/Outlining/Pixel/Posterize/Dilation/Sharpen/Flow/Foam/LUT）",
+  "checks": [
+    "進入任務後風格化堆疊待命，環境後製正常運行",
+    "Cel／像素／HD-2D／水景四種模式皆可切換，通道與 uniform 同步",
+    "LUT／像素網格／泛光閾值等 uniform 可即時調整並反映到狀態",
+    "渲染參數面板可開啟、顯示目前 uniform 值、滑桿即時調整並關閉",
+    "關閉渲染風格可完整釋放通道並還原泛光閾值",
+    "千禧風格開關會連動重置渲染堆疊，重新安裝後按鈕狀態一致",
+    "WebGL 後製輸出非空像素，畫面正常顯示",
+    "渲染流程無 JavaScript 例外、無外部請求，原編輯器存檔未被覆寫"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "states": {
+    "base": {
+      "atm": {
+        "active": true,
+        "style": "aero",
+        "post": true,
+        "sky": true,
+        "backdrop": true,
+        "root": true,
+        "y2k": true,
+        "city": true,
+        "theme": "none",
+        "themeTinted": false,
+        "preset": "morning",
+        "size": "866x741",
+        "exposure": 1,
+        "fog": null,
+        "uniforms": {
+          "sun": [
+            -196.77893997964364,
+            262.3719199728582,
+            262.3719199728582
+          ],
+          "rayleigh": 2,
+          "turbidity": 3.2,
+          "cloud": 0.36,
+          "warmth": 0.55
+        },
+        "y2kUniforms": {
+          "enabled": 1,
+          "horizon": "ffd8ec",
+          "zenith": "74cfe8",
+          "haze": "fff4d8",
+          "sun": "fff8e8",
+          "grid": "b9f6e8"
+        },
+        "postY2K": {
+          "enabled": 1,
+          "scan": 0.07,
+          "aberration": 0.0055,
+          "grain": 0.012,
+          "holo": 0.18,
+          "res": [
+            866,
+            741
+          ]
+        },
+        "cityUniforms": {
+          "enabled": 1,
+          "horizon": "ff5fa2",
+          "zenith": "1a0140",
+          "sunTop": "fff0a0",
+          "sunBot": "ff2b8f",
+          "neon": "22e8ff"
+        },
+        "postCity": {
+          "enabled": 1
+        },
+        "themeUniforms": {
+          "enabled": 0,
+          "type": 0,
+          "horizon": "8fb8dc",
+          "zenith": "8fb8dc",
+          "ground": "6b4526",
+          "accent": "ffdba0",
+          "building": "40301f"
+        },
+        "themeBackdrop": {
+          "type": 0,
+          "top": "fff0a0",
+          "bot": "ff2b8f",
+          "accent": "ffdba0",
+          "ground": "6b4526",
+          "visible": true
+        },
+        "postTheme": {
+          "enabled": 0,
+          "type": 0
+        },
+        "bloom": 0.08886857142857142,
+        "bloomThreshold": 0.72,
+        "contrast": 1.14,
+        "contrastSetting": 1.14,
+        "vignette": 0.11
+      },
+      "sh": {
+        "active": false,
+        "mode": "off",
+        "label": "原味",
+        "note": "已回到原始渲染",
+        "params": {
+          "lut": 0,
+          "pixelSize": 5,
+          "posterize": 6,
+          "outline": 0,
+          "sharpen": 0,
+          "flow": 1,
+          "foam": 0.12,
+          "aberration": 0,
+          "bloomThreshold": 0.72
+        },
+        "passes": [],
+        "size": "",
+        "uniforms": null,
+        "bloomThreshold": 0.72
+      }
+    },
+    "tuned": {
+      "sh": {
+        "active": true,
+        "mode": "hd2d",
+        "label": "HD-2D",
+        "note": "已套用 HD-2D 堆疊：Cel＋描邊＋色階＋銳化＋LUT＋泛光",
+        "params": {
+          "lut": 0.8,
+          "pixelSize": 11,
+          "posterize": 5,
+          "outline": 1,
+          "sharpen": 0.35,
+          "flow": 1,
+          "foam": 0.12,
+          "aberration": 0.004,
+          "bloomThreshold": 0.45
+        },
+        "passes": [
+          "atmosphere",
+          "normal-depth",
+          "stylize"
+        ],
+        "size": "866x741",
+        "uniforms": {
+          "mode": 3,
+          "outline": 1,
+          "pixelSize": 11,
+          "posterize": 5,
+          "lut": 0.8,
+          "sharpen": 0.35,
+          "flow": 1,
+          "foam": 0.12,
+          "aberration": 0.004
+        },
+        "bloomThreshold": 0.45
+      },
+      "atm": {
+        "active": true,
+        "style": "aero",
+        "post": true,
+        "sky": true,
+        "backdrop": true,
+        "root": true,
+        "y2k": true,
+        "city": true,
+        "theme": "none",
+        "themeTinted": false,
+        "preset": "morning",
+        "size": "866x741",
+        "exposure": 1,
+        "fog": null,
+        "uniforms": {
+          "sun": [
+            -196.77893997964364,
+            262.3719199728582,
+            262.3719199728582
+          ],
+          "rayleigh": 2,
+          "turbidity": 3.2,
+          "cloud": 0.36,
+          "warmth": 0.55
+        },
+        "y2kUniforms": {
+          "enabled": 1,
+          "horizon": "ffd8ec",
+          "zenith": "74cfe8",
+          "haze": "fff4d8",
+          "sun": "fff8e8",
+          "grid": "b9f6e8"
+        },
+        "postY2K": {
+          "enabled": 1,
+          "scan": 0,
+          "aberration": 0,
+          "grain": 0,
+          "holo": 0,
+          "res": [
+            866,
+            741
+          ]
+        },
+        "cityUniforms": {
+          "enabled": 1,
+          "horizon": "ff5fa2",
+          "zenith": "1a0140",
+          "sunTop": "fff0a0",
+          "sunBot": "ff2b8f",
+          "neon": "22e8ff"
+        },
+        "postCity": {
+          "enabled": 1
+        },
+        "themeUniforms": {
+          "enabled": 0,
+          "type": 0,
+          "horizon": "8fb8dc",
+          "zenith": "8fb8dc",
+          "ground": "6b4526",
+          "accent": "ffdba0",
+          "building": "40301f"
+        },
+        "themeBackdrop": {
+          "type": 0,
+          "top": "fff0a0",
+          "bot": "ff2b8f",
+          "accent": "ffdba0",
+          "ground": "6b4526",
+          "visible": true
+        },
+        "postTheme": {
+          "enabled": 0,
+          "type": 0
+        },
+        "bloom": 0.08886857142857142,
+        "bloomThreshold": 0.45,
+        "contrast": 1.14,
+        "contrastSetting": 1.14,
+        "vignette": 0.11
+      }
+    },
+    "off": {
+      "sh": {
+        "active": false,
+        "mode": "off",
+        "label": "原味",
+        "note": "已回到原始渲染",
+        "params": {
+          "lut": 0,
+          "pixelSize": 5,
+          "posterize": 6,
+          "outline": 0,
+          "sharpen": 0,
+          "flow": 1,
+          "foam": 0.12,
+          "aberration": 0,
+          "bloomThreshold": 0.72
+        },
+        "passes": [],
+        "size": "",
+        "uniforms": null,
+        "bloomThreshold": 0.72
+      },
+      "atm": {
+        "active": true,
+        "style": "aero",
+        "post": true,
+        "sky": true,
+        "backdrop": true,
+        "root": true,
+        "y2k": true,
+        "city": true,
+        "theme": "none",
+        "themeTinted": false,
+        "preset": "morning",
+        "size": "866x741",
+        "exposure": 1,
+        "fog": null,
+        "uniforms": {
+          "sun": [
+            -196.77893997964364,
+            262.3719199728582,
+            262.3719199728582
+          ],
+          "rayleigh": 2,
+          "turbidity": 3.2,
+          "cloud": 0.36,
+          "warmth": 0.55
+        },
+        "y2kUniforms": {
+          "enabled": 1,
+          "horizon": "ffd8ec",
+          "zenith": "74cfe8",
+          "haze": "fff4d8",
+          "sun": "fff8e8",
+          "grid": "b9f6e8"
+        },
+        "postY2K": {
+          "enabled": 1,
+          "scan": 0.07,
+          "aberration": 0.0055,
+          "grain": 0.012,
+          "holo": 0.18,
+          "res": [
+            866,
+            741
+          ]
+        },
+        "cityUniforms": {
+          "enabled": 1,
+          "horizon": "ff5fa2",
+          "zenith": "1a0140",
+          "sunTop": "fff0a0",
+          "sunBot": "ff2b8f",
+          "neon": "22e8ff"
+        },
+        "postCity": {
+          "enabled": 1
+        },
+        "themeUniforms": {
+          "enabled": 0,
+          "type": 0,
+          "horizon": "8fb8dc",
+          "zenith": "8fb8dc",
+          "ground": "6b4526",
+          "accent": "ffdba0",
+          "building": "40301f"
+        },
+        "themeBackdrop": {
+          "type": 0,
+          "top": "fff0a0",
+          "bot": "ff2b8f",
+          "accent": "ffdba0",
+          "ground": "6b4526",
+          "visible": true
+        },
+        "postTheme": {
+          "enabled": 0,
+          "type": 0
+        },
+        "bloom": 0.08886857142857142,
+        "bloomThreshold": 0.72,
+        "contrast": 1.14,
+        "contrastSetting": 1.14,
+        "vignette": 0.11
+      }
+    }
+  }
+}

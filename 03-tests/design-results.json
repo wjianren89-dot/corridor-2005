@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-03",
+  "browser": "Microsoft Edge headless",
+  "feature": "Hallmark／Taste／UI-UX Pro Max／Jakub's Skills 設計層重組（反 AI 味排版、雙行 HUD、微交互、無障礙）",
+  "checks": [
+    "設計層安裝，HUD 重組為主操作／工作室工具兩組，舊 .game-actions 已移除",
+    "17 個按鈕 id 全數保留、可見，DOM 移動未破壞任何綁定",
+    "反 AI 味：HUD eyebrow 換中文署名且追蹤字距收斂（0.6px）",
+    "所有按鈕橫排顯示，無豎排擠壓",
+    "氛圍按鈕開關即時同步 aria-pressed／is-on 狀態",
+    "移動後按鈕功能正常：渲染堆疊與設計工具面板皆可操作",
+    "390px 窄螢幕 HUD 正確堆疊、無橫向溢出",
+    "無 JavaScript 例外、無外部請求、原編輯器存檔未被覆寫"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "state": {
+    "installed": true,
+    "reduced": false,
+    "primary": [
+      "questBoard",
+      "questToolsBtn",
+      "questSubmit",
+      "questUndoBtn",
+      "questRedoBtn"
+    ],
+    "tools": [
+      "questHint",
+      "questTalk",
+      "questExploreBtn",
+      "questStyleToggle",
+      "questY2kToggle",
+      "questCityToggle",
+      "questThemeToggle",
+      "questShaderToggle",
+      "questShaderParams",
+      "questY2KBtn",
+      "questIdeaBtn",
+      "questBadgeBtn"
+    ],
+    "eyebrow": "家居設計闖關 · 境居工作室",
+    "toggleCount": 12
+  },
+  "dimensions": {
+    "desktop": [
+      {
+        "id": "questBoard",
+        "w": 60.5,
+        "h": 35
+      },
+      {
+        "id": "questHint",
+        "w": 72,
+        "h": 35
+      },
+      {
+        "id": "questTalk",
+        "w": 72,
+        "h": 35
+      }
+    ],
+    "overflow": {
+      "w": 390,
+      "cw": 390
+    }
+  }
+}

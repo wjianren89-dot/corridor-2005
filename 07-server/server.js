@@ -1,7 +1,7 @@
 'use strict';
-// 境居任務所 · Node.js / Express 服務端動態版
+// 《長廊 · 2005》 · Node.js / Express 服務端動態版
 // 啟動： node server.js  (預設 http://127.0.0.1:8787)
-// 環境變數： PORT、JINGJU_NAME（排行榜顯示名）
+// 環境變數： PORT、CORRIDOR_NAME（排行榜顯示名；JINGJU_NAME 保留相容）
 const express = require('express');
 const http = require('http');
 const path = require('path');
@@ -14,15 +14,19 @@ const { RoomHub, MAX_PLAYERS } = require('./maze-net/maze-room');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 8787;
-const NAME = process.env.JINGJU_NAME || '設計師';
+const NAME = process.env.CORRIDOR_NAME || process.env.JINGJU_NAME || '勘查員';
 
 // ---------- 聯機房間（10 人以內，服務端權威） ----------
 const hub = new RoomHub();
 const wsServer = new WsServer();
 
+function cleanAvatar(v) {
+  const s = String(v || '').toLowerCase();
+  return /^[a-z0-9-]{1,24}$/.test(s) ? s : '';
+}
 function playerList(room) {
   return [...room.players.values()].map(p => ({
-    id: p.id, name: p.name, role: p.role, host: p.id === room.hostId,
+    id: p.id, name: p.name, role: p.role, avatar: p.avatar || '', host: p.id === room.hostId,
   }));
 }
 function broadcastPlayers(room) { room.broadcast({ t: 'players', players: playerList(room) }); }
@@ -34,6 +38,7 @@ wsServer.on('connection', (conn, req) => {
   const name = (u.searchParams.get('name') || '勘查員').slice(0, 12);
   const create = u.searchParams.get('create') === '1';
   const reconnectId = Number(u.searchParams.get('rid') || 0);
+  const avatar = cleanAvatar(u.searchParams.get('avatar'));
 
   let room;
   if (create) room = hub.create(name);
@@ -43,7 +48,7 @@ wsServer.on('connection', (conn, req) => {
     conn.send(JSON.stringify({ t: 'error', msg: '房間不存在或已滿' }));
     conn.close(1000); return;
   }
-  const p = room.add(conn, name, reconnectId);
+  const p = room.add(conn, name, reconnectId, avatar);
   if (!p) {
     conn.send(JSON.stringify({ t: 'error', msg: '房間已滿（上限 ' + MAX_PLAYERS + ' 人）' }));
     conn.close(1000); return;
@@ -57,6 +62,14 @@ wsServer.on('connection', (conn, req) => {
       if (p.id === room.hostId && room.phase === 'lobby') {
         const started = room.start(msg.seed | 0);
         if (!started) conn.send(JSON.stringify({ t: 'error', msg: '本局已開始' }));
+      }
+      return;
+    }
+    if (msg.t === 'avatar') {
+      // 等待大廳改選學生角色：只影響外觀，廣播給房內所有人
+      if (room.phase === 'lobby') {
+        p.avatar = cleanAvatar(msg.avatar);
+        broadcastPlayers(room);
       }
       return;
     }
@@ -97,8 +110,8 @@ app._mazeHub = hub;
 app.disable('x-powered-by');
 app.use(express.json({ limit: '2mb' }));
 
-// 簡單存取日誌（可 JINGJU_QUIET=1 關閉）
-if (!process.env.JINGJU_QUIET) {
+// 簡單存取日誌（可 CORRIDOR_QUIET=1 關閉；JINGJU_QUIET 保留相容）
+if (!process.env.CORRIDOR_QUIET && !process.env.JINGJU_QUIET) {
   app.use((req, res, next) => {
     const t = Date.now();
     res.on('finish', () => console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - t}ms`));
@@ -112,7 +125,7 @@ function fail(res, code, msg) { res.status(code).json({ ok: false, error: msg })
 // ---------- 健康檢查 ----------
 app.get('/api/health', (req, res) => {
   ok(res, {
-    service: 'jingju-server', version: '1.0.0',
+    service: 'corridor-2005-server', version: '2.1.0',
     uptime: Math.round(process.uptime()),
     dataDir: path.relative(path.resolve(__dirname, '..'), store.DATA_DIR),
     missions: catalog().missions.length
@@ -136,7 +149,7 @@ app.post('/api/save', (req, res) => {
   const id = (req.body && req.body.clientId) || ssr.clientIdFrom(req);
   const data = req.body && req.body.save;
   if (!data || typeof data !== 'object') return fail(res, 400, '缺少 save 資料');
-  if (data.version !== 1 || !Array.isArray(data.best) || !data.scene) return fail(res, 400, '存檔格式不符合 jingju-design-quests-v1');
+  if (data.version !== 1 || !Array.isArray(data.best) || !data.scene) return fail(res, 400, '存檔格式不符合 corridor2005 存檔規範');
   try {
     const row = store.putSave(String(id), data);
     ok(res, { clientId: String(id), updatedAt: row.updatedAt });
@@ -195,32 +208,20 @@ app.get('/api/maze/rooms', (req, res) => {
   });
 });
 
-// 舊首頁上的入口橫幅：讓「推翻後的遊戲」一眼可達，又不去動 SSR 面板本身。
-const MAZE_LAUNCH = `
-<div id="maze-launch" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;gap:8px">
-<a href="/maze-online" style="padding:13px 22px;border-radius:3px;text-decoration:none;
-  font:600 13.5px/1.5 'Noto Sans TC','Microsoft JhengHei',sans-serif;letter-spacing:.16em;
-  color:#d8f0dc;background:linear-gradient(180deg,rgba(20,74,38,.95),rgba(8,38,20,.97));
-  border:1px solid rgba(127,224,138,.55);box-shadow:0 8px 28px rgba(0,0,0,.55)">
-  ▶ 十人聯機 · 長廊 2005</a>
-<a href="/maze" style="padding:13px 18px;border-radius:3px;text-decoration:none;
-  font:600 13.5px/1.5 'Noto Sans TC','Microsoft JhengHei',sans-serif;letter-spacing:.14em;
-  color:#f2e6cc;background:linear-gradient(180deg,rgba(122,26,20,.94),rgba(74,12,10,.96));
-  border:1px solid rgba(214,150,120,.5);box-shadow:0 8px 28px rgba(0,0,0,.55)">
-  獨自勘查</a></div>`;
-
-// ---------- SSR 首頁 ----------
+// ---------- 《長廊 · 2005》大廳首頁 ----------
+// 舊版 SSR 家居大廳已全面下線，改由單檔大廳接手。
+// API (/api/*)、迷宮路由 (/maze、/maze-online) 與 WebSocket 保持不變。
+const LOBBY_HTML = path.resolve(__dirname, '../05-delivery/lobby.html');
 app.get('/', (req, res) => {
-  try {
-    let html = ssr.render(req);
-    if (html.includes('</body>')) html = html.replace('</body>', MAZE_LAUNCH + '</body>');
+  fs.readFile(LOBBY_HTML, (err, buf) => {
+    if (err) return fail(res, 404, '找不到大廳頁面，請先執行 node 02-source/build-lobby.cjs');
     res.set('Content-Type', 'text/html; charset=utf-8');
     res.set('Cache-Control', 'no-store');
     if (/^[A-Za-z0-9_-]{6,64}$/.test(ssr.clientIdFrom(req))) {
-      res.set('Set-Cookie', `jingju_client=${ssr.clientIdFrom(req)}; Path=/; Max-Age=31536000; SameSite=Lax`);
+      res.set('Set-Cookie', `corridor2005_client=${ssr.clientIdFrom(req)}; Path=/; Max-Age=31536000; SameSite=Lax`);
     }
-    res.send(html);
-  } catch (e) { fail(res, 500, 'SSR 失敗：' + e.message); }
+    res.send(buf);
+  });
 });
 
 // ---------- 靜態資源（單檔遊戲的圖片等） ----------
@@ -239,8 +240,8 @@ if (require.main === module) {
   const server = http.createServer(app);
   attachMazeWs(server);
   server.listen(PORT, '0.0.0.0', () => {
-    console.log(`境居任務所服務端已啟動： http://0.0.0.0:${PORT}`);
-    console.log(`單機迷宮 /maze  ·  十人聯機 /maze-online  ·  WS /ws/maze`);
+    console.log(`《長廊 · 2005》服務端已啟動： http://0.0.0.0:${PORT}`);
+    console.log(`大廳 /  ·  單機迷宮 /maze  ·  十人聯機 /maze-online  ·  WS /ws/maze`);
     console.log(`API: /api/health  /api/catalog  /api/save  /api/leaderboard  /api/submit  /api/maze/rooms`);
   });
   server.on('error', e => { console.error('啟動失敗', e); process.exit(1); });

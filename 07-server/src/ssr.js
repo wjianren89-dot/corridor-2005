@@ -1,9 +1,7 @@
 'use strict';
-// 服務端渲染外殼：在既有單檔遊戲 HTML 上注入
-//  1) SSR 啟動面板（真實任務/住戶資料，由服務端渲染）
-//  2) window.__SSR_BOOT__ 資料（任務/住戶/家具/排行榜）
-//  3) 客戶端橋接腳本：localStorage 存檔雙寫到 API + 提交成績到排行榜
-// 不改動遊戲核心邏輯，單檔版本仍可獨立離線運行。
+// 服務端渲染外殼（舊版首頁的相容模組）。
+// 大廳首頁已改由 05-delivery/lobby.html 提供；此模組僅保留給
+// 舊版 /api 存檔橋接與 clientId 解析相容使用，不再掛載於根路由。
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { catalog, priceTable } = require('./data');
 const store = require('./store');
@@ -19,7 +17,7 @@ function shell() {
 function clientIdFrom(req) {
   const header = req.headers['x-client-id'];
   if (header && /^[A-Za-z0-9_-]{6,64}$/.test(header)) return header;
-  const m = /(?:^|;\s*)jingju_client=([A-Za-z0-9_-]{6,64})/.exec(req.headers.cookie || '');
+  const m = /(?:^|;\s*)(?:corridor2005_client|jingju_client)=([A-Za-z0-9_-]{6,64})/.exec(req.headers.cookie || '');
   if (m) return m[1];
   return 'dev-' + crypto.createHash('sha256').update((req.headers['user-agent'] || '') + req.ip).digest('hex').slice(0, 16);
 }
@@ -42,23 +40,23 @@ function renderBootPanel(clientId) {
   const residentChips = c.residents.map(r => `<span class="sv-resident" style="--svc:${escapeHtml(r.color)}"><b>${escapeHtml(r.avatar)}</b>${escapeHtml(r.name)} · ${escapeHtml(r.role)}</span>`).join('');
   const boardRows = board.length
     ? board.map((e, i) => `<li><span class="sv-rank">${i + 1}</span><b>${escapeHtml(e.name)}</b><span>${'★'.repeat(e.stars)}${'☆'.repeat(3 - e.stars)}</span><span>${e.score}</span></li>`).join('')
-    : '<li class="sv-empty">尚無成績，搶先留下第一筆設計</li>';
+    : '<li class="sv-empty">尚無紀錄，搶先留下第一筆勘查</li>';
   return `
-<dialog id="svBootDialog" class="sv-boot-dialog" aria-label="境居任務所服務端資訊">
-<div id="svBoot" class="sv-boot" role="region" aria-label="境居任務所服務端資訊">
+<dialog id="svBootDialog" class="sv-boot-dialog" aria-label="長廊 2005 服務端資訊">
+<div id="svBoot" class="sv-boot" role="region" aria-label="長廊 2005 服務端資訊">
   <header class="sv-boot-head">
-    <div><span class="sv-eyebrow">JINGJU MISSION CONTROL · SSR</span><h2>境居任務所</h2><p>由服務端渲染的委託情報 · 存檔已雲端同步</p></div>
+    <div><span class="sv-eyebrow">CORRIDOR 2005 · SSR</span><h2>長廊 · 2005</h2><p>由服務端渲染的勘查情報 · 存檔已雲端同步</p></div>
     <span class="sv-sync" id="svSyncState" title="存檔同步狀態"><i></i><span>連線中</span></span>
   </header>
   <div class="sv-boot-grid">
     <section class="sv-panel"><h3>本日委託</h3><div class="sv-missions">${missionCards}</div></section>
     <aside class="sv-side">
       <section class="sv-panel"><h3>住戶檔案</h3><div class="sv-residents">${residentChips}</div></section>
-      <section class="sv-panel"><h3>設計排行榜 · 第一關</h3><ol class="sv-board" id="svBoard">${boardRows}</ol></section>
+      <section class="sv-panel"><h3>勘查排行榜 · 第一關</h3><ol class="sv-board" id="svBoard">${boardRows}</ol></section>
       <section class="sv-panel sv-device"><h3>雲端存檔</h3><p>裝置識別碼 <code>${escapeHtml(clientId.slice(0, 12))}…</code></p><p class="sv-hint">存檔自動同步至伺服器，更換裝置時輸入相同識別碼即可接續設計。</p></section>
     </aside>
   </div>
-  <button id="svEnter" class="sv-enter">進入設計工作室 →</button>
+  <button id="svEnter" class="sv-enter">進入長廊 →</button>
 </div>
 </dialog>`;
 }
@@ -117,7 +115,7 @@ function bootScript(boot) {
 <script id="svBridge">
 (function(){
  'use strict';
- var BOOT=${payload},KEY='jingju-design-quests-v1',API='/api';
+ var BOOT=${payload},KEY='corridor2005.quest.v1',API='/api';
  var sync=document.getElementById('svSyncState');
  function setSync(text,err){if(!sync)return;sync.querySelector('span').textContent=text;sync.classList.toggle('err',!!err);}
  // 1) 把服務端存檔寫入 localStorage（覆蓋本地），再讓原遊戲邏輯讀取
@@ -149,7 +147,7 @@ function bootScript(boot) {
    try{data=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return;}
    var stars=(data.best&&data.best[st.active])||r.stars||0;
    fetch(API+'/submit',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Id':BOOT.clientId},body:JSON.stringify({
-     clientId:BOOT.clientId,name:BOOT.name||'設計師',mission:st.active,stars:stars,score:r.score,
+     clientId:BOOT.clientId,name:BOOT.name||'勘查員',mission:st.active,stars:stars,score:r.score,
      elapsed:st.elapsed||0,itemCount:(data.scene&&data.scene.items&&data.scene.items.length)||0
    })}).then(function(resp){return resp.json();}).then(function(res){refreshBoard();})
      .catch(function(){});
@@ -159,7 +157,7 @@ function bootScript(boot) {
      var el=document.getElementById('svBoard');if(!el||!Array.isArray(list))return;
      el.innerHTML=list.length?list.slice(0,3).map(function(e,i){
        return '<li><span class="sv-rank">'+(i+1)+'</span><b>'+e.name+'</b><span>'+'★'.repeat(e.stars)+'☆'.repeat(3-e.stars)+'</span><span>'+e.score+'</span></li>';
-     }).join(''):'<li class="sv-empty">尚無成績，搶先留下第一筆設計</li>';
+     }).join(''):'<li class="sv-empty">尚無紀錄，搶先留下第一筆勘查</li>';
    }).catch(function(){});
  }
  // Playwright / 自動化與手動都能呼叫的公開 API
@@ -193,7 +191,7 @@ function render(req) {
   const save = store.getSave(clientId);
   const boot = {
     clientId,
-    name: '設計師',
+    name: '勘查員',
     autoEnter: false,
     save,
     missions: c.missions,
@@ -202,8 +200,9 @@ function render(req) {
     prices: priceTable(),
     leaderboard: store.getLeaderboard(0).slice(0, 10)
   };
+  const analytics = '<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>';
   const html = shell()
-    .replace('</head>', bootStyles() + '</head>')
+    .replace('</head>', analytics + bootStyles() + '</head>')
     .replace('</body>', renderBootPanel(clientId) + bootScript(boot) + '</body>');
   return html;
 }

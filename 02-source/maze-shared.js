@@ -92,6 +92,48 @@
     return g;
   }
 
+  /* 1F 循環殘留層：固定走廊 / 房間拓撲（與單機版 genLoopMaze 同源）。
+   * 共享層用小寫方向 n/s/e/w；只在 genMaze 連通底圖上「拆牆、不築牆」，
+   * 因此 529/529（或對應 n²）全連通不會被破壞。以 23×23 為基準等比映射到
+   * 本檔 n（15/19/23/27），讓四個人數分檔共享同一套關卡骨架。 */
+  function carveLoopLayout(g, n) {
+    var sc = function (v) { return Math.round(v * (n - 1) / 22); };
+    function openH(y, x0, x1) {
+      y = sc(y); x0 = sc(x0); x1 = sc(x1);
+      for (var x = x0; x < x1; x++) {
+        g[y][x].e = false;
+        g[y][x + 1].w = false;
+      }
+    }
+    function openV(x, y0, y1) {
+      x = sc(x); y0 = sc(y0); y1 = sc(y1);
+      for (var y = y0; y < y1; y++) {
+        g[y][x].s = false;
+        g[y + 1][x].n = false;
+      }
+    }
+    function room(x0, y0, x1, y1) {
+      for (var y = y0; y <= y1; y++) openH(y, x0, x1);
+      for (var x = x0; x <= x1; x++) openV(x, y0, y1);
+    }
+
+    /* 主走廊（雙排）→ 側走廊 → 循環轉角走廊 */
+    openH(10, 2, 20); openH(11, 2, 20);
+    openH(6, 4, 18);
+    openH(18, 4, 18);
+    openV(4, 6, 18);
+    openV(18, 6, 16);
+    openV(11, 5, 20);
+
+    /* 教室A(上) / 教室B(左) / 儲藏室(中) / 教室C(右) / 樓梯間(下) */
+    room(9, 2, 13, 5);
+    room(2, 13, 6, 16);
+    room(10, 13, 12, 15);
+    room(16, 13, 20, 16);
+    room(10, 20, 12, 22);
+    return g;
+  }
+
   function neighbors(g, n, x, y) {
     var c = g[y][x], out = [];
     if (!c.n && y > 0) out.push([x, y - 1]);
@@ -237,7 +279,7 @@
 
   /* 区界封堵：每对相邻区只留 1–2 个口，其余加墙（关卡侧实测必须做） */
   function sealZones(g, n, zone, rng) {
-    var pairs = {}, cuts = [];
+    var pairs = {}, cuts = [], seen = {};
     for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
       var z0 = zone[y * n + x];
       if (z0 < 0) continue;
@@ -246,6 +288,12 @@
         var nx = nb[i][0], ny = nb[i][1], z1 = zone[ny * n + nx];
         if (z1 === z0 || z1 < 0) continue;
         var key = Math.min(z0, z1) + '-' + Math.max(z0, z1);
+        /* 同一個物理開口會被兩端各掃到一次；去重後 keep 2 才是「兩個真開口」，
+         * 否則可能保留同一開口的兩個方向、把該區對外其餘開口全封死。 */
+        var a0 = y * n + x, b0 = ny * n + nx;
+        var ekey = key + ':' + Math.min(a0, b0) + '-' + Math.max(a0, b0);
+        if (seen[ekey]) continue;
+        seen[ekey] = 1;
         (pairs[key] = pairs[key] || []).push([x, y, nx, ny]);
       }
     }
@@ -289,7 +337,10 @@
     return cells;
   }
 
-  /* 闸箱：degree≥3 + 离出口远 + 两两路径 ≥M + 区界不可见优先 */
+  /* 闸箱：degree≥3 + 离出口远 + 两两路径 ≥M + 区界不可见优先。
+   * 2026-12-14：代入固定 1F 循環殘留層後，.carve 出的短路會讓部分分檔兩兩
+   * 距離門檻 M 無解；此處按「原門檻 → 半距 → 只 degree≥3 → 區內可達格」
+   * 逐級確定性降級，避免返回假的 [0,0] 閘箱。第一級命中時行為與舊版完全一致。 */
   function pickHatches(g, n, zone, K, exitCell, rng) {
     var d = bfsDist(g, n, exitCell[0], exitCell[1]);
     var maxD = 0;
@@ -297,21 +348,33 @@
     var M = Math.ceil(n * 0.65);
     var out = [];
     for (var z = 0; z < K; z++) {
-      var cand = [];
-      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
-        if (zone[y * n + x] !== z || degree(g, n, x, y) < 3) continue;
-        var di = d[y * n + x];
-        if (di < 0.22 * maxD) continue;
-        var ok = true;
-        for (var o = 0; o < out.length; o++) {
-          var pth = bfsPath(g, n, x, y, out[o][0], out[o][1]);
-          if (pth && pth.length < M) { ok = false; break; }
+      var passes = [
+        { minFrac: 0.22, minPath: M, minDeg: 3 },
+        { minFrac: 0.10, minPath: Math.ceil(M / 2), minDeg: 3 },
+        { minFrac: 0, minPath: 0, minDeg: 3 },
+        { minFrac: 0, minPath: 0, minDeg: 0 },
+      ];
+      var picked = null;
+      for (var pi = 0; pi < passes.length && !picked; pi++) {
+        var ps = passes[pi], cand = [];
+        for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+          if (zone[y * n + x] !== z || degree(g, n, x, y) < ps.minDeg) continue;
+          if (x === exitCell[0] && y === exitCell[1]) continue;
+          var di = d[y * n + x];
+          if (di < 0 || di < ps.minFrac * maxD) continue;
+          var ok = true;
+          for (var o = 0; o < out.length; o++) {
+            if (!out[o]) continue;
+            var pth = bfsPath(g, n, x, y, out[o][0], out[o][1]);
+            if (pth && pth.length < ps.minPath) { ok = false; break; }
+          }
+          if (!ok) continue;
+          cand.push({ x: x, y: y, score: di / (maxD || 1) + 0.001 * rng() });
         }
-        if (!ok) continue;
-        cand.push({ x: x, y: y, score: di / maxD + 0.001 * rng() });
+        cand.sort(function (a, b) { return b.score - a.score; });
+        if (cand.length) picked = [cand[0].x, cand[0].y];
       }
-      cand.sort(function (a, b) { return b.score - a.score; });
-      out.push(cand.length ? [cand[0].x, cand[0].y] : [0, 0]);
+      out.push(picked);
     }
     return out;
   }
@@ -400,6 +463,7 @@
     for (var attempt = 0; attempt < 40; attempt++) {
       var rng = mulberry32((seed + attempt * 0x9E3779B9) >>> 0);
       var g = genMaze(n, rng);
+      carveLoopLayout(g, n);          // 1F 循環殘留層：固定教室/走廊/樓梯間骨架
       var p = partition(g, n, t.zones, rng);
       // 出口先用距离最远格（起点 0,0），再挖 3×3 集结厅
       var d0 = bfsDist(g, n, 0, 0), far = 0, fid = 0;
@@ -417,7 +481,7 @@
       ex = bid % n; ey = (bid / n) | 0;
       carveHall(g, n, ex, ey);
       var hatches = pickHatches(g, n, p.zone, t.zones, [ex, ey], rng);
-      if (hatches.some(function (h) { return h[0] === 0 && h[1] === 0; })) continue;
+      if (hatches.some(function (h) { return !h; })) continue;
       var taken = {};
       hatches.forEach(function (h) { taken[h[0] + ',' + h[1]] = 1; });
       taken[ex + ',' + ey] = 1;
@@ -626,7 +690,8 @@
 
   return {
     mulberry32: mulberry32, hashSeed: hashSeed, clamp: clamp,
-    wx: wx, wz: wz, cellOf: cellOf, genMaze: genMaze, neighbors: neighbors, degree: degree,
+    wx: wx, wz: wz, cellOf: cellOf, genMaze: genMaze, carveLoopLayout: carveLoopLayout,
+    neighbors: neighbors, degree: degree,
     bfsDist: bfsDist, bfsPath: bfsPath, losClear: losClear,
     partition: partition, sealZones: sealZones, carveHall: carveHall, pickHatches: pickHatches,
     wallBoxes: wallBoxes, resolveObstacles: resolveObstacles,

@@ -1,0 +1,476 @@
+{
+  "date": "2026-10-22",
+  "version": "1.4.0",
+  "layoutChecks": {
+    "passed": 161,
+    "checks": [
+      "15 layouts / 6 distinct lofts",
+      "studio60 area 60—200",
+      "studio60 area matches rooms",
+      "studio60 complete ground",
+      "studio60 real scene geometry",
+      "apt60 area 60—200",
+      "apt60 area matches rooms",
+      "apt60 complete ground",
+      "apt60 real scene geometry",
+      "flex65 area 60—200",
+      "flex65 area matches rooms",
+      "flex65 complete ground",
+      "flex65 real scene geometry",
+      "apt75 area 60—200",
+      "apt75 area matches rooms",
+      "apt75 complete ground",
+      "apt75 real scene geometry",
+      "apt90 area 60—200",
+      "apt90 area matches rooms",
+      "apt90 complete ground",
+      "apt90 real scene geometry",
+      "apt110 area 60—200",
+      "apt110 area matches rooms",
+      "apt110 complete ground",
+      "apt110 real scene geometry",
+      "flat140 area 60—200",
+      "flat140 area matches rooms",
+      "flat140 complete ground",
+      "flat140 real scene geometry",
+      "flat160 area 60—200",
+      "flat160 area matches rooms",
+      "flat160 complete ground",
+      "flat160 real scene geometry",
+      "flat200 area 60—200",
+      "flat200 area matches rooms",
+      "flat200 complete ground",
+      "flat200 real scene geometry",
+      "loft80 area 60—200",
+      "loft80 area matches rooms",
+      "loft80 complete ground",
+      "loft80 real scene geometry",
+      "loft80 staircase & mezzanine",
+      "loft90 area 60—200",
+      "loft90 area matches rooms",
+      "loft90 complete ground",
+      "loft90 real scene geometry",
+      "loft90 staircase & mezzanine",
+      "loft100 area 60—200",
+      "loft100 area matches rooms",
+      "loft100 complete ground",
+      "loft100 real scene geometry",
+      "loft100 staircase & mezzanine",
+      "loft120 area 60—200",
+      "loft120 area matches rooms",
+      "loft120 complete ground",
+      "loft120 real scene geometry",
+      "loft120 staircase & mezzanine",
+      "loft150 area 60—200",
+      "loft150 area matches rooms",
+      "loft150 complete ground",
+      "loft150 real scene geometry",
+      "loft150 staircase & mezzanine",
+      "loft180 area 60—200",
+      "loft180 area matches rooms",
+      "loft180 complete ground",
+      "loft180 real scene geometry",
+      "loft180 staircase & mezzanine",
+      "studio60 rooms reachable from entrance/stair",
+      "studio60 single defined entrance",
+      "studio60 exterior daylight windows",
+      "studio60 no bedroom-to-bedroom doors",
+      "apt60 rooms reachable from entrance/stair",
+      "apt60 single defined entrance",
+      "apt60 exterior daylight windows",
+      "apt60 no bedroom-to-bedroom doors",
+      "flex65 rooms reachable from entrance/stair",
+      "flex65 single defined entrance",
+      "flex65 exterior daylight windows",
+      "flex65 no bedroom-to-bedroom doors",
+      "apt75 rooms reachable from entrance/stair",
+      "apt75 single defined entrance",
+      "apt75 exterior daylight windows",
+      "apt75 no bedroom-to-bedroom doors",
+      "apt90 rooms reachable from entrance/stair",
+      "apt90 single defined entrance",
+      "apt90 exterior daylight windows",
+      "apt90 no bedroom-to-bedroom doors",
+      "apt110 rooms reachable from entrance/stair",
+      "apt110 single defined entrance",
+      "apt110 exterior daylight windows",
+      "apt110 no bedroom-to-bedroom doors",
+      "flat140 rooms reachable from entrance/stair",
+      "flat140 single defined entrance",
+      "flat140 exterior daylight windows",
+      "flat140 no bedroom-to-bedroom doors",
+      "flat160 rooms reachable from entrance/stair",
+      "flat160 single defined entrance",
+      "flat160 exterior daylight windows",
+      "flat160 no bedroom-to-bedroom doors",
+      "flat200 rooms reachable from entrance/stair",
+      "flat200 single defined entrance",
+      "flat200 exterior daylight windows",
+      "flat200 no bedroom-to-bedroom doors",
+      "loft80 rooms reachable from entrance/stair",
+      "loft80 single defined entrance",
+      "loft80 exterior daylight windows",
+      "loft80 no bedroom-to-bedroom doors",
+      "loft80 stair lands on upper room",
+      "loft90 rooms reachable from entrance/stair",
+      "loft90 single defined entrance",
+      "loft90 exterior daylight windows",
+      "loft90 no bedroom-to-bedroom doors",
+      "loft90 stair lands on upper room",
+      "loft100 rooms reachable from entrance/stair",
+      "loft100 single defined entrance",
+      "loft100 exterior daylight windows",
+      "loft100 no bedroom-to-bedroom doors",
+      "loft100 stair lands on upper room",
+      "loft120 rooms reachable from entrance/stair",
+      "loft120 single defined entrance",
+      "loft120 exterior daylight windows",
+      "loft120 no bedroom-to-bedroom doors",
+      "loft120 stair lands on upper room",
+      "loft150 rooms reachable from entrance/stair",
+      "loft150 single defined entrance",
+      "loft150 exterior daylight windows",
+      "loft150 no bedroom-to-bedroom doors",
+      "loft150 stair lands on upper room",
+      "loft180 rooms reachable from entrance/stair",
+      "loft180 single defined entrance",
+      "loft180 exterior daylight windows",
+      "loft180 no bedroom-to-bedroom doors",
+      "loft180 stair lands on upper room",
+      "warm preset fits",
+      "tropical preset fits",
+      "nanyang preset fits",
+      "bauhaus preset fits",
+      "japanese preset fits",
+      "mediterranean preset fits",
+      "all 33 furniture render",
+      "add furniture on upper floor at y=3",
+      "transfer floor and room",
+      "clamp furniture to room",
+      "rotation still works",
+      "layout geometry revision saved",
+      "old geometry save blocked for reworked plan",
+      "layout + floor + room + furniture restore",
+      "v1 legacy scene migrates",
+      "bad save preserves scene",
+      "ground view hides mezzanine",
+      "upper view hides ground",
+      "full wall height",
+      "cutaway restores low walls",
+      "loft gallery has six cards",
+      "gallery switches actual layout",
+      "upper floor drag respects y=3",
+      "no horizontal overflow 390",
+      "mobile loft cards accessible 390",
+      "no horizontal overflow 820",
+      "mobile loft cards accessible 820",
+      "no page exceptions"
+    ],
+    "errors": []
+  },
+  "interactionChecks": {
+    "browser": "Microsoft Edge headless",
+    "checks": [
+      "初始场景包含8件家具，WebGL初始化成功",
+      "添加家具并同步属性面板",
+      "位置编辑与45度旋转",
+      "单件家具换色不影响原有同类实例",
+      "地板墙面光照及阴影控制",
+      "复制删除与本地方案保存恢复",
+      "损坏方案被拒绝且保留当前场景",
+      "射线拾取及鼠标拖动，释放后恢复相机控制",
+      "家具限制在房间边界内",
+      "家具搜索与分类过滤",
+      "场景PNG导出",
+      "1440像素桌面与390像素手机布局无横向溢出",
+      "手机尺寸下灯光及添加控件可用",
+      "全流程无未捕获JavaScript异常"
+    ],
+    "errors": []
+  },
+  "styleChecks": {
+    "checks": [
+      "36款目录与模型缩略图加载",
+      "全部模型几何有效，无非数值顶点",
+      "五种风格筛选、整套搭配、模型变换换色、参考入口及保存恢复",
+      "灯具/座椅分类以及名称风格关键词检索",
+      "全部28款新家具可添加并混合保存恢复",
+      "兼容旧版8款家具的无theme字段方案",
+      "新家具鼠标拾取与地面拖动",
+      "桌面及390px窄屏布局无横向溢出，风格选择可用",
+      "全部流程无脚本或渲染错误"
+    ],
+    "shape": [
+      {
+        "kind": "sofa",
+        "style": "warm",
+        "vertices": 17944,
+        "meshes": 14,
+        "bad": false
+      },
+      {
+        "kind": "chair",
+        "style": "warm",
+        "vertices": 9124,
+        "meshes": 9,
+        "bad": false
+      },
+      {
+        "kind": "coffee",
+        "style": "warm",
+        "vertices": 4748,
+        "meshes": 7,
+        "bad": false
+      },
+      {
+        "kind": "cabinet",
+        "style": "warm",
+        "vertices": 57467,
+        "meshes": 43,
+        "bad": false
+      },
+      {
+        "kind": "plant",
+        "style": "warm",
+        "vertices": 16492,
+        "meshes": 67,
+        "bad": false
+      },
+      {
+        "kind": "lamp",
+        "style": "warm",
+        "vertices": 903,
+        "meshes": 4,
+        "bad": false
+      },
+      {
+        "kind": "table-lamp",
+        "style": "warm",
+        "vertices": 976,
+        "meshes": 4,
+        "bad": false
+      },
+      {
+        "kind": "pendant-lamp",
+        "style": "japanese",
+        "vertices": 808,
+        "meshes": 4,
+        "bad": false
+      },
+      {
+        "kind": "spot-light",
+        "style": "bauhaus",
+        "vertices": 2436,
+        "meshes": 7,
+        "bad": false
+      },
+      {
+        "kind": "rug",
+        "style": "warm",
+        "vertices": 1764,
+        "meshes": 1,
+        "bad": false
+      },
+      {
+        "kind": "side",
+        "style": "warm",
+        "vertices": 1047,
+        "meshes": 4,
+        "bad": false
+      },
+      {
+        "kind": "tropic-chair",
+        "style": "tropical",
+        "vertices": 3598,
+        "meshes": 25,
+        "bad": false
+      },
+      {
+        "kind": "tropic-sofa",
+        "style": "tropical",
+        "vertices": 5152,
+        "meshes": 18,
+        "bad": false
+      },
+      {
+        "kind": "tropic-table",
+        "style": "tropical",
+        "vertices": 3878,
+        "meshes": 36,
+        "bad": false
+      },
+      {
+        "kind": "tropic-lamp",
+        "style": "tropical",
+        "vertices": 10952,
+        "meshes": 28,
+        "bad": false
+      },
+      {
+        "kind": "tropic-screen",
+        "style": "tropical",
+        "vertices": 504,
+        "meshes": 21,
+        "bad": false
+      },
+      {
+        "kind": "nanyang-chair",
+        "style": "nanyang",
+        "vertices": 3388,
+        "meshes": 23,
+        "bad": false
+      },
+      {
+        "kind": "nanyang-sofa",
+        "style": "nanyang",
+        "vertices": 6820,
+        "meshes": 20,
+        "bad": false
+      },
+      {
+        "kind": "nanyang-cabinet",
+        "style": "nanyang",
+        "vertices": 2958,
+        "meshes": 20,
+        "bad": false
+      },
+      {
+        "kind": "nanyang-table",
+        "style": "nanyang",
+        "vertices": 2320,
+        "meshes": 15,
+        "bad": false
+      },
+      {
+        "kind": "nanyang-lamp",
+        "style": "nanyang",
+        "vertices": 1384,
+        "meshes": 7,
+        "bad": false
+      },
+      {
+        "kind": "bauhaus-chair",
+        "style": "bauhaus",
+        "vertices": 2379,
+        "meshes": 9,
+        "bad": false
+      },
+      {
+        "kind": "bauhaus-sofa",
+        "style": "bauhaus",
+        "vertices": 5814,
+        "meshes": 10,
+        "bad": false
+      },
+      {
+        "kind": "bauhaus-table",
+        "style": "bauhaus",
+        "vertices": 3402,
+        "meshes": 9,
+        "bad": false
+      },
+      {
+        "kind": "bauhaus-lamp",
+        "style": "bauhaus",
+        "vertices": 917,
+        "meshes": 4,
+        "bad": false
+      },
+      {
+        "kind": "bauhaus-shelf",
+        "style": "bauhaus",
+        "vertices": 897,
+        "meshes": 12,
+        "bad": false
+      },
+      {
+        "kind": "japan-chair",
+        "style": "japanese",
+        "vertices": 3648,
+        "meshes": 6,
+        "bad": false
+      },
+      {
+        "kind": "japan-sofa",
+        "style": "japanese",
+        "vertices": 8404,
+        "meshes": 13,
+        "bad": false
+      },
+      {
+        "kind": "japan-table",
+        "style": "japanese",
+        "vertices": 1584,
+        "meshes": 8,
+        "bad": false
+      },
+      {
+        "kind": "japan-lamp",
+        "style": "japanese",
+        "vertices": 6954,
+        "meshes": 24,
+        "bad": false
+      },
+      {
+        "kind": "japan-screen",
+        "style": "japanese",
+        "vertices": 1224,
+        "meshes": 51,
+        "bad": false
+      },
+      {
+        "kind": "med-chair",
+        "style": "mediterranean",
+        "vertices": 4924,
+        "meshes": 14,
+        "bad": false
+      },
+      {
+        "kind": "med-sofa",
+        "style": "mediterranean",
+        "vertices": 8100,
+        "meshes": 9,
+        "bad": false
+      },
+      {
+        "kind": "med-table",
+        "style": "mediterranean",
+        "vertices": 4159,
+        "meshes": 148,
+        "bad": false
+      },
+      {
+        "kind": "med-lamp",
+        "style": "mediterranean",
+        "vertices": 2093,
+        "meshes": 23,
+        "bad": false
+      },
+      {
+        "kind": "med-vases",
+        "style": "mediterranean",
+        "vertices": 1994,
+        "meshes": 11,
+        "bad": false
+      }
+    ],
+    "errors": []
+  },
+  "htmlSha256": "c8daa81482b98218a1d15916de9cd7ce998f9ae77e9b44998e4f1b8d9cd7a846",
+  "visualQA": [
+    "15套户型平面/三维截图由Edge生成",
+    "U形Loft双层选择界面",
+    "最新桌面界面预览"
+  ],
+  "lightingChecks": {
+    "checks": [
+      "8种时间设置",
+      "8种天气设置",
+      "7种人工照明",
+      "雨幕与灯具光源",
+      "方案保存和恢复"
+    ],
+    "passed": true,
+    "errors": []
+  }
+}

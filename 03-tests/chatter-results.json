@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-08",
+  "browser": "Microsoft Edge headless",
+  "feature": "角色即時對話（話題庫＋頭頂氣泡＋互相轉身＋走近插話）",
+  "checks": [
+    "進入探索模式後即時對話層自動啟動",
+    "話題即時開播，第一句由住戶說出（小安：這台冷氣…是不是有點太努力了。）",
+    "氣泡貼在角色頭頂（底邊 500px ≤ 頭部 507px），文字對比 15.1:1",
+    "對話時角色實際轉身面向對方（最大轉角 0.70 rad）",
+    "走近 3.2m 出現「按 R 插一句」，三種語氣可選，選「關心」後對方有回應",
+    "結束探索會停止對話迴圈並清掉所有氣泡",
+    "無 JavaScript 例外、無外部請求、原編輯器存檔未被覆寫"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "state": {
+    "topics": 10,
+    "api": [
+      "start",
+      "stop",
+      "now",
+      "next",
+      "choose",
+      "openChips",
+      "closeChips",
+      "topics",
+      "setSpeed",
+      "state",
+      "CFG",
+      "TOPICS"
+    ]
+  }
+}
