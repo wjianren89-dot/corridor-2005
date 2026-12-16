@@ -253,6 +253,7 @@ node 03-tests/maze-net.cjs          # 68 / 68（真实 WebSocket，含 2 人 / 1
 node 03-tests/maze-online-view.cjs  # 23 / 23（Playwright + Edge 实测 WebGL）
 node 03-tests/maze-mouselook.cjs    # 29 / 29（鼠标视角：Pointer Lock + 免按键直转双路径 + 5 档灵敏度可调）
 node 03-tests/maze-settings.cjs     # 35 / 35（设置面板：两版五分页、43 个控件、实时生效、按键重绑、持久化）
+node 03-tests/maze-pause.cjs        # 45 / 45（ESC 暂停菜单：单机五选项＋二次确认＋返回标题；联机菜单＋离开房间）
 node 03-tests/maze-examhall.cjs     # 19 / 19（考场层：试卷墙／黑板／荧光灯／灰尘／雾环）
 node 03-tests/maze-chase.cjs        # 21 / 21（追击实体：证件笑脸／CRT 校服／相位故障）
 node 03-tests/maze-lobby3d.cjs      # 9 / 9（3D 等待大厅：单机标题／联机等待共用 FBX 教室 GLB）
@@ -327,3 +328,17 @@ node 03-tests/avatar.cjs            # 29 / 29（8 名学生角色选择 + 待机
 - **聯機同步**：WS URL 帶 `avatar=<id>`；`server.js` 在 `players` 廣播加入 `avatar`；等待大廳改選時送 `{t:'avatar'}`（僅 lobby 階段）再廣播。開局後 `makeGhost()` 以對方選擇的學生 GLB 取代原本黑剪影，`AnimationMixer` 依實測位移在 Idle / Walk / Run 間切換（<0.45 m/s 站定、>4.0 m/s 跑步、倒地強制 Idle）；模型未就緒或失敗才退回原黑剪影，玩法零改動。
 - **回歸**：`03-tests/avatar.cjs` 29/29（單機 chip／預設水手服／即時換人／localStorage；待機大廳走動與課桌碰撞（見上一節）；聯機沿用選擇、多人廣播、改選即時同步、等待大廳走動、開局後雙方 ghost 皆為 SkinnedMesh＋Idle 動畫、身高合理、零外部請求、無 JS 例外）。原有回歸全數維持：maze-net 68/68、maze-online-view 23/23、maze-lobby3d 9/9、server 20/20、maze 23/23、y2k 29/29、mouselook 29/29、settings 35/35、examhall 19/19、chase 21/21。
 - 授權標註：Polyfork 角色模型 CC BY 4.0（GLB 內 `asset.copyright` 與大廳底部 credit 已保留）；原始下載位址見 `avatars.json` 的 `source` 欄。
+
+### ESC 暫停選單（2026-12-16 追加）
+
+主理人要求「在 ESC 暫停欄目裡加上返回主界面、選項設置等選項，參考恐怖遊戲的暫停界面」。兩版都補上了縱向清單式選單（暗綠黑面板＋金線標題＋紅色角標＋對講機「PAUSED」閃點），沿用遊戲原本的視覺語言：
+
+- **單機版**（`#mz-screen .mz-pause`）：`PAUSED · 錄影暫停` 標頭＋存活／磁帶／理智三格當前局資訊＋縱向五項——`01 繼續遊戲`（提示鍵 `Esc`）、`02 重新開始`、`03 選項設置`、`04 操作說明`、`05 返回主標題`，選到哪一項下方說明列就跟著換（恐怖遊戲慣例）。
+  - **鍵盤導航**：`↑ ↓` 移動焦點、`Enter`／`Space` 確認、`Esc`（或自訂的暫停鍵）在主選單＝繼續遊戲、在子頁＝退回主選單；滑鼠與鍵盤共用同一套按鈕。
+  - **二次確認**：`重新開始` 與 `返回主標題` 先進確認框（預設焦點停在「取消」防手滑），分別提示「已收集的磁帶與存活時間都會清空」「本局進度不會保存」。
+  - **選項設置往返**：在暫停選單開啟 `MZSettings`（z-index 9999），`Esc`／`×`／`取消`／`確定` 關閉後回到暫停選單並把焦點還給「繼續遊戲」；子頁與確認框裡的 `Esc` 不會被設定面板「吃掉」後再誤觸選單。
+  - **返回主標題**：`toTitle()` 復位世界（`resetWorld()`）、存活／磁帶／理智／電量、HUD／OSD／紅屏／閃光／彈窗／突臉圖層，掛起整條 WebAudio（下次開局 `resume()` 喚醒），`L3.setActive(true)` 還原 3D 教室待機大廳與學生角色，標題面板可再次「推門進去」。
+  - **氛圍細節**：暫停時總音量壓到 12%（像被隔在門外），繼續或重開時恢復；暫停時存活時間完全凍結。
+  - **死亡／勝利畫面**也加上次要按鈕「返回主標題」（不再強迫只能「再走一次」）。
+- **聯機版**（`#mz-pause`，`maze-online-hud.html` 內聯）：聯機不暫停世界，`Esc` 打開 `PAUSED · 聯機中` 選單——`01 繼續遊戲`、`02 選項設置`、`03 操作說明`、`04 離開房間`；`離開房間` 二次確認後主動關閉 WS 回大廳（提示已離開，房主自動轉交），**其他隊友留在局內不受影響**。選單開啟時 20Hz 輸入改送「零輸入」讓角色原地站定（避免服務端沿用上一筆輸入讓人自己一直走），同時放開合閘／救援的按住狀態、忽略滑鼠視角。世界、怪物、供電照常推進，HUD 提示同步改為「Esc 選單（繼續 / 選項 / 離開房間）」。
+- **回歸**：`03-tests/maze-pause.cjs` 45/45（單機：Esc 暫停、五選項、當前局資訊、時間凍結、音訊壓低、設定往返、↑↓ 導航與說明列、操作說明子頁、重新開始二次確認與確認重開、返回主標題二次確認／數值與 HUD 復位／再開局、死亡畫面返回主標題；聯機：Esc 開關選單、四選項、按鍵前進後開選單角色原地停住（漂移 0）、隊友仍在 playing、設定關閉後回到選單、說明子頁、離開房間二次確認→回大廳、房間未被關掉；全程零 JS 例外）。截圖輸出到 `output/esc-pause-solo.png`、`esc-pause-confirm.png`、`esc-pause-back-title.png`、`esc-pause-online.png`。原有回歸維持：maze-net 68/68（基線哈希已更新為 `e729adc9…`）、maze 23/23、maze-settings 35/35、maze-mouselook 29/29、maze-lobby3d 9/9、maze-online-view 23/23。

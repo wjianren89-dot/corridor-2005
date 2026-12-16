@@ -29,6 +29,49 @@
   <div id="mz-popup"></div>
   <div id="mz-face"><canvas id="mz-face-c" width="320" height="180"></canvas></div>
 
+  <!-- ESC 選單（聯機中：繼續遊戲 / 選項設置 / 操作說明 / 離開房間；聯機不會暫停世界） -->
+  <div id="mz-pause" aria-hidden="true">
+    <div class="mz-pause-panel">
+      <div class="mz-pause-tag"><i></i>PAUSED<span>·</span>聯機中</div>
+      <h2>暫 停</h2>
+      <div class="mz-pause-rule"></div>
+
+      <div class="mz-pause-view" data-view="menu">
+        <p class="mz-pause-note">走廊不會等你 —— 其他人還在走。</p>
+        <div class="mz-pause-menu" role="menu" aria-label="暫停選單">
+          <button class="mz-pm-item mz-pm-primary" id="mz-pm-resume" role="menuitem" data-desc="回到走廊。其他人還在等你。"><i>01</i><span>繼 續 遊 戲</span><em>Esc</em></button>
+          <button class="mz-pm-item" id="mz-pm-settings" role="menuitem" data-desc="調整畫面、聲音、操作、遊戲與無障礙設定。"><i>02</i><span>選 項 設 置</span></button>
+          <button class="mz-pm-item" id="mz-pm-help" role="menuitem" data-desc="查看操作按鍵與通關提示。"><i>03</i><span>操 作 說 明</span></button>
+          <button class="mz-pm-item mz-pm-danger" id="mz-pm-leave" role="menuitem" data-desc="離開這一局，回到大廳。這一局無法中途回到原位。"><i>04</i><span>離 開 房 間</span></button>
+        </div>
+        <p class="mz-pause-desc" id="mz-pause-desc">↑ ↓ 選擇 · Enter 確認 · Esc 繼續</p>
+      </div>
+
+      <div class="mz-pause-view" data-view="help">
+        <div class="mz-pause-cap">操 作 說 明</div>
+        <ul class="mz-pause-keys">
+          <li><b>W A S D</b> 移動 · <b>Shift</b> 奔跑 · <b>滑鼠</b> 移動即轉視角</li>
+          <li><b>F</b> 手電筒 · <b>E</b> 拾取 / 按住合閘 / 救援</li>
+          <li><b>1–8</b> 預設喊話 · <b>Q</b> 展示照片碎片</li>
+          <li><b>[ ]</b> 或 <b>- =</b> 調整視角靈敏度</li>
+          <li><b>Esc</b> 開啟 / 關閉選單 · <b>↑ ↓</b> 選擇 · <b>Enter</b> 確認</li>
+          <li>四個供電區各有一個閘箱，<b>按住 6 秒</b>才通電；同時最多亮 2 區。</li>
+        </ul>
+        <div class="mz-pause-menu">
+          <button class="mz-pm-item mz-pm-primary" id="mz-pm-help-back"><i>←</i><span>返 回 暫 停 選 單</span></button>
+        </div>
+      </div>
+
+      <div class="mz-pause-view" data-view="confirm">
+        <p class="mz-pause-note">離開房間？<br><b>你將回到大廳，這一局無法中途回到原位。</b></p>
+        <div class="mz-pause-menu mz-pause-menu-row">
+          <button class="mz-pm-item mz-pm-primary" id="mz-pm-leave-no"><i>←</i><span>取 消</span></button>
+          <button class="mz-pm-item mz-pm-danger" id="mz-pm-leave-yes"><span>確 認 離 開</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="mz-screen">
     <!-- 動態封面氛圍層：待機時作為背景，進入遊戲後隨 #mz-screen.hide 一起隱藏 -->
     <div class="mz-cover" aria-hidden="true">
@@ -80,7 +123,7 @@
 
       <div class="mz-keys">
         <b>WASD</b> 移動　<b>滑鼠</b> 移動即轉視角（免按鍵；點畫面鎖定可無邊界）　<b>Shift</b> 奔跑　<b>F</b> 手電　<b>E</b> 拾取／按住合閘／救援
-        <br><b>1–8</b> 預設喊話　<b>Q</b> 展示照片碎片　<b>[ ]</b> 轉視角靈敏度　<b>Esc</b> 釋放滑鼠
+        <br><b>1–8</b> 預設喊話　<b>Q</b> 展示照片碎片　<b>[ ]</b> 轉視角靈敏度　<b>Esc</b> 選單（繼續 / 選項 / 離開房間）
       </div>
       <div class="mz-notes">
         走廊淨寬 2.32m，只能一個人通過。<br>
