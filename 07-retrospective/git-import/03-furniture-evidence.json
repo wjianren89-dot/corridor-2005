@@ -1,0 +1,51 @@
+{
+  "stage": "03-furniture-evidence",
+  "historical_date_label": "2026-10-20",
+  "import_started_at": "2026-11-12T00:14:30+08:00",
+  "kind": "retrospective archive import; not an original historical commit",
+  "notes": "仅导入可验证的网页和部分源码；该阶段未找到独立的完整源码归档。",
+  "evidence": [
+    {
+      "source": "work/project004-三维家居软装交互展示/06-temp/app-before-layouts.js",
+      "repo_path": "07-retrospective/history-evidence/styles-2026-10-20/app-before-layouts.js",
+      "sha256": "beb1b9e2be4f71f28322df9b498b6e628f52ea7953771c3d91feb4f8a5a95333",
+      "bytes": 31179,
+      "file_mtime": "2026-10-20T16:14:08.340333+08:00"
+    },
+    {
+      "source": "work/project004-三维家居软装交互展示/06-temp/template-before-layouts.html",
+      "repo_path": "07-retrospective/history-evidence/styles-2026-10-20/template-before-layouts.html",
+      "sha256": "6cf0c9d049ef3cf4e1aa5b5552145b0ce0c4a4697de96375b10579b0d57bc1c9",
+      "bytes": 11484,
+      "file_mtime": "2026-10-20T16:14:08.341347+08:00"
+    },
+    {
+      "source": "work/project004-三维家居软装交互展示/06-temp/index-before-layouts.html",
+      "repo_path": "07-retrospective/history-evidence/styles-2026-10-20/index-before-layouts.html",
+      "sha256": "763f0becad75d15c96c61e1a6cb55d8c75c92b238beb6bc67cf1c9376feaff5c",
+      "bytes": 603137,
+      "file_mtime": "2026-10-20T16:14:58.424093+08:00"
+    },
+    {
+      "source": "outputs/project004-三维家居软装交互展示/家具款式参考与模型清单.md",
+      "repo_path": "07-retrospective/history-evidence/styles-2026-10-20/家具款式参考与模型清单.md",
+      "sha256": "1a3a7a80fae3bc6ec1dd07f178c1a09a0e2a355ea68cfbb6a1f65417e14c21b5",
+      "bytes": 5194,
+      "file_mtime": "2026-10-20T16:20:05.109162+08:00"
+    },
+    {
+      "source": "outputs/project004-三维家居软装交互展示/五种风格家具预览.png",
+      "repo_path": "07-retrospective/history-evidence/styles-2026-10-20/五种风格家具预览.png",
+      "sha256": "d47f32e853d726f1713721056153cdd7509fb237db3d5d4cd02bd7c9a828ad02",
+      "bytes": 423250,
+      "file_mtime": "2026-10-20T16:21:13.017690+08:00"
+    },
+    {
+      "source": "work/project004-三维家居软装交互展示/07-retrospective/风格扩充记录.md",
+      "repo_path": "07-retrospective/history-evidence/styles-2026-10-20/风格扩充记录.md",
+      "sha256": "5a6fb2c9f9716eb9e586d1369aab986f29e9f8b2f9d5b24f1196858090a5df0d",
+      "bytes": 609,
+      "file_mtime": "2026-10-20T16:21:13.037112+08:00"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Keep working caches and sensitive local configuration out of history.
 /06-temp/
+# VibeHub 部署目錄的 index.html 由 02-source/build-vibehub.cjs 生成，不重複入庫
+/vibehub-dist/index.html
 **/node_modules/
 **/.cache/
 .env

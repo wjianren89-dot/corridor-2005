@@ -1,0 +1,471 @@
+{
+  "stage": "04-layouts",
+  "historical_date_label": "2026-10-21",
+  "import_started_at": "2026-11-12T00:14:30+08:00",
+  "kind": "retrospective archive import; not an original historical commit",
+  "notes": "完整归档逐文件导入，保持原始字节；已有测试记录属于原阶段留存结果。",
+  "evidence": [
+    {
+      "source_archive": "outputs/project004-三维家居软装交互展示/完整源码与网页.zip",
+      "archive_sha256": "80229ef3a61ff9e1e52f39667855c55032e74542593e79284993cd822e7bc25e",
+      "member_count": 35,
+      "members": [
+        {
+          "path": "00-overview/项目概览.md",
+          "bytes": 675,
+          "sha256": "0837381c94443c30ba3bd0616434d05d441b9a74d172c57d9b435def554c7d3c",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            50,
+            54
+          ]
+        },
+        {
+          "path": "01-plan/界面计划.md",
+          "bytes": 335,
+          "sha256": "c6880d3877beb4dc77450fe8e6aa2309ed574fb316cb357cdc2a75b119fb3d35",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            10,
+            58
+          ]
+        },
+        {
+          "path": "02-source/app.js",
+          "bytes": 38448,
+          "sha256": "4af0b21197df77dd909083c517d3e47f6a6224b20f35fc723dc91b22976e0248",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            45,
+            56
+          ]
+        },
+        {
+          "path": "02-source/build.cjs",
+          "bytes": 1915,
+          "sha256": "0f302c81e8dccb0fa5302ccb7e6224b7f420a62334b1e49359d09f6fd16921b9",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            39,
+            46
+          ]
+        },
+        {
+          "path": "02-source/floorplans.js",
+          "bytes": 18734,
+          "sha256": "48544e42c1dd8607ddc3d3d0fb71057b476e4b30766835163ad9b28c9d14c4fd",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            43,
+            30
+          ]
+        },
+        {
+          "path": "02-source/index.template.html",
+          "bytes": 14715,
+          "sha256": "5a443e03b1364a4189b2ecbb74f9bd237f9c77665cdd1e60cd1f3b6b514b9a30",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            38,
+            20
+          ]
+        },
+        {
+          "path": "02-source/layouts.css",
+          "bytes": 6339,
+          "sha256": "a13037178a16a0921e25a77d009e8e9fa2e51930460f8ab3c8a0aa1ad099f938",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            44,
+            14
+          ]
+        },
+        {
+          "path": "02-source/package.json",
+          "bytes": 241,
+          "sha256": "61e0dcc96d00b671168727275366ba0efa3a283e2c2b870cadf5227ff5dc6e17",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            47,
+            48
+          ]
+        },
+        {
+          "path": "02-source/style-furniture.js",
+          "bytes": 19562,
+          "sha256": "853db9e55a07b44f32220b02b02800d31c4219dd1a34fde27c495dc1a60d0699",
+          "zip_entry_time": [
+            2026,
+            10,
+            20,
+            16,
+            12,
+            58
+          ]
+        },
+        {
+          "path": "02-source/styles.css",
+          "bytes": 19697,
+          "sha256": "c9a86d2551bcad62a940d9ee16ca7409c827aa18bdc55d589bbdd254442d3047",
+          "zip_entry_time": [
+            2026,
+            10,
+            20,
+            16,
+            14,
+            54
+          ]
+        },
+        {
+          "path": "02-source/vendor/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            12
+          ]
+        },
+        {
+          "path": "02-source/vendor/three.module.js",
+          "bytes": 1314681,
+          "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            14
+          ]
+        },
+        {
+          "path": "02-source/vendor/controls/OrbitControls.js",
+          "bytes": 32134,
+          "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            14
+          ]
+        },
+        {
+          "path": "02-source/vendor/geometries/RoundedBoxGeometry.js",
+          "bytes": 4625,
+          "sha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            14
+          ]
+        },
+        {
+          "path": "03-tests/interaction.cjs",
+          "bytes": 6520,
+          "sha256": "49fb99f9457874ccd7c7031927d52fa1e0e1731b955dc6970f3c44edea132d1d",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            47,
+            48
+          ]
+        },
+        {
+          "path": "03-tests/layout-results.json",
+          "bytes": 3059,
+          "sha256": "648b92d1a4f90b81ff5506fdaa1f1ef8b02eb7877f067bb527027be13c98ad4d",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            48,
+            14
+          ]
+        },
+        {
+          "path": "03-tests/layouts.cjs",
+          "bytes": 9143,
+          "sha256": "e9a47f40423eb5e4ffafdd176c7b3a5709423989c1b4c631ff6df9839f4fc0c9",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            41,
+            58
+          ]
+        },
+        {
+          "path": "03-tests/preview.cjs",
+          "bytes": 1314,
+          "sha256": "1c1c4a3d18e57e136086758d189e9e0dae82749bdf2335d451a1c845dfce27cc",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            12,
+            14
+          ]
+        },
+        {
+          "path": "03-tests/style-test-results.json",
+          "bytes": 4857,
+          "sha256": "805069bbfcb241bedace951379b8049f30de450e7001035f85cacedcc543f521",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            50,
+            48
+          ]
+        },
+        {
+          "path": "03-tests/styles.cjs",
+          "bytes": 7460,
+          "sha256": "b18b9c182396382372442f204e61d9ac03a586b856d75d40bf95d685d75c2805",
+          "zip_entry_time": [
+            2026,
+            10,
+            20,
+            16,
+            16,
+            38
+          ]
+        },
+        {
+          "path": "03-tests/test-results.json",
+          "bytes": 720,
+          "sha256": "0a51d711a3c815d12339bc36d9fbb35848392129d4a61cbc5982e527b6febe2f",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            48,
+            12
+          ]
+        },
+        {
+          "path": "03-tests/交付验证记录.json",
+          "bytes": 10126,
+          "sha256": "808c703ca1aa77fbca645e0ce37abe604ef1fa269a15297b409dd39109a893cf",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            50,
+            54
+          ]
+        },
+        {
+          "path": "04-docs/使用说明.md",
+          "bytes": 3983,
+          "sha256": "a45867a0a496f42d5fde5da98d1b99fb580c1f2b134dc03924de9603318cf98b",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            47,
+            48
+          ]
+        },
+        {
+          "path": "04-docs/家具款式参考与模型清单.md",
+          "bytes": 5194,
+          "sha256": "1a3a7a80fae3bc6ec1dd07f178c1a09a0e2a355ea68cfbb6a1f65417e14c21b5",
+          "zip_entry_time": [
+            2026,
+            10,
+            20,
+            16,
+            20,
+            4
+          ]
+        },
+        {
+          "path": "04-docs/户型库与Loft设计说明.md",
+          "bytes": 2384,
+          "sha256": "dc6ae7a9eebadda27c6067cee232d051329b31e17a6e9340cff227a5a99ee681",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            47,
+            48
+          ]
+        },
+        {
+          "path": "05-delivery/index.html",
+          "bytes": 637784,
+          "sha256": "c4143fad0273204ee2fe17849c82dc51fd1ab11ba6595988e9afbdb93db6ed09",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            47,
+            48
+          ]
+        },
+        {
+          "path": "05-delivery/Loft回廊界面.png",
+          "bytes": 405340,
+          "sha256": "5b4fc32e71cc003318c25dfdb5a23d5707ae1c5945feb3026e6c3b4fc35aa66f",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            49,
+            8
+          ]
+        },
+        {
+          "path": "05-delivery/Loft户型选择.png",
+          "bytes": 274811,
+          "sha256": "6974dd316f48862bfdfbc349731808703adaea843ff00cec0cdb71218a7543a9",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            49,
+            8
+          ]
+        },
+        {
+          "path": "05-delivery/五种风格家具预览.png",
+          "bytes": 423250,
+          "sha256": "d47f32e853d726f1713721056153cdd7509fb237db3d5d4cd02bd7c9a828ad02",
+          "zip_entry_time": [
+            2026,
+            10,
+            20,
+            16,
+            21,
+            12
+          ]
+        },
+        {
+          "path": "05-delivery/使用说明.md",
+          "bytes": 3983,
+          "sha256": "a45867a0a496f42d5fde5da98d1b99fb580c1f2b134dc03924de9603318cf98b",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            47,
+            48
+          ]
+        },
+        {
+          "path": "05-delivery/六种Loft户型预览.png",
+          "bytes": 1080527,
+          "sha256": "c7a9d1c0c8d3eb491890a9cb09430bad413c882ecfa0ce348698217c5d36c232",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            50,
+            52
+          ]
+        },
+        {
+          "path": "05-delivery/十五种户型总览.png",
+          "bytes": 2501331,
+          "sha256": "d2d427976ec7e20bfd3e42fa2ecd60226d2b4eb6860d7471d49f297020974fb1",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            50,
+            54
+          ]
+        },
+        {
+          "path": "05-delivery/界面预览.png",
+          "bytes": 385689,
+          "sha256": "af3e0dffb9092e33a47439076feb89674f1c8b07b8d2feea8da6a4379d64ae4b",
+          "zip_entry_time": [
+            2026,
+            10,
+            21,
+            17,
+            48,
+            12
+          ]
+        },
+        {
+          "path": "07-retrospective/开发与验证记录.md",
+          "bytes": 746,
+          "sha256": "c1fdc01b082ddb677a7e2a0460c19de812bc71b19c0a459cd0c1aeb509fa7f83",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            12,
+            10
+          ]
+        },
+        {
+          "path": "07-retrospective/风格扩充记录.md",
+          "bytes": 609,
+          "sha256": "5a6fb2c9f9716eb9e586d1369aab986f29e9f8b2f9d5b24f1196858090a5df0d",
+          "zip_entry_time": [
+            2026,
+            10,
+            20,
+            16,
+            21,
+            12
+          ]
+        }
+      ]
+    }
+  ]
+}

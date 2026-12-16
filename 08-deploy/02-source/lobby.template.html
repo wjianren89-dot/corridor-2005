@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="dark">
+<title>長廊 · 2005 ─ 恐怖迷宮</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{--cover-img:url("data:image/jpeg;base64,__LOBBY_COVER_B64__")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#040504;color:#d8d2c0;overflow:hidden;
+  font-family:"Songti SC","STSong","Noto Serif TC","SimSun",serif}
+.cv{position:fixed;inset:-4%;z-index:0;background:var(--cover-img) center/cover no-repeat;
+  filter:saturate(1.05) contrast(1.06) brightness(1.12);animation:cvDrift 24s ease-in-out infinite alternate}
+@keyframes cvDrift{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.09) translateY(-1.6%)}}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,.14) 0%,rgba(0,0,0,.58) 62%,rgba(0,0,0,.9) 100%),
+             linear-gradient(180deg,rgba(20,2,2,.26),transparent 40%,transparent 66%,rgba(10,1,1,.48))}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.16;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.5) 3px,rgba(0,0,0,.5) 4px)}
+.lobby{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 22px 54px;text-align:center;animation:rise .8s cubic-bezier(.16,.84,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{font:10px/1.4 "Courier New",monospace;letter-spacing:.42em;color:#7d8c7a;margin:0 0 18px}
+.title{margin:0;font-size:clamp(46px,9vw,104px);font-weight:900;letter-spacing:.08em;text-indent:.08em;
+  line-height:1.05;background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='5' seed='9' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.16  0 0 0 0 0.02  0 0 0 0 0.01  0 0 0 -2.2 1.5'/></filter><rect width='100%25' height='100%25' fill='%23a82016'/><rect width='100%25' height='100%25' filter='url(%23c)' opacity='0.85'/></svg>"),
+    linear-gradient(180deg,#c8321f 0%,#a82016 34%,#7c1710 66%,#4e0d09 100%);
+  background-blend-mode:multiply,normal;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.8px rgba(38,5,3,.9);
+  text-shadow:2px 2px 0 rgba(120,22,14,.9),5px 6px 0 rgba(38,5,3,.72),0 0 44px rgba(168,32,22,.32)}
+.title span{font-size:.52em;color:#a82016;-webkit-text-fill-color:#a82016;margin:0 .06em;vertical-align:.08em}
+.sub{margin:12px 0 0;font-size:clamp(13px,1.6vw,17px);letter-spacing:.22em;color:#b8ae97}
+.sep{width:88px;height:1px;margin:24px auto 20px;background:linear-gradient(90deg,transparent,rgba(200,160,120,.55),transparent)}
+.lead{margin:0 0 28px;max-width:620px;font-size:14px;line-height:2;color:rgba(206,197,178,.76);letter-spacing:.04em}
+.acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;
+  min-width:196px;padding:14px 22px;border:1px solid rgba(214,150,120,.42);
+  background:linear-gradient(180deg,rgba(122,26,20,.94),rgba(74,12,10,.96));
+  color:#f2e6cc;font:600 15px/1.5 inherit;letter-spacing:.16em;
+  box-shadow:0 12px 34px rgba(0,0,0,.6);transition:transform .16s,filter .16s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.16)}
+.btn small{font:11px/1.4 "Courier New",monospace;letter-spacing:.08em;color:rgba(232,214,190,.62)}
+.btn.net{border-color:rgba(127,224,138,.5);color:#d8f0dc;
+  background:linear-gradient(180deg,rgba(20,74,38,.95),rgba(8,38,20,.97))}
+.btn.set{background:linear-gradient(180deg,rgba(46,50,42,.95),rgba(22,26,20,.97));
+  border-color:rgba(190,198,150,.42);color:#e6e2c8}
+.hint{margin:26px 0 0;font:11px/1.8 "Courier New",monospace;letter-spacing:.1em;color:rgba(160,168,150,.6)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;gap:14px;
+  padding:10px 22px;font:10px/1.4 "Courier New",monospace;letter-spacing:.18em;
+  color:rgba(150,158,140,.55);background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+@media(max-width:620px){.foot span:nth-child(2){display:none}.btn{min-width:44vw}}
+/* __LOBBY_SETTINGS_CSS__ */
+</style>
+</head>
+<body>
+<div class="cv"></div><div class="veil"></div><div class="grain"></div>
+<main class="lobby">
+  <p class="kicker">CORRIDOR 2005 · SURVIVAL HORROR</p>
+  <h1 class="title">長廊<span>·</span>2005</h1>
+  <p class="sub">1F 循環殘留層</p>
+  <div class="sep"></div>
+  <p class="lead">走廊還在，出口不在。<br>你以為走過的轉角，只是把你送回原點。</p>
+  <div class="acts">
+    <a class="btn" href="/maze">獨自勘查<small>單機版 · 離線可玩</small></a>
+    <a class="btn net" href="/maze-online">十人聯機<small>共享世界 · 權威伺服</small></a>
+    <button class="btn set" id="lobbySettings">設　定<small>畫面 / 聲音 / 操作 / 遊戲 / 無障礙</small></button>
+  </div>
+  <p class="hint">移動滑鼠即可轉向　·　[ ] 調整靈敏度　·　F 手電筒　·　E 互動</p>
+</main>
+<footer class="foot"><span>長廊 · 2005</span><span>1F 循環殘留層</span><span>2005 / 12 / 31</span></footer>
+<script>
+/* __LOBBY_SETTINGS_JS__ */
+(function(){
+  'use strict';
+  var btn=document.getElementById('lobbySettings');
+  if(window.MZSettings){
+    window.MZSettings.init({onApply:function(){}});
+    if(btn)btn.addEventListener('click',function(){window.MZSettings.show();});
+  }
+})();
+</script>
+</body>
+</html>

@@ -120,8 +120,8 @@ function sha(buf) { return crypto.createHash('sha256').update(buf).digest('hex')
     section('1 · 產物與雙軌共存');
     const solo = fs.readFileSync(path.join(ROOT, '05-delivery/maze.html'));
     const online = fs.readFileSync(path.join(ROOT, '05-delivery/maze-online.html'));
-    // 2026-12-09：加入滑鼠拖曳視角後重建單機版，更新基線哈希
-    ok('單機 maze.html 與當前交付基線一致', sha(solo) === 'b1d0d4ecde4f5b6537e763baac598625d736ba30c9798b871c037f8208ff9976', sha(solo));
+    // 2026-12-16：待機大廳可走動（導航位圖 lobby-nav.json 內聯、lobby3d 鍵盤走位）後重建雙版，更新基線哈希
+    ok('單機 maze.html 與當前交付基線一致', sha(solo) === '90648b4f2d56bd736cbdec74f40391fa9125eac12ed76cdc2b868134ad242531', sha(solo));
     ok('聯機 maze-online.html 存在且 >1MB', online.length > 1000000, online.length + 'B');
     const html = online.toString('utf8');
     ok('聯機單檔零外部引用', !/(src|href)\s*=\s*["'](https?:|\/\/)/i.test(html));
@@ -155,6 +155,39 @@ function sha(buf) { return crypto.createHash('sha256').update(buf).digest('hex')
       new Set(w1.hatches.map(h => h.join(','))).size === w1.hatches.length);
     ok('磁帶數 = 真磁帶 + 假磁帶', w1.tapes.length === 10 + 2, w1.tapes.length);
     ok('牆 AABB 已生成（客戶端與服務端共用）', w1.boxes.length > 500, w1.boxes.length);
+
+    section('2b · 1F 循環殘留層：單機 / 聯機同步守門');
+    /* 2026-12-14 起的要求：兩版必須一起更新。這裡直接驗交付物與共享層，
+     * 任何一版漏掉固定關卡骨架都會紅燈。 */
+    ok('共享層導出 carveLoopLayout', typeof MZ.carveLoopLayout === 'function');
+    var gT = [];
+    for (var ty = 0; ty < 23; ty++) {
+      var trow = [];
+      for (var tx = 0; tx < 23; tx++) trow.push({ n: true, s: true, e: true, w: true, v: false });
+      gT.push(trow);
+    }
+    MZ.carveLoopLayout(gT, 23);
+    ok('固定雙排主走廊導通', gT[10][2].e === false && gT[11][5].e === false && gT[10][19].e === false);
+    ok('固定教室A / 樓梯間骨架導通', gT[2][9].e === false && gT[21][10].n === false);
+    var gT2 = MZ.genMaze(23, MZ.mulberry32(7));
+    MZ.carveLoopLayout(gT2, 23);
+    var dd = MZ.bfsDist(gT2, 23, 0, 0), unreached = 0;
+    for (var di2 = 0; di2 < 23 * 23; di2++) if (dd[di2] < 0) unreached++;
+    ok('carve 只拆牆：529 格仍全連通', unreached === 0, unreached);
+    ok('單機交付物含固定關卡生成器', solo.toString().includes('genLoopMaze'));
+    ok('聯機交付物含固定關卡生成器', html.includes('carveLoopLayout'));
+
+    section('2c · 場景參考層：單機 / 聯機同步守門');
+    /* 2026-12-14 場景參考圖落地：發光紅字 / 成排課桌 / 吊頂格柵 / 樓梯扶手 / CRT。
+     * 兩版都要有，避免只改一版。 */
+    ok('單機交付物含發光紅字紋理', solo.toString().includes('txExamGlyph'));
+    ok('聯機交付物含發光紅字紋理', html.includes('examGlyphTex'));
+    ok('單機交付物含成排課桌與吊頂格柵',
+      solo.toString().includes('2×2 成排課桌') && solo.toString().includes('礦棉板吊頂格柵'));
+    ok('聯機交付物含成排課桌與吊頂格柵',
+      html.includes('2×2 成排課桌') && html.includes('礦棉板吊頂格柵'));
+    ok('單機交付物含樓梯扶手', solo.toString().includes('樓梯間扶手'));
+    ok('聯機交付物含樓梯扶手', html.includes('樓梯間扶手'));
 
     section('3 · 二進位協議與插值');
     const inp = MZ.Proto.packInput(0.5, -0.25, 1.2, 17, 42);

@@ -1,0 +1,250 @@
+{
+  "stage": "02-initial",
+  "historical_date_label": "2026-10-19",
+  "import_started_at": "2026-11-12T00:14:30+08:00",
+  "kind": "retrospective archive import; not an original historical commit",
+  "notes": "完整归档逐文件导入，保持原始字节；已有测试记录属于原阶段留存结果。",
+  "evidence": [
+    {
+      "source_archive": "work/project004-三维家居软装交互展示/06-temp/完整源码与网页-扩充前.zip",
+      "archive_sha256": "86e0ddb73de203767edbacf65e218029572be8989b1f56d7def94a25c0a15c4c",
+      "member_count": 18,
+      "members": [
+        {
+          "path": "00-overview/项目概览.md",
+          "bytes": 585,
+          "sha256": "c54c50d4d0f3049f6a54f78225335fe6a328b04b0ceff1a606b5a96f37569af5",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            10,
+            56
+          ]
+        },
+        {
+          "path": "01-plan/界面计划.md",
+          "bytes": 335,
+          "sha256": "c6880d3877beb4dc77450fe8e6aa2309ed574fb316cb357cdc2a75b119fb3d35",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            10,
+            58
+          ]
+        },
+        {
+          "path": "02-source/app.js",
+          "bytes": 27485,
+          "sha256": "ae7426eb40f067f510fe9ba21fd831eff1c9005ddd2acaf166cd21bf6ff85f9d",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            10,
+            52
+          ]
+        },
+        {
+          "path": "02-source/build.cjs",
+          "bytes": 1598,
+          "sha256": "baf20abf98ddf234086f008f2f6303982d9f05d70468f225a4eae1154a5627ba",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            8,
+            8
+          ]
+        },
+        {
+          "path": "02-source/index.template.html",
+          "bytes": 10105,
+          "sha256": "f5d65732e6f7ae3f1e147d04755f3dc671847a826dfc18f6bedd74cc20c31b79",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            4,
+            12
+          ]
+        },
+        {
+          "path": "02-source/package.json",
+          "bytes": 188,
+          "sha256": "a0ccaa2cf84b58178a36754000869f55769aee865ffb5d0279eff1fec3e92b79",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            7,
+            40
+          ]
+        },
+        {
+          "path": "02-source/styles.css",
+          "bytes": 16549,
+          "sha256": "99e714f976f7ac54cc28039dbcf4bf0b3b931caf21d929038550ca3ccd67cfe5",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            4,
+            14
+          ]
+        },
+        {
+          "path": "03-tests/interaction.cjs",
+          "bytes": 6202,
+          "sha256": "1f60be85cc32aa7fc6d31a5a7df2b2ef8512c2a196c4eaa9705d55a604ebd0bb",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            12,
+            14
+          ]
+        },
+        {
+          "path": "03-tests/preview.cjs",
+          "bytes": 1314,
+          "sha256": "1c1c4a3d18e57e136086758d189e9e0dae82749bdf2335d451a1c845dfce27cc",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            12,
+            14
+          ]
+        },
+        {
+          "path": "03-tests/test-results.json",
+          "bytes": 720,
+          "sha256": "0a51d711a3c815d12339bc36d9fbb35848392129d4a61cbc5982e527b6febe2f",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            11,
+            10
+          ]
+        },
+        {
+          "path": "04-docs/使用说明.md",
+          "bytes": 2683,
+          "sha256": "0bdd500cb7fa4064a0e34e596a7134837529faf8f6771762ff3dcdb3a4a55fa1",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            10,
+            54
+          ]
+        },
+        {
+          "path": "05-delivery/index.html",
+          "bytes": 559981,
+          "sha256": "88d098f07d91af89ac8eb935c9fb65bbc899952126ddd27955c157bccf61e02e",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            11,
+            4
+          ]
+        },
+        {
+          "path": "05-delivery/界面预览.png",
+          "bytes": 308256,
+          "sha256": "9d6660531188a7564573ea8babcc0cbfa6c7afcbef40c8cb78ef135267cd7259",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            11,
+            10
+          ]
+        },
+        {
+          "path": "07-retrospective/开发与验证记录.md",
+          "bytes": 746,
+          "sha256": "c1fdc01b082ddb677a7e2a0460c19de812bc71b19c0a459cd0c1aeb509fa7f83",
+          "zip_entry_time": [
+            2026,
+            10,
+            19,
+            15,
+            12,
+            10
+          ]
+        },
+        {
+          "path": "02-source/vendor/THREE-LICENSE.txt",
+          "bytes": 1081,
+          "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            12
+          ]
+        },
+        {
+          "path": "02-source/vendor/three.module.js",
+          "bytes": 1314681,
+          "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            14
+          ]
+        },
+        {
+          "path": "02-source/vendor/controls/OrbitControls.js",
+          "bytes": 32134,
+          "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            14
+          ]
+        },
+        {
+          "path": "02-source/vendor/geometries/RoundedBoxGeometry.js",
+          "bytes": 4625,
+          "sha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb",
+          "zip_entry_time": [
+            2026,
+            10,
+            16,
+            0,
+            15,
+            14
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,33 +1,25 @@
-# 三维家居软装交互展示系统
+# 《長廊 · 2005》恐怖迷宮
 
-基于 Three.js / WebGL 的计算机图形学课程项目，包含家具交互、15套户型、Loft、灯光与天气展示。
+《長廊 · 2005》是一款 Three.js / WebGL 第一人稱恐怖迷宮遊戲（單機版 + 十人聯機版）。
 
-## 新增：境居任務所（2026-11-30）
+## 快速開始
 
-在原有模型與互動功能上加入家居設計闖關玩法。直接以 Edge 或 Chrome 開啟 [設計闖關版](05-delivery/index-設計闖關版.html)。
+- 大廳：`05-delivery/lobby.html`（或啟動服務端後造訪 `/`）— 動態血腥封面上可選單機、聯機與設定面板。
+- 單機版：`05-delivery/maze.html`（服務端 `/maze`）— 固定 1F 循環殘留層，找磁帶、避開追擊實體、抵達樓梯間。
+- 聯機版：`05-delivery/maze-online.html`（服務端 `/maze-online`）— 最多十人共享權威迷宮。
+- 兩版共用設定面板（五分頁 43 控件）、免按鍵滑鼠轉向（5 檔靈敏度）、五檔畫質與無障礙選項。
+- 完成安裝後在 `08-deploy` 執行 `npm run dev`，瀏覽 `http://localhost:8787/`。
 
-- 三份住戶委託：溫暖新家、雨夜閱讀 Loft、海岸午後聚會。
-- 選購家具、預算限制、任務清單、家具重疊檢查、評分星級及逐關解鎖。
-- 遊戲進度使用獨立本機儲存鍵；原自由編輯入口仍為 `05-delivery/index.html`。
-- 手機版提供「家具商店／任務與設定」面板切換；本次以桌面 Edge 和 390px 瀏覽器視窗驗證，未進行真機觸控驗證。
-- [遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)說明規則、操作與擴充方式。
-- [本次驗證記錄](03-tests/遊戲版驗證說明.md)區分自動測試、畫面檢查與尚未覆蓋範圍。
-- 2026-11-30 新增物件開關互動：雙擊或由右側「物件互動」面板開關燈具與邊櫃，狀態隨獨立存檔保存；不影響原有評分。詳見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之一節。
-- 2026-11-30 新增角色移動與房間探索：委託中按「探索房間」，以 WASD／方向鍵移動、拖曳轉向、E 開門、F 切換視角；門片有鉸鏈開合，牆與家具會阻擋通行。詳見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之二節。
-- 2026-11-30 新增住戶對話樹：按 HUD「住戶對話」或 `T`，與小安、阿澄、海晴對話；可問需求、風格、生活故事與目前缺口， exploring 時走近客廳住戶按 `T` 交談。對話記憶隨獨立存檔保存，不影響評分。詳見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之三節。
-- 2026-11-30 新增 Y2K 復古未來風格。依提供的液態虹彩泡泡與 Frutiger Aero 參考圖製作「虹彩珍珠」與「千禧晴空」：前者淡紫粉藍配虹彩金屬，後者亮藍天空、白雲、青翠家具與透明水晶泡泡。遊戲版預設套用「千禧晴空」，HUD「千禧風格」按鈕可切換還原／重新套用；連同銀鉻、全息、玻璃共五種風格可在[風格預覽頁](05-delivery/index-风格预览.html)比較。都不影響評分與其他功能。詳見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之四節。
+## 說明文件
 
-- 2026-11-30 新增千禧年家具與擺放：風格館加入「千禧復古 · 11款」（泡泡椅、雲朵茶几、熔岩燈、鏡面邊櫃、復古一體機等），HUD「千禧布置」可一鍵放入客廳；家具庫達 47 款，手機改由風格館按鈕操作。模型為獨立簡化造型，不影響原編輯器。詳見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之五節。
+- [恐怖迷宮說明](04-docs/長廊2005_恐怖迷宮說明.md) — 玩法、關卡、雙軌同步與驗證。
+- [1F 循環殘留層規格](04-docs/长廊2005-1F循环残留层-升级版迷宫规格.md) — 關卡地圖與 Blender 尺寸。
 
-- 2026-11-30 千禧家具改為精細曲面建模：以旋轉體、掃掠管、圓角盒、有機變形球與合併幾何取代立方體堆砌，共 280 個部件／10.6 萬三角面，裸立方體 0 個；縮圖改為依包圍盒自適應取景。新增 `03-tests/y2k-detail.cjs`（7 組）與家具圖鑑、單件特寫。詳見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之六節。
+---
 
-- 2026-12-01 新增設計工具箱與 12 款軟件圖鑑：HUD／手機分頁「設計工具」可開圖鑑（搜尋、六類篩選、詳情、官網）與四項工具（2D／3D 聯動平面圖、購物清單 CSV、一鍵效果圖 PNG、戶型模板）。原文見[線上室內設計軟體資料](04-docs/線上室內設計軟體資料.md)，操作見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之七節。
+## 舊版歸檔：設計闖關與室內展示（2026-11-30 起，僅供歷史查閱）
 
-- 2026-12-01 移植 GitHub 開源演算法與對話腳本：新增 `game-geometry.js`（SAT／OBB 碰撞、淨距、吸附、BOM），探索採 8 cm 門洞餘量與 OBB 家具障礙，對話升級為可記憶條件的腳本 v2；工具箱可吸附家具、檢查淨距、匯出分組 BOM／設計 JSON，並瀏覽五種開源布局參考。調研見[GitHub 相關代碼調研](04-docs/GitHub_相关代码调研.md)，操作見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之八節。
-
-- 2026-12-01 移植 GitHub 環境／背景設計：新增 `game-atmosphere.js`，把 Three.js 官方 Sky 大氣散射與環境光照、輕量後製（光暈／暗角／暖色調）接進遊戲；天空、雲量、霧與曝光隨時間及天氣連動，千禧風格開關時可完整還原。調研見[GitHub 相關代碼調研](04-docs/GitHub_相关代码调研.md)第六節，操作見[遊玩與開發說明](04-docs/境居任務所_遊玩與開發說明.md)第七之九節。
-
-建置遊戲入口：在 `02-source` 執行 `npm run build:game`（會依序注入 `game-geometry.js`、`game-rules.js`、`game-atmosphere.js` 等模組）；風格預覽用 `npm run build:preview`。此命令使用已存在的離線 `05-delivery/index.html`；若修改原編輯器，先執行原本的 `npm run build`。
+以下為本專案早期的家居設計關卡與三維展示紀錄，已非現行主線；新版 `長廊 · 2005` 已全面取代其入口與品牌。
 
 ## Git历史说明
 
@@ -56,7 +48,7 @@ git show archive/initial-v1.0.0:02-source/package.json
 git diff archive/lighting-v1.3.0 archive/layouts-v1.4.0 -- 02-source/floorplans.js
 ```
 
-2026年11月12日的归档操作仅建立版本管理，没有重新宣称历史浏览器测试为当时的测试结果。2026年11月30日新增游戏版的验证记录另列于上方。游戏版 HUD 现有「千禧风格」「Y2K氛围：开/关」「1984：开/关」与「场景：原味/西部1984/哥谭/复古未来」四个视觉按钮；前两者分别切换 Chrometide 渐变天空/CRT 后制与 1984 城市条纹落日/霓虹剪影，后者循环切换三组抖音参考风格（同时改变天空、背景剪影、室内染色与后制），详见 `04-docs/境居任務所_遊玩與開發說明.md`，验证见 `03-tests/environment.cjs`。
+2026年11月12日的归档操作仅建立版本管理，没有重新宣称历史浏览器测试为当时的测试结果。2026年11月30日新增游戏版的验证记录另列于上方。游戏版 HUD 现有「千禧风格」「Y2K氛围：开/关」「1984：开/关」与「场景：原味/西部1984/哥谭/复古未来」四个视觉按钮；前两者分别切换 Chrometide 渐变天空/CRT 后制与 1984 城市条纹落日/霓虹剪影，后者循环切换三组抖音参考风格（同时改变天空、背景剪影、室内染色与后制），详见 `04-docs/长廊2005-旧版设计与开发归档.md`，验证见 `03-tests/environment.cjs`。
 
 ## 開源着色器堆疊（2026-12-03）
 
@@ -80,7 +72,7 @@ git diff archive/lighting-v1.3.0 archive/layouts-v1.4.0 -- 02-source/floorplans.
 
 线上地址 `https://jingju-design-studio.app.workbuddy.host/?sharecode=FZ24MLU4MB`，**必须带 sharecode**，否则会被平台「链接不完整」页拦下。本地预览 `http://localhost:8787/`（无 base path）。
 
-双击 `08-deploy/start.bat` 即可一键启动：自动定位工程目录、直接用 `node` 绕开本机 PowerShell 执行策略对 `npm.ps1` 的拦截、检测端口已监听则只打开浏览器不重复启动，支持 `PORT` 与 `JINGJU_NO_BROWSER=1`。`package.json` 另加 `dev` 别名（`start` 不变）。PowerShell 中请用 `npm.cmd` 或 `.\start.bat`，不要直接调用 `npm`。原 `07-server/`（Express 版）保留为本地开发版。
+双击 `08-deploy/start.bat` 即可一键启动：自动定位工程目录、直接用 `node` 绕开本机 PowerShell 执行策略对 `npm.ps1` 的拦截、检测端口已监听则只打开浏览器不重复启动，支持 `PORT` 与 `CORRIDOR_NO_BROWSER=1`。`package.json` 另加 `dev` 别名（`start` 不变）。PowerShell 中请用 `npm.cmd` 或 `.\start.bat`，不要直接调用 `npm`。原 `07-server/`（Express 版）保留为本地开发版。
 
 ## 创意层：撤销／重做、每日灵感盲盒、成就（2026-12-07）
 
@@ -100,7 +92,7 @@ git diff archive/lighting-v1.3.0 archive/layouts-v1.4.0 -- 02-source/floorplans.
 
 亮天空曾让画布浮层小字降到 3.47:1，已在 `game-summer.css` 加 `body[data-summer="on"]` 作用域的深色底衬修回，对比度 8/8 全过。验证 `03-tests/summer.cjs` 8 项，完整 **24/24 回归全过**，截图 `90-summer-afternoon.png`、`92-summer-character.png`，校验值见 `MANIFEST-SHA256-夏日2005最終版.json`。原编辑器四核心文件未变动。
 
-> 环境提示：C 盘曾写满（0 字节），测试截图通过 `JINGJU_SHOT_DIR` 与 `NODE_OPTIONS=--require D:/42629/jingju-shot-shim.cjs` 导向 D 盘，项目 `06-temp` 旧截图已移动备份到 `D:\42629\jingju-backup\06-temp`（未删除）。建议清理 C 盘后再做大规模构建。
+> 环境提示：C 盘曾写满（0 字节），测试截图通过 `CORRIDOR_SHOT_DIR` 与 `NODE_OPTIONS=--require D:/42629/corridor-shot-shim.cjs` 导向 D 盘，项目 `06-temp` 旧截图已移动备份到 `D:\42629\jingju-backup\06-temp`（未删除）。建议清理 C 盘后再做大规模构建。
 
 ## 角色卡司：参考影片的 4 个角色做成游戏内 3D 模型（2026-12-08）
 
@@ -212,35 +204,126 @@ QA：`03-tests/character-cast.cjs` 在屋外摄影棚逐角色拍正面／3-4 �
 
 ---
 
-## 新增：十人聯機《長廊 · 2005》（2026-12-09）
+## 追加：十人联机《長廊 · 2005》（2026-12-09）
 
-本包已同步完整聯機版，可直接啟動：
+单机恐怖迷宫之上，新增了一套 **10 人以内线上合作恐怖闯关**，与单机版双轨并存、互不干扰。
+
+### 入口与产物
+
+| | 单机版 | 联机版 |
+|---|---|---|
+| 入口 | `/maze`，或直接双击 `05-delivery/maze.html` | `/maze-online`（需启动服务端） |
+| 文件 | `05-delivery/maze.html` 10,726,005 B，SHA256 `90648b4f2d56bd736cbdec74f40391fa9125eac12ed76cdc2b868134ad242531` | `05-delivery/maze-online.html` 10,697,237 B，SHA256 `290bc5e76918db7192747206eed391645cd69a65a95293b2d0d8b978f3bbd4ef` |
+| 网络 | 零外部请求、`file://` 可玩 | 零外部资源请求，但需要 `/ws/maze` WebSocket |
+| 构建 | `node 02-source/build-maze.cjs` | `node 02-source/build-maze-online.cjs` |
+
+启动：`node 07-server/server.js` → `http://127.0.0.1:8787/maze-online`。大厅可建房（6 位房间码）／加入／快速加入／「独自勘查（单机）」，**单机无任何门槛**。
+
+### 主理人已裁定的三项
+
+- **人数上限 10**：`MAX_PLAYERS = 10`，第 11 人拒绝；3/5/8/10 四档自动缩放迷宫尺寸、怪物数、物资数。
+- **单机保留但无门槛**：大厅一键直达。2026-12-14 起**两版同步**代入固定「1F 循环残留层」关卡骨架（见 `04-docs/长廊2005-1F循环残留层-升级版迷宫规格.md`）：单机版由 `genLoopMaze()` 生成，联机版由共享层 `carveLoopLayout()` 生成，按 23×23 基准等比映射到 15/19/23/27 四档网格；联机版在其上叠加分区、闸门、集结厅与物资分配。此后任何关卡/玩法/视觉更新都必须两版一起改、一起构建、一起部署。
+- **语音**：主理人选择外挂 Discord；**v1 实际不做实时语音**，只做 8 条预设喊话 + 8m 距离气泡 + 3m 照片展示。原因是无距离衰减的常亮语音会抹平「分开走」的恐惧来源。Discord 集成与 WebRTC 邻近语音列 v2 —— 这是本版**唯一与选择表单不一致**的地方，详见 `04-docs/玩法侧-10人联机合作改造方案.md` 附录 §2。
+
+### 技术骨架
+
+- **服务端权威**：`07-server/maze-net/maze-room.js`，20Hz tick。位置／朝向／电量／手电／怪物／闸箱／物资／出口判定全在服务端；客户端只发 10B input 与低频事件。
+- **零新增依赖**：`ws-mini.js` 手写 RFC6455 最小实现（握手、text/bin 帧、分片、ping/pong、粘包半包），`07-server/package.json` 仍只有 express。
+- **确定性世界**：`02-source/maze-shared.js` 同一份 UMD 代码被 Node 与浏览器共用，用房间 seed 两端复算同一张迷宫。Voronoi 多源 BFS 分区、区界封堵、出口 3×3 集结厅、拓扑变更后重跑 `bfsDist`。48 组种子验证通过。
+- **二进制协议 + 插值**：`packInput` 固定 10B；10 人快照 146B（预算 <150B）；客户端 `Vault(3)` 以 100ms 延迟插值远端玩家与怪物，思路借 `geckosio/snapshot-interpolation`（BSD-3）。
+- **灯光铁律**：固定 3 盏 `PointLight` 逐帧移动、绝不增删（避免 shader 重编译）。本机手电 = 2 盏 SpotLight + additive 体积光锥 mesh；远端玩家只用假光锥，0 真光源。浏览器实测 `pointLights === 3`。
+
+### 参考的风格与开源
+
+主理人指定的 `The Corridor`（Three.js 第一人称心理恐怖）风格已移植四项：体积光手电筒（Fresnel / axialFade / shaftNoise shader）、35mm VHS 分级（5 组 grain / scanline / aberration / vignette / redHell / 时间码）、6 片撕碎照片（改为联机「3m 内可见队友那一片」）、5 种变异走廊循环（由 `everPowered` 全房推进）。另外借 `pacify`（MIT）的 20Hz 结构、`Unknown-Hotel`（MIT）的感知 context。取回清单见 `02-source/vendor-oss/fetch-report.json`，许可证说明内嵌在源码头部。
+
+### 玩法要点
+
+四区供电，闸箱**按住 6 秒**通电，期间本人手电强制熄灭；同时通电上限 2 区 —— 你要亮，就得让某个人黑。磁带里是撕碎的照片线索，出口条件用 `everPowered`（曾经通电即可）+ 全员到出口 + 无人倒地 + 磁带数达标。倒地可救每人 1 次、2 人按住 5 秒、90 秒 bleedout 后观战。怪物瞬移要求「出发格与落地格都无人可见」+ 全局 2.5s 最小间隔。
+
+**v2 未做**：双人抬运（仅留 `F.CARRYING` 位）、荧光路标、私有地图、观战相机、实时语音、Discord 集成。完整差异台账见两份 `04-docs/` 文档的交付对齐附录。
+
+### 回归
 
 ```
-start.bat                     或直接  node 07-server/server.js
-→ http://localhost:8787/maze-online   十人聯機
-→ http://localhost:8787/maze          單機離線（也可直接雙擊 05-delivery/maze.html）
+node 03-tests/server.cjs            # 20 / 20
+node 03-tests/maze.cjs              # 23 / 23
+node 03-tests/maze-y2k.cjs          # 29 / 29
+node 03-tests/maze-net.cjs          # 68 / 68（真实 WebSocket，含 2 人 / 10 人房）
+node 03-tests/maze-online-view.cjs  # 23 / 23（Playwright + Edge 实测 WebGL）
+node 03-tests/maze-mouselook.cjs    # 29 / 29（鼠标视角：Pointer Lock + 免按键直转双路径 + 5 档灵敏度可调）
+node 03-tests/maze-settings.cjs     # 35 / 35（设置面板：两版五分页、43 个控件、实时生效、按键重绑、持久化）
+node 03-tests/maze-examhall.cjs     # 19 / 19（考场层：试卷墙／黑板／荧光灯／灰尘／雾环）
+node 03-tests/maze-chase.cjs        # 21 / 21（追击实体：证件笑脸／CRT 校服／相位故障）
+node 03-tests/maze-lobby3d.cjs      # 9 / 9（3D 等待大厅：单机标题／联机等待共用 FBX 教室 GLB）
+node 03-tests/avatar.cjs            # 29 / 29（8 名学生角色选择 + 待机大厅走位 + 联机 ghost 模型）
 ```
 
-**依賴說明**：本包不含 `node_modules`（沿用既有慣例）。服務端只需 `express` 一個套件，請先在 `07-server/` 執行 `npm install express`，或讓 `NODE_PATH` 指向已安裝 express 的目錄。WebSocket 由 `07-server/maze-net/ws-mini.js` 手寫實作，**不額外需要 `ws` / `colyseus`**。
+### 待機大廳走動（2026-12-16 追加）
 
-### 本包新增／更新的檔案
+主理人要求「讓這個人物在待機大廳裡也可以移動」。現在**單機標題待機**與**聯機等待大廳**的 3D 教室裡，都可以用鍵盤操作自己選的學生走動：
 
-| 分類 | 檔案 |
-|---|---|
-| 交付物 | `05-delivery/maze-online.html`（1,401,199 B，three r170 全量內聯，零外部資源） |
-| 服務端 | `07-server/server.js`、`07-server/maze-net/maze-room.js`、`07-server/maze-net/ws-mini.js` |
-| 共享層 | `02-source/maze-shared.js`（Node 與瀏覽器共用） |
-| 客戶端源碼 | `02-source/game-maze-online.js` / `.css`、`maze-online-hud.html`、`build-maze-online.cjs`、`vendor/three.module.js` |
-| 開源借鑑 | `02-source/vendor-oss/`（`snapshot-interpolation` BSD-3、`pacify` MIT、`Unknown-Hotel` MIT、`argon-games/the-corridor` 風格參考，含 LICENSE） |
-| 回歸 | `03-tests/maze-net.cjs`（56/56）、`03-tests/maze-online-view.cjs`（23/23） |
-| 文件 | `04-docs/玩法侧-10人联机合作改造方案.md`、`04-docs/技術-聯機架構與開源篩選.md` |
+- **操作**：`WASD`／方向鍵走動（以監視器鏡頭為準：`W`／`↑` 往教室前方、`S`／`↓` 往後、`A`／`D` 左右），按住 `Shift` 奔跑。角色會轉向移動方向，依實際速度切換 `Idle`／`Walk`／`Run` 骨骼動畫（步伐節奏隨速度縮放），被課桌擋住時不會原地踏步。
+- **碰撞導航**：`02-source/tools/lobby_nav.py` 由 `horror-lobby.glb` 離線生成 0.15 m 可走位圖 `02-source/lobby-nav.json`（每格 2×2 超取樣，高度帶 0.28–1.72 m 的課桌／椅子／講台／牆／門框算障礙；按半身半徑 0.20 m 膨脹後輸出 base64 位圖，約 2.8 KB，構建時內聯為 `window.__MZ_LOBBY_NAV__`，零外部請求）。執行期角色只查中心所在格，逐小步沿軸滑動，撞到課桌停下、可貼著桌子滑行，不會穿模；可沿課桌間走道走到講台前，再從前門進入後方走廊（走廊盡頭樓梯以硬邊界截斷）。
+- **出生點**：`avatars/avatars.json` 的 `lobby.pos` 改為 `[0.88, 0, 0.60]`（教室走道交匯處、面向鏡頭；原本的 `[1.15, 1.55]` 站在課桌裡），配置若誤落在障礙格會自動吸附到最近可走格。
+- **不打擾遊戲**：只在 3D 大廳啟用時接管走動鍵；焦點在輸入框／文字域或設定面板開啟時不接管（在代號欄打字不會讓角色走動）；換角色留在原地不重置；開局後大廳退場立即放開所有按鍵，WASD 交還給迷宮。兩版面板的角色列下方各加一行「WASD／方向鍵 在教室走動 · 按住 Shift 奔跑」提示。
+- **回歸**：`03-tests/avatar.cjs` 29/29（走動 13 項：出生點在可走格、D 右走 Walk＋面向 +X、撞課桌停住不穿模、Shift+W Run＋速度 >2＋往 -Z、方向鍵←走 -X、整段不離可走格、換角色留在原地、開局後不接管 WASD、輸入框打字不誤走、聯機房主與加入者都能走且 players 廣播不受影響；以及原有 chip／預設水手服／即時換人／localStorage／ghost SkinnedMesh＋Idle／身高／零外部請求／無 JS 例外）。headless 軟體渲染只有約 5 fps，測試以逐幀取樣的歷史做斷言，不依賴固定毫秒數。
 
-### 房間與操作
+### 鼠标视角（2026-12-09 追加）
 
-- 大廳：填代號 → 建立房間（6 位房間碼）／輸入房間碼加入／留空快速加入／「獨自勘查（單機）」。上限 10 人。
-- 按鍵：`WASD` 移動、**滑鼠轉視角（點畫面鎖定／按住左鍵拖曳皆可）**、`Shift` 奔跑、`F` 手電、`E` 拾取／按住合閘／救援、`1–8` 預設喊話、`Q` 展示照片碎片、`Esc` 釋放滑鼠。
-- 四區供電：閘箱**按住 6 秒**通電，期間本人手電強制熄滅；同時最多亮 2 區。出口條件用 `everPowered` + 全員到出口 + 無人倒地 + 磁帶數達標。
-- 語音：**v1 不做即時語音**，僅 8 條預設喊話 + 8m 距離氣泡（外掛 Discord／WebRTC 鄰近語音列 v2）。此為與需求表單唯一不一致處，理由見 `04-docs/玩法侧-10人联机合作改造方案.md` 附錄 §2。
+两版都支持两条转视角路径，任一环境下鼠标都能用：
+1. **Pointer Lock 主路径**：点击画面锁定鼠标后直接移动（headless 实测可用）。
+2. **拖拽兜底**：锁定失败（`file://`／iframe／浏览器策略拒绝）时，**按住左键拖动画面**即可转视角——`mousemove` 不再硬性要求 `pointerLockElement`。单机版同时修正了「从未锁定成功却按 Esc/失焦就误暂停」的问题（只有锁定成功后释放才暂停）。两版 HUD 均补上提示。
 
-2026-12-09 加入滑鼠視角（Pointer Lock + 拖曳兜底）後兩版已重建：`maze.html` SHA256 `b1d0d4ecde4f5b6537e763baac598625d736ba30c9798b871c037f8208ff9976`，`maze-online.html` SHA256 `0b24d3464f6406b347cd07c2aa6815166240fe26594a7d1250408cd34f4aa2f8`。新增回歸 `03-tests/maze-mouselook.cjs`（18/18）驗證兩條轉視角路徑。完整規格與回歸結果見專案根 `README.md` 與兩份 `04-docs/` 文件。
+`maze-mouselook.cjs` 用 Playwright 真实鼠标事件分别验证两条路径：Pointer Lock 可用时直接以位移转向；注入脚本强制 `requestPointerLock` 失败后，**全程不按下任何鼠标键**、只移动鼠标也必须改变 yaw/pitch（右移 yaw 减／下移 pitch 减）。同时验证相机跟随、锁定失败不误暂停、旧的按住拖曳状态仍向后相容、全程零 JS 例外。另验证 5 档灵敏度系统：预设第 3 档 `0.0030`（较旧版 `0.0022` 更跟手），`[` `]` 或 `-` `=` 实时切换（HUD 显示 `n/5`），相同位移在高档产生更大转向幅度；单机与联机版均有免按键转向断言。
+
+`maze-settings.cjs` 验证两版都内联了共用设置模块：入口按钮、五个分页、43 个控件、分页不溢出、FOV 滑杆即时写入相机、开关切换、按键重新绑定、确定后写入 `localStorage`、Esc 关闭，全程零 JS 例外。设置面板由 `02-source/game-settings.js` + `game-settings.css` 提供，构建时内联进两版单文件，仍保持零外部请求；FOV、画质、雾、颗粒、按键、灵敏度、音量、字幕、色盲模式、减少闪烁／晃动、关闭突脸、难度与追击强度均接到实际逻辑，解析度／全屏／垂直同步受浏览器权限限制，作为偏好保存在配置中。
+
+`maze-online-view.cjs` 会输出 4 张截图到 `D:/42629/jingju-maze/online-*.png`（大厅／走廊／红廊／突脸），并校验：WebGL 真的在画、体积光锥 opacity、固定 3 盏灯、两端同种子、两端快照一致、房主唯一性、开局无秒杀、flash 权威、LOOP 03 分级与时间码、8m 气泡距离衰减、6 片照片、突脸、全程零 JS 例外。
+
+### 考場層：2006 中式大學教室（2026-12-10 追加）
+
+按提示词落地了一层「被紅筆改寫」的考場景象，单机与联机两版共用同一套视觉规格：
+
+- **試卷牆**：Canvas 程序化生成 512×512 发黄试卷贴图，层层叠叠、红笔重复同一名字「李秀蘭」与不及格分数「38」，含涂改叉与锯齿撕边；深处墙面用一个 InstancedMesh 全覆盖（1 draw call），起点方圆 4 格内保留原样以保护亮度基线。
+- **黑板**：疯狂重叠的粉笔字，不断重复「你被改寫了」。
+- **舊木課桌**：4 间深处教室各配黑板 + 2 张课桌（桌面、四腿、座椅）。
+- **螢光燈**：自发光灯管 + 光晕，按高频正弦叠加随机掉落模拟剧烈闪烁；不新增真实光源，保持固定 3 盏 PointLight 的着色器铁律。
+- **灰塵與霧環**：700 个漂浮灰尘粒子持续上升；10 段半透明雾墙组成环绕整个空间的动态雾环，缓慢旋转。
+- 色调整体偏向病态黄绿，配合原有 VHS 扫描线与颗粒。
+
+`maze-examhall.cjs`（19/19）校验名字/分数/重复句、试卷墙与黑板贴图尺寸、教室与课桌数量、荧光灯闪烁（两次取样颜色必须不同）、灰尘数量、雾环、零外部请求与零 JS 例外。诊断接口 `window.__MZ.examState()` / `window.__MZNET.examState()` 可读取上述状态。
+
+### 追擊實體：Backrooms × 中式千禧年夢核（2026-12-10 追加）
+
+把原本「純黑紅眼盒子」換成一隻真正有辨識度的追擊實體，单机与联机两版共用同一套视觉规格：
+
+- **形體**：身高 2.56m、肩寬 0.30m 的瘦長校服人形；手臂 1.52m（垂到膝蓋以下）、腿 1.05m，走路時長臂大幅甩動、小腿幾乎不彎，像被拉長的紙人。
+- **證件照笑臉**：128×160 程序化「學生證 STUDENT ID 2005」，照片裡是同一張被印壞的臉——兩個純黑空洞眼窩（沒有眼白、手電照進去不反光）、一條嘴角超出臉緣的固定過寬笑、15 顆數不清的牙。資料欄重複考場層的名字「李秀蘭」與分數「38」，底部印「NOT VALID」。
+- **CRT 皮膚**：64×64 褪色黃綠校服貼圖，每 2px 一條掃描線 + 靜電噪點；證件臉另有逐行相位錯位。貼圖用 `NearestFilter`，放大後保留塊狀的 2005 年畫質。
+- **相位故障**：每幀以高頻正弦判定故障幀——横向拉寬 7%、笑臉左右滑動、臉色泛病態黃綠、整隻偶爾消失一幀；追擊時 3.05m/s，貼近 6m 內再加速 18%。
+- **貼臉**：2.7m 內必觸發；1.7m 內改用大突臉，把那張笑臉直接懟滿螢幕。原有三張 320×180 突臉合約保持不變。
+
+`maze-chase.cjs`（21/21）校验身高、貼圖尺寸、證件笑臉、黑洞眼、四肢比例、追擊速度、相位推進與抖動、零外部請求、零 JS 例外。診斷接口 `window.__MZ.chaseState()` / `window.__MZNET.chaseState()` 可讀取上述狀態。
+
+### 學生角色：玩家自己（2026-12-16 追加）
+
+主理人要求「找多个学生人物模型导入这个游戏当作玩家自己，供玩家选择角色」。CGTrader / Fab / Mixamo / Sketchfab 四个站下载均需账号，本次改用**无需登录、明确授权（CC BY 4.0）**的 Polyfork 低多边形角色库，共 8 名可選：
+
+| id | 名稱 | 模型（Polyfork） | 身高 |
+|---|---|---|---|
+| `sailor` | 水手服 | School Student | 1.62 m |
+| `blazer-boy` | 西裝校服 | Pupil Standing | 1.64 m |
+| `blazer-girl` | 灰裙校服 | Pupil Girl | 1.60 m |
+| `tracksuit` | 運動服 | Schoolkid | 1.66 m |
+| `plaid` | 格紋襯衫 | Student with Backpack | 1.72 m |
+| `hoodie` | 米色衛衣 | Student in a Hoodie | 1.68 m |
+| `labcoat` | 實驗袍 | Graduate Student | 1.74 m |
+| `gown` | 學士袍 | Graduate in Gown | 1.72 m |
+
+- **資產管線**：原始 GLB（~0.9 MB/名，內含 Idle / Walk / Run 骨骼動畫）經 `02-source/tools/glb_slim.py` 壓到 0.35–0.46 MB：WEIGHTS_0 → normalized UNSIGNED_BYTE、JOINTS_0 → UNSIGNED_BYTE、COLOR_0 → normalized UNSIGNED_BYTE、indices → UNSIGNED_SHORT（全部是核心 glTF 2.0 允許的型別，不引入擴充套件），刪掉 NORMAL（大廳用 `computeVertexNormals()` 補回平面法線）與 Polyfork 的 `extras` 參數快照。8 名合計 3.2 MB，base64 內聯後兩版單檔各約 10.7 MB，仍然零外部請求。
+- **共用執行期** `02-source/avatars.js`（`window.MZAvatars`）：`list / get / selected / select / instance / picker`；選擇存 `localStorage.mz_avatar_v1`，單機與聯機共用。`instance(id, {mode:'lobby'|'maze'})` 依包圍盒縮到目錄身高、腳底貼 y=0：大廳用受光 `MeshStandardMaterial`，迷宮用 `MeshBasicMaterial`（vertexColors × 0.72 明暗，暗處仍可辨識）。
+- **3D 大廳預覽**（`lobby3d.js`）：所選學生站在 FBX 教室裡（出生點 `[0.88, 0, 0.60]` 在走道交匯處、面向鏡頭，由 `avatars/avatars.json` 的 `lobby` 欄決定），待機時播 Idle，並可用 WASD／方向鍵走動、Shift 奔跑（見「待機大廳走動」）；單機標題與聯機等待面板左上角各有一列「學生」chip，點選即時換人。GLB 解碼失敗只會沒有角色，2D 封面回退不受影響。
+- **聯機同步**：WS URL 帶 `avatar=<id>`；`server.js` 在 `players` 廣播加入 `avatar`；等待大廳改選時送 `{t:'avatar'}`（僅 lobby 階段）再廣播。開局後 `makeGhost()` 以對方選擇的學生 GLB 取代原本黑剪影，`AnimationMixer` 依實測位移在 Idle / Walk / Run 間切換（<0.45 m/s 站定、>4.0 m/s 跑步、倒地強制 Idle）；模型未就緒或失敗才退回原黑剪影，玩法零改動。
+- **回歸**：`03-tests/avatar.cjs` 29/29（單機 chip／預設水手服／即時換人／localStorage；待機大廳走動與課桌碰撞（見上一節）；聯機沿用選擇、多人廣播、改選即時同步、等待大廳走動、開局後雙方 ghost 皆為 SkinnedMesh＋Idle 動畫、身高合理、零外部請求、無 JS 例外）。原有回歸全數維持：maze-net 68/68、maze-online-view 23/23、maze-lobby3d 9/9、server 20/20、maze 23/23、y2k 29/29、mouselook 29/29、settings 35/35、examhall 19/19、chase 21/21。
+- 授權標註：Polyfork 角色模型 CC BY 4.0（GLB 內 `asset.copyright` 與大廳底部 credit 已保留）；原始下載位址見 `avatars.json` 的 `source` 欄。

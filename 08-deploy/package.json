@@ -1,11 +1,14 @@
 {
-  "name": "jingju-online",
-  "version": "2.0.0",
+  "name": "corridor-2005-online",
+  "version": "2.1.0",
   "private": true,
-  "description": "境居任務所 · 線上版（零依賴）",
+  "description": "《長廊 · 2005》十人聯機恐怖闖關 · Node 權威服務端（WebSocket 自建，僅依賴 express）",
   "main": "07-server/server.js",
   "scripts": {
     "start": "node 07-server/server.js",
     "dev": "node 07-server/server.js"
+  },
+  "dependencies": {
+    "express": "4.21.2"
   }
 }

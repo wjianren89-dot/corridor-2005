@@ -1,0 +1,16 @@
+{
+  "license": "角色模型來自 Polyfork（CC BY 4.0 / Polyfork License）https://polyfork.dev/licensing",
+  "default": "sailor",
+  "storeKey": "mz_avatar_v1",
+  "lobby": { "pos": [0.88, 0, 0.6], "yaw": 0 },
+  "list": [
+    { "id": "sailor",      "name": "水手服",   "sub": "深藍水手服 · 女", "file": "sailor.glb",      "height": 1.62, "source": "https://polyfork.dev/asset/school-student-385134" },
+    { "id": "blazer-boy",  "name": "西裝校服", "sub": "灰西裝短褲 · 男", "file": "blazer-boy.glb",  "height": 1.64, "source": "https://polyfork.dev/asset/pupil-standing-0bd6d5" },
+    { "id": "blazer-girl", "name": "灰裙校服", "sub": "灰西裝短裙 · 女", "file": "blazer-girl.glb", "height": 1.60, "source": "https://polyfork.dev/asset/pupil-seated-597f54" },
+    { "id": "tracksuit",   "name": "運動服",   "sub": "紅綠運動外套 · 男", "file": "tracksuit.glb",   "height": 1.66, "source": "https://polyfork.dev/asset/schoolkid-da94c1" },
+    { "id": "plaid",       "name": "格紋襯衫", "sub": "格紋襯衫配背包 · 男", "file": "plaid.glb",       "height": 1.72, "source": "https://polyfork.dev/asset/student-with-backpack-65d2b4" },
+    { "id": "hoodie",      "name": "米色衛衣", "sub": "米色連帽衛衣 · 女", "file": "hoodie.glb",      "height": 1.68, "source": "https://polyfork.dev/asset/student-in-a-hoodie-7c8223" },
+    { "id": "labcoat",     "name": "實驗袍",   "sub": "白袍護目鏡 · 研究生", "file": "labcoat.glb",     "height": 1.74, "source": "https://polyfork.dev/asset/graduate-student-945ef0" },
+    { "id": "gown",        "name": "學士袍",   "sub": "黑學士袍 · 畢業生", "file": "gown.glb",        "height": 1.72, "source": "https://polyfork.dev/asset/graduate-in-gown-c72050" }
+  ]
+}

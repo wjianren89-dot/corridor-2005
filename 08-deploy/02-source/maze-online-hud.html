@@ -18,7 +18,7 @@
   <div id="mz-hud">
     <div class="mz-bar"><label>電量</label><div class="mz-track"><i id="mz-batt"></i></div><b id="mz-batt-n">45%</b></div>
     <div class="mz-bar"><label>理智</label><div class="mz-track mz-sane"><i id="mz-hp"></i></div><b id="mz-hp-n">100</b></div>
-    <div class="mz-role"><span id="mz-role">掌燈</span><span id="mz-zone">區 0</span><span id="mz-power">供電 0/4</span></div>
+    <div class="mz-role"><span id="mz-role">掌燈</span><span id="mz-zone">區 0</span><span id="mz-power">供電 0/4</span><span id="mz-sens">3/5</span><button id="mz-hud-set" class="mz-set-mini" title="設定">設 置</button></div>
     <div id="mz-status"></div>
   </div>
 
@@ -30,6 +30,25 @@
   <div id="mz-face"><canvas id="mz-face-c" width="320" height="180"></canvas></div>
 
   <div id="mz-screen">
+    <!-- 動態封面氛圍層：待機時作為背景，進入遊戲後隨 #mz-screen.hide 一起隱藏 -->
+    <div class="mz-cover" aria-hidden="true">
+      <div class="mz-cover-bg"></div>
+      <div class="mz-cover-fog"></div>
+      <div class="mz-cover-drips">
+        <i style="left:8%;--h:44px;animation-delay:.3s"></i>
+        <i style="left:19%;--h:70px;animation-delay:1.6s"></i>
+        <i style="left:31%;--h:36px;animation-delay:.8s"></i>
+        <i style="left:44%;--h:58px;animation-delay:2.3s"></i>
+        <i style="left:57%;--h:82px;animation-delay:1.1s"></i>
+        <i style="left:69%;--h:40px;animation-delay:2.9s"></i>
+        <i style="left:81%;--h:64px;animation-delay:.5s"></i>
+        <i style="left:92%;--h:50px;animation-delay:1.9s"></i>
+      </div>
+      <div class="mz-cover-grain"></div>
+      <div class="mz-cover-scan"></div>
+      <div class="mz-cover-vig"></div>
+      <div class="mz-cover-shake"></div>
+    </div>
     <div class="mz-sheet">
       <div class="mz-kicker">CORRIDOR ENGINE · 35MM SURVEILLANCE · 2005</div>
       <h1>長廊 <em>·</em> 2005</h1>
@@ -44,6 +63,15 @@
           <button id="mz-create">建立房間</button>
           <button id="mz-join">加入 / 快速加入</button>
           <button id="mz-solo" title="回到單機版">獨自勘查（單機）</button>
+          <button id="mz-set-open" title="設定">設　置</button>
+        </div>
+        <!-- 玩家自己：8 名學生可選，選中後會站在後方教室裡（3D 大廳即時預覽） -->
+        <div class="mz-row mz-avatar-row">
+          <label>學生</label>
+          <div class="mz-avatar-col">
+            <div class="mz-avatars" id="mz-avatars" role="radiogroup" aria-label="選擇你的學生角色"></div>
+            <div class="mz-movehint"><b>WASD</b>／方向鍵 在教室走動 · 按住 <b>Shift</b> 奔跑</div>
+          </div>
         </div>
         <div id="mz-players" class="mz-players"></div>
         <button id="mz-start" class="mz-start" disabled>開始勘查</button>
@@ -51,8 +79,8 @@
       </div>
 
       <div class="mz-keys">
-        <b>WASD</b> 移動　<b>滑鼠</b> 轉視角（點畫面鎖定／按住左鍵拖曳）　<b>Shift</b> 奔跑　<b>F</b> 手電　<b>E</b> 拾取／按住合閘／救援
-        <br><b>1–8</b> 預設喊話　<b>Q</b> 展示照片碎片　<b>Esc</b> 釋放滑鼠
+        <b>WASD</b> 移動　<b>滑鼠</b> 移動即轉視角（免按鍵；點畫面鎖定可無邊界）　<b>Shift</b> 奔跑　<b>F</b> 手電　<b>E</b> 拾取／按住合閘／救援
+        <br><b>1–8</b> 預設喊話　<b>Q</b> 展示照片碎片　<b>[ ]</b> 轉視角靈敏度　<b>Esc</b> 釋放滑鼠
       </div>
       <div class="mz-notes">
         走廊淨寬 2.32m，只能一個人通過。<br>
@@ -61,6 +89,7 @@
         磁帶裡是撕碎的照片，<b>3 公尺內</b>才能看見隊友手上那一片。
       </div>
       <div class="mz-foot">零外部資源 · Three.js r170 內聯 · 35mm VHS 分級參考 The Corridor</div>
+      <div class="mz-credit">學生角色模型：Polyfork（CC BY 4.0）· 所選角色會站在教室裡，也是隊友看到的你</div>
     </div>
   </div>
 </div>

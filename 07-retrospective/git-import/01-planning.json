@@ -1,0 +1,37 @@
+{
+  "stage": "01-planning",
+  "historical_date_label": "2026-10-19",
+  "import_started_at": "2026-11-12T00:14:30+08:00",
+  "kind": "retrospective archive import; not an original historical commit",
+  "notes": "四份留存课程文档合并为一个规划里程碑，不声称恢复了每一次编辑。",
+  "evidence": [
+    {
+      "source": "outputs/WebGL三维家居软装系统_开发方案与十周详细日程表.docx",
+      "repo_path": "04-docs/历史课程文档/WebGL三维家居软装系统_开发方案与十周详细日程表.docx",
+      "sha256": "acb7b5ec2044dfa4fc1dcb12ba25d03bf565673655cdcbd295d25f0eed6295ff",
+      "bytes": 43955,
+      "file_mtime": "2026-10-19T14:47:16.790437+08:00"
+    },
+    {
+      "source": "outputs/WebGL三维家居软装系统_设计思路实现方案与计划日程表.docx",
+      "repo_path": "04-docs/历史课程文档/WebGL三维家居软装系统_设计思路实现方案与计划日程表.docx",
+      "sha256": "c910ac11c803702a3fa3a1daf46ca6d48b7f71fced1c87bf82098397ff4addf7",
+      "bytes": 42156,
+      "file_mtime": "2026-10-19T14:42:03.232901+08:00"
+    },
+    {
+      "source": "outputs/WebGL三维家居软装系统_需求分析与可行性评估.docx",
+      "repo_path": "04-docs/历史课程文档/WebGL三维家居软装系统_需求分析与可行性评估.docx",
+      "sha256": "e2cd75cfd3ab6ce38fe35d42d5a2c1ba4339d376162ab4c39b3ba2209b233c07",
+      "bytes": 44489,
+      "file_mtime": "2026-10-19T14:18:11.914281+08:00"
+    },
+    {
+      "source": "outputs/WebGL三维家居软装系统_需求分析与开发方案.docx",
+      "repo_path": "04-docs/历史课程文档/WebGL三维家居软装系统_需求分析与开发方案.docx",
+      "sha256": "1561540836c01a2ddd3cd873e2c5d132f8de74970744f6d1bae900df2a83bf62",
+      "bytes": 47711,
+      "file_mtime": "2026-10-19T14:39:14.236911+08:00"
+    }
+  ]
+}

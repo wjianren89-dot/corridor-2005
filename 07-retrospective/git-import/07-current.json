@@ -1,0 +1,214 @@
+{
+  "stage": "07-current",
+  "historical_date_label": "2026-11-11（报告文件日期）",
+  "import_started_at": "2026-11-12T00:14:30+08:00",
+  "kind": "retrospective archive import; not an original historical commit",
+  "notes": "此节点与导入开始前的现有非临时项目文件逐字节一致。",
+  "evidence": [
+    {
+      "path": "00-overview/项目概览.md",
+      "sha256": "553e86c82bb581831e5cdce4f26b47fd4106256e37490b3d26041ed6c637fc20",
+      "bytes": 748
+    },
+    {
+      "path": "01-plan/界面计划.md",
+      "sha256": "c6880d3877beb4dc77450fe8e6aa2309ed574fb316cb357cdc2a75b119fb3d35",
+      "bytes": 335
+    },
+    {
+      "path": "02-source/app.js",
+      "sha256": "7f1a0145ca0e8e3399a0ef1fc545c3f41e318726fb32a5cfa13d9b2a11d2fbbb",
+      "bytes": 52664
+    },
+    {
+      "path": "02-source/build.cjs",
+      "sha256": "0f302c81e8dccb0fa5302ccb7e6224b7f420a62334b1e49359d09f6fd16921b9",
+      "bytes": 1915
+    },
+    {
+      "path": "02-source/floorplans.js",
+      "sha256": "14399fbe2b3f2627938ea4ba73fb9e47b3324d07876a9c80c2ae82a251757cc7",
+      "bytes": 26682
+    },
+    {
+      "path": "02-source/index.template.html",
+      "sha256": "ed7188a4be03524a91ac79d503fb9e78ae1655a2bf82b2811b16624045a9fd83",
+      "bytes": 17438
+    },
+    {
+      "path": "02-source/layouts.css",
+      "sha256": "2c40322761818456e66458aab7237365984c472f4be6f83809bbaae985ee8a95",
+      "bytes": 6815
+    },
+    {
+      "path": "02-source/package.json",
+      "sha256": "ea05b4100a4bc719ccbb615d5f902d8e1a18f4a661b1383737d44b590c7b7348",
+      "bytes": 243
+    },
+    {
+      "path": "02-source/style-furniture.js",
+      "sha256": "dd7fe0577012c9f8e636b03240898741bb1b64bb1d32e1d188327c02e5bc8112",
+      "bytes": 21359
+    },
+    {
+      "path": "02-source/styles.css",
+      "sha256": "c9a86d2551bcad62a940d9ee16ca7409c827aa18bdc55d589bbdd254442d3047",
+      "bytes": 19697
+    },
+    {
+      "path": "02-source/vendor/THREE-LICENSE.txt",
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "bytes": 1081
+    },
+    {
+      "path": "02-source/vendor/controls/OrbitControls.js",
+      "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+      "bytes": 32134
+    },
+    {
+      "path": "02-source/vendor/geometries/RoundedBoxGeometry.js",
+      "sha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb",
+      "bytes": 4625
+    },
+    {
+      "path": "02-source/vendor/three.module.js",
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+      "bytes": 1314681
+    },
+    {
+      "path": "03-tests/interaction.cjs",
+      "sha256": "49fb99f9457874ccd7c7031927d52fa1e0e1731b955dc6970f3c44edea132d1d",
+      "bytes": 6520
+    },
+    {
+      "path": "03-tests/layout-results.json",
+      "sha256": "5570824278732aa8a33bed2bfdfc41bd672d0b2db2920b1ec25713155f4721a4",
+      "bytes": 5967
+    },
+    {
+      "path": "03-tests/layouts.cjs",
+      "sha256": "f25e183773319965d90b55fb5499f7113b61ef72efe49794996520c54e6d8acc",
+      "bytes": 10793
+    },
+    {
+      "path": "03-tests/lighting.cjs",
+      "sha256": "820ad41e80fc40ca6c2433081b6121686957e991badcdf4fd9b6814c7c8fdffb",
+      "bytes": 3051
+    },
+    {
+      "path": "03-tests/preview.cjs",
+      "sha256": "1c1c4a3d18e57e136086758d189e9e0dae82749bdf2335d451a1c845dfce27cc",
+      "bytes": 1314
+    },
+    {
+      "path": "03-tests/style-test-results.json",
+      "sha256": "90acf1b93cf696faf699444d332181beee2c7c53f32a1566116b02ef5da2ec67",
+      "bytes": 5242
+    },
+    {
+      "path": "03-tests/styles.cjs",
+      "sha256": "d2bde9f08200d7c2fd5113f79edd9b661f4db17433d76c3e0e4a17fa102a462b",
+      "bytes": 7610
+    },
+    {
+      "path": "03-tests/test-results.json",
+      "sha256": "0a51d711a3c815d12339bc36d9fbb35848392129d4a61cbc5982e527b6febe2f",
+      "bytes": 720
+    },
+    {
+      "path": "03-tests/交付验证记录.json",
+      "sha256": "26a43086cb0c5d6ea3e88d29ad73dde1d718287929cccabbce17cd779a1b6238",
+      "bytes": 13869
+    },
+    {
+      "path": "04-docs/三维家居软装交互展示系统_计算机图形学知识应用分析.docx",
+      "sha256": "7f16b89402983163436abef8df49efa5a6dec12f9e4327c4455a0d878060ce6c",
+      "bytes": 44830
+    },
+    {
+      "path": "04-docs/使用说明.md",
+      "sha256": "dfb5c65206cd02ce34cf17a1ded89335c1ad12485b61b83c6b7bf2ef85211782",
+      "bytes": 5066
+    },
+    {
+      "path": "04-docs/公开户型参考与平面修订说明.md",
+      "sha256": "793654c2d48b56bb1feeec9f01b785635f952e38bf82a547360e299e3162cd73",
+      "bytes": 3299
+    },
+    {
+      "path": "04-docs/家具款式参考与模型清单.md",
+      "sha256": "1731a1a61b9272782ea919d9693153b3b363f68d1163d8a241f538c14a17f00d",
+      "bytes": 5228
+    },
+    {
+      "path": "04-docs/户型库与Loft设计说明.md",
+      "sha256": "7d5fe530114ceb409bf00c40ace1743f36e1c917af583cdc4061137d2768f1f9",
+      "bytes": 3762
+    },
+    {
+      "path": "04-docs/计算机图形学知识应用分析.md",
+      "sha256": "58ee8b397791b951da91c117b8b63a48f671e4459b068c7e632049aa5606684d",
+      "bytes": 14445
+    },
+    {
+      "path": "05-delivery/Loft回廊界面.png",
+      "sha256": "5b4fc32e71cc003318c25dfdb5a23d5707ae1c5945feb3026e6c3b4fc35aa66f",
+      "bytes": 405340
+    },
+    {
+      "path": "05-delivery/Loft户型选择.png",
+      "sha256": "6974dd316f48862bfdfbc349731808703adaea843ff00cec0cdb71218a7543a9",
+      "bytes": 274811
+    },
+    {
+      "path": "05-delivery/index-光影天气版.html",
+      "sha256": "276f982506c14613490285d236ff2d84d5c8c5cdf5525ea2d18c648c513db452",
+      "bytes": 657103
+    },
+    {
+      "path": "05-delivery/index.html",
+      "sha256": "c8daa81482b98218a1d15916de9cd7ce998f9ae77e9b44998e4f1b8d9cd7a846",
+      "bytes": 667495
+    },
+    {
+      "path": "05-delivery/五种风格家具预览.png",
+      "sha256": "d47f32e853d726f1713721056153cdd7509fb237db3d5d4cd02bd7c9a828ad02",
+      "bytes": 423250
+    },
+    {
+      "path": "05-delivery/使用说明.md",
+      "sha256": "8c75610b5b991ccbfe6a639220260fbfa365c4922a69ed1ec10b855fe71f5d09",
+      "bytes": 4601
+    },
+    {
+      "path": "05-delivery/光影天气版更新说明.md",
+      "sha256": "f8522a80af33a61359e1fa405e982d89e83fab6464218c501ff6671bea8491c7",
+      "bytes": 977
+    },
+    {
+      "path": "05-delivery/六种Loft户型预览.png",
+      "sha256": "c7a9d1c0c8d3eb491890a9cb09430bad413c882ecfa0ce348698217c5d36c232",
+      "bytes": 1080527
+    },
+    {
+      "path": "05-delivery/十五种户型总览.png",
+      "sha256": "d2d427976ec7e20bfd3e42fa2ecd60226d2b4eb6860d7471d49f297020974fb1",
+      "bytes": 2501331
+    },
+    {
+      "path": "05-delivery/界面预览.png",
+      "sha256": "af3e0dffb9092e33a47439076feb89674f1c8b07b8d2feea8da6a4379d64ae4b",
+      "bytes": 385689
+    },
+    {
+      "path": "07-retrospective/开发与验证记录.md",
+      "sha256": "c1fdc01b082ddb677a7e2a0460c19de812bc71b19c0a459cd0c1aeb509fa7f83",
+      "bytes": 746
+    },
+    {
+      "path": "07-retrospective/风格扩充记录.md",
+      "sha256": "5a6fb2c9f9716eb9e586d1369aab986f29e9f8b2f9d5b24f1196858090a5df0d",
+      "bytes": 609
+    }
+  ]
+}

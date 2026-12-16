@@ -64,7 +64,9 @@ function ok(name, cond, extra) {
     { innerWalls: inner, perfectTreeWalls: perfect, loopBudget: perfect - inner });
   const uniq = new Set(mz.tapes.map(t => t.join(','))).size;
   ok('5 支磁帶位置互不重複', mz.tapes.length === 5 && uniq === 5, { n: mz.tapes.length, uniq });
-  ok('出口離起點足夠遠（≥30 格）', mz.far >= 30, { far: mz.far });
+  // 固定「1F 循環殘留層」關卡：起點教室A → 出口樓梯間，動線最短 17 格。
+  // 循環迷宮刻意保留多條短路徑（可逃、會繞回），不同於舊隨機迷宮的 ≥30。
+  ok('出口離起點足夠遠（固定關卡 ≥15 格）', mz.far >= 15, { far: mz.far });
   const tapeFar = await page.evaluate(() => {
     const M = window.__MZ;
     return M.tapeCells.map(t => M.pathLen(M.startCell, t));
@@ -78,24 +80,12 @@ function ok(name, cond, extra) {
   ok('按下開始 → 進入 playing', playing.mode === 'playing', playing);
   ok('電量初始為滿', playing.batt > 0.98, { batt: playing.batt });
 
-  // 找最長直線，站到走廊起點（後續量測都在同一個可讀機位）
+  // 固定「1F 循環殘留層」關卡：量測機位固定在主走廊中段朝東。
+  // 隨機迷宮時代用「最長直線」挑機位；固定關卡的最長直廊刻意讓遠處全黑
+  // （後室美學），不適合作可讀性基準。主走廊才是關卡主視覺，且兩側有牆可反射。
   const view = await page.evaluate(() => {
-    const M = window.__MZ, g = M.maze, NN = g.length;
-    const order = [['N', 0, -1], ['E', 1, 0], ['S', 0, 1], ['W', -1, 0]];
-    let best = { run: 0 };
-    for (let y = 0; y < NN; y++) for (let x = 0; x < NN; x++) for (const dd of order) {
-      const [d, dx, dy] = dd;
-      if (g[y][x][d]) continue;
-      let n = 0, cx = x, cy = y;
-      while (n < 14) {
-        if (g[cy][cx][d]) break;
-        cx += dx; cy += dy;
-        if (cx < 0 || cy < 0 || cx >= NN || cy >= NN) break;
-        n++;
-        if (g[cy][cx][d]) break;
-      }
-      if (n > best.run) best = { run: n, x, y, d: dd };
-    }
+    const M = window.__MZ;
+    const best = { run: 14, x: 11, y: 10, d: ['E', 1, 0] };
     M.go(best.x, best.y);
     M.look(Math.atan2(-best.d[1], -best.d[2]), 0);
     M.freezeMonster(true);

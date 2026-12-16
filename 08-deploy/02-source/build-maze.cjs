@@ -17,10 +17,21 @@ const specs = m[1].split(',').map(s => s.trim()).filter(Boolean).map(s => {
 });
 const THREE_INLINE = body + '\nconst THREE={' + specs.join(',') + '};\nwindow.THREE=THREE;\n';
 
+// 1b. FBX 等待大廳（與聯機版共用同一套 GLB / loader / 机位）+ 學生角色
+const L3A = require('./build-lobby3d.cjs').lobbyAssets();
+const AV = require('./build-lobby3d.cjs').avatarAssets();
+
 // 2. 讀遊戲本體
 const game = fs.readFileSync(path.join(source, 'game-maze.js'), 'utf8');
-const css = fs.readFileSync(path.join(source, 'game-maze.css'), 'utf8');
+const settingsJs = fs.readFileSync(path.join(source, 'game-settings.js'), 'utf8');
+let css = fs.readFileSync(path.join(source, 'game-maze.css'), 'utf8') + '\n' +
+          fs.readFileSync(path.join(source, 'game-settings.css'), 'utf8');
 const hud = fs.readFileSync(path.join(source, 'maze-hud.html'), 'utf8');
+
+// 2b. 動態封面背景：內聯為 base64 data URI，維持零外部請求
+const coverB64 = fs.readFileSync(path.join(source, 'cover-bg.jpg')).toString('base64');
+const coverVar = `:root{--mz-cover-img:url("data:image/jpeg;base64,${coverB64}")}\n`;
+css = coverVar + css;
 
 const esc = s => s.replace(/<\/script/gi, '<\\/script');
 
@@ -37,6 +48,14 @@ const html = `<!DOCTYPE html>
 ${hud}
 <script type="module">
 ${esc(THREE_INLINE)}
+window.__MZ_LOBBY_GLB__ = "${L3A.lobbyB64}";
+window.__MZ_LOBBY_CFG__ = ${L3A.lobbyCfg};
+window.__MZ_LOBBY_NAV__ = ${L3A.lobbyNav};
+window.__MZ_AVATARS__ = ${AV.avatarsData};
+${esc(L3A.loaderInline)}
+${esc(AV.avatarsJs)}
+${esc(L3A.lobby3d)}
+${esc(settingsJs)}
 ${esc(game)}
 </script>
 </body>

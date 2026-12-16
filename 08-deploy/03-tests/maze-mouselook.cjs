@@ -1,5 +1,5 @@
 // 「長廊 · 2005」滑鼠視角回歸測試
-// 覆蓋兩條路徑：① Pointer Lock 可用（直接移動滑鼠）② 鎖定被拒（按住左鍵拖曳兜底）
+// 覆蓋兩條路徑：① Pointer Lock 可用（無邊界轉向）② 鎖定被拒（免按鍵直接移動滑鼠即轉視角）
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
 const root = path.resolve(__dirname, '..');
@@ -52,28 +52,50 @@ function ok(name, cond, extra) {
     ok('A·相機 rotation.y 跟隨 yaw', Math.abs((await pa.evaluate(() => window.__MZ.camera().rotation.y)) - a1.yaw) < 0.08);
     await pa.close();
 
-    // ============ 場景 B：Pointer Lock 被拒 → 按住左鍵拖曳兜底 ============
+    // ============ 場景 B：Pointer Lock 被拒 → 免按鍵移動滑鼠即轉視角 ============
     const pb = await openPage(true);
+    const cx = 640, cy = 360;
+    await pb.mouse.move(cx, cy); // 先建立滑鼠基準位置
     const b0 = await pb.evaluate(() => window.__MZ.lookState());
     ok('B·鎖定如預期失敗（pointerLocked=false）', b0.pointerLocked === false, b0);
-    const cx = 640, cy = 360;
-    await pb.mouse.move(cx, cy);
-    await pb.mouse.down({ button: 'left' });
-    const bMid = await pb.evaluate(() => window.__MZ.lookState());
-    ok('B·拖曳期間 dragLook=true', bMid.dragLook === true, bMid);
+    ok('B·免按鍵視角已啟用（freeLook=true）', b0.freeLook === true, b0);
+    ok('B·未按下任何滑鼠鍵（dragLook=false）', b0.dragLook === false, b0);
+    // 關鍵：全程不呼叫 mouse.down，只移動滑鼠
     await pb.mouse.move(cx + 120, cy + 60, { steps: 8 });
-    await pb.mouse.up({ button: 'left' });
     const b1 = await pb.evaluate(() => window.__MZ.lookState());
     const dyaw = Math.abs(b1.yaw - b0.yaw), dpitch = Math.abs(b1.pitch - b0.pitch);
-    ok('B·拖曳改變 yaw', dyaw > 0.05, { before: b0.yaw, after: b1.yaw, dyaw });
-    ok('B·拖曳改變 pitch', dpitch > 0.02, { before: b0.pitch, after: b1.pitch, dpitch });
-    ok('B·右拖使 yaw 減少', b1.yaw < b0.yaw, { before: b0.yaw, after: b1.yaw });
-    ok('B·下拖使 pitch 減少', b1.pitch < b0.pitch, { before: b0.pitch, after: b1.pitch });
+    ok('B·免按鍵移動滑鼠改變 yaw', dyaw > 0.05, { before: b0.yaw, after: b1.yaw, dyaw });
+    ok('B·免按鍵移動滑鼠改變 pitch', dpitch > 0.02, { before: b0.pitch, after: b1.pitch, dpitch });
+    ok('B·右移使 yaw 減少', b1.yaw < b0.yaw, { before: b0.yaw, after: b1.yaw });
+    ok('B·下移使 pitch 減少', b1.pitch < b0.pitch, { before: b0.pitch, after: b1.pitch });
     const modeB = await pb.evaluate(() => window.__MZ.state.mode);
     ok('B·從未鎖定成功不誤暫停（仍 playing）', modeB === 'playing', { mode: modeB });
+    // 舊的按住拖曳仍向後相容（dragLook 狀態正確切換）
+    await pb.mouse.down({ button: 'left' });
+    const bMid = await pb.evaluate(() => window.__MZ.lookState());
+    ok('B·保留舊拖曳狀態 dragLook=true', bMid.dragLook === true, bMid);
+    await pb.mouse.up({ button: 'left' });
     const b2 = await pb.evaluate(() => window.__MZ.lookState());
     ok('B·滑鼠放開後 dragLook=false', b2.dragLook === false, b2);
     ok('B·相機 rotation.y 跟隨 yaw', Math.abs((await pb.evaluate(() => window.__MZ.camera().rotation.y)) - b2.yaw) < 0.08);
+
+    // ============ 場景 C：靈敏度可調（5 檔，預設 0.0030）============
+    const c0 = await pb.evaluate(() => window.__MZ.lookState());
+    ok('C·預設靈敏度為第 3 檔 0.0030', c0.sensIdx === 2 && Math.abs(c0.sens - 0.003) < 1e-9, { sens: c0.sens, sensIdx: c0.sensIdx });
+    ok('C·提供 5 檔靈敏度', c0.sensSteps.length === 5, c0.sensSteps);
+    // 最低檔：先歸位並重置視角，再免按鍵移動 120px
+    await pb.mouse.move(cx, cy);
+    await pb.evaluate(() => { window.__MZ.setSens(0); window.__MZ.look(0, 0); });
+    await pb.mouse.move(cx + 120, cy, { steps: 8 });
+    const cLow = await pb.evaluate(() => window.__MZ.lookState());
+    // 最高檔：相同位移，yaw 變化較大
+    await pb.mouse.move(cx, cy);
+    await pb.evaluate(() => { window.__MZ.setSens(4); window.__MZ.look(0, 0); });
+    await pb.mouse.move(cx + 120, cy, { steps: 8 });
+    const cHigh = await pb.evaluate(() => window.__MZ.lookState());
+    const lowDelta = Math.abs(cLow.yaw), highDelta = Math.abs(cHigh.yaw);
+    ok('C·提高靈敏度檔位使轉向幅度變大', highDelta > lowDelta * 2, { low: lowDelta, high: highDelta });
+    ok('C·setSens 反映到 lookState', cHigh.sensIdx === 4 && Math.abs(cHigh.sens - 0.0048) < 1e-9, { sens: cHigh.sens, sensIdx: cHigh.sensIdx });
     await pb.close();
 
     // ============ 聯機版診斷接口 ============
@@ -84,6 +106,24 @@ function ok(name, cond, extra) {
     ok('聯機：lookState 接口存在', await pc.evaluate(() => typeof window.__MZNET.lookState === 'function'));
     const ls0 = await pc.evaluate(() => window.__MZNET.lookState());
     ok('聯機：初始 dragLook=false', ls0.dragLook === false && ls0.pointerLocked === false, ls0);
+    ok('聯機：預設靈敏度 5 檔且為 0.0030', ls0.sensSteps.length === 5 && ls0.sensIdx === 2 && Math.abs(ls0.sens - 0.003) < 1e-9, { sens: ls0.sens, idx: ls0.sensIdx });
+    const lsHi = await pc.evaluate(() => window.__MZNET.setSens(4));
+    const ls1 = await pc.evaluate(() => window.__MZNET.lookState());
+    ok('聯機：setSens 生效', ls1.sensIdx === 4 && Math.abs(ls1.sens - 0.0048) < 1e-9, { sens: ls1.sens, ret: lsHi });
+    ok('聯機：freeLook 旗標為 true', ls1.freeLook === true, ls1);
+    // 聯機版免按鍵轉向：直接進入 playing 階段（無需伺服器世界即可處理 mousemove）
+    await pc.evaluate(() => {
+      var S = window.__MZNET.S;
+      S.phase = 'playing'; S.yaw = 0; S.pitch = 0;
+      window.__MZNET.resetLookBaseline();
+    });
+    await pc.mouse.move(640, 360);
+    await pc.evaluate(() => { var S = window.__MZNET.S; S.yaw = 0; S.pitch = 0; });
+    const net0 = await pc.evaluate(() => window.__MZNET.lookState());
+    await pc.mouse.move(760, 420, { steps: 8 });
+    const net1 = await pc.evaluate(() => window.__MZNET.lookState());
+    ok('聯機：免按鍵移動滑鼠改變 yaw', net1.yaw < net0.yaw - 0.05, { before: net0.yaw, after: net1.yaw });
+    ok('聯機：免按鍵期間 dragLook=false', net1.dragLook === false, net1);
     await pc.close();
 
     ok('全程無 JavaScript 例外', errs.length === 0, errs.slice(0, 4));

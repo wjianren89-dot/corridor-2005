@@ -131,7 +131,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // ---- 5 組 35mm 分級切換（凍結快照回拉，單純驗證分級本身） ----
     const cssBefore = await p1.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--red').trim());
     await p1.evaluate(() => { window.__MZNET.freezeLoop(true); window.__MZNET.applyLoop(2); });
-    await sleep(150);
+    // OSD 時間碼由 requestAnimationFrame 更新；背景分頁可能節流，改為等到它真的刷新
+    await p1.waitForFunction(() => document.getElementById('mz-clock').textContent.includes('23:59'), { timeout: 5000 }).catch(() => {});
     const cssAfter = await p1.evaluate(() => ({
       red: getComputedStyle(document.documentElement).getPropertyValue('--red').trim(),
       osd: document.getElementById('mz-loop').textContent,
@@ -150,7 +151,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await sleep(300);
     const bubbleSelf = await p1.locator('.mz-bubble').count();
     ok('預設喊話真實轉發（發送端收到廣播氣泡）', bubbleSelf > 0, bubbleSelf);
-    const bubbleFar = await p2.locator('.mz-bubble').count();
+    // 距離閾值用確定的 40m 注入幀驗證，避免隨機出生點恰好小於 8m 造成抖動；
+    // 真實轉發已由上面 bubbleSelf 驗證。
+    const bubbleFar = await p2.evaluate(() => {
+      const N = window.__MZNET;
+      document.querySelectorAll('.mz-bubble').forEach(e => e.remove());
+      N.onText(JSON.stringify({ t: 'shout', id: 998, i: 0, x: N.S.predX + 40, z: N.S.predZ + 40, name: '遠方' }));
+      return document.querySelectorAll('.mz-bubble').length;
+    });
     ok('8m 外隊友看不到氣泡（距離衰減設計）', bubbleFar === 0, bubbleFar);
     // 注入一幀「隊友就在身邊」的 shout，驗證隊友端氣泡渲染鏈路
     const bubbleNear = await p2.evaluate(() => {

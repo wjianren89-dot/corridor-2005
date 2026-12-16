@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "01-planning",
+    "title": "archive: 导入最初需求分析与十周开发计划",
+    "historical_date_label": "2026-10-19",
+    "commit": "86cccdc0832b1fdb4226488c6ae0fcb0d06ccbb8",
+    "tag": "archive/planning-2026-10-19",
+    "notes": "四份留存课程文档合并为一个规划里程碑，不声称恢复了每一次编辑。"
+  },
+  {
+    "stage": "02-initial",
+    "title": "archive: 导入首版三维家具展示系统 v1.0.0",
+    "historical_date_label": "2026-10-19",
+    "commit": "734de641414c3b23ef684d0f0ebd36475f99ec46",
+    "tag": "archive/initial-v1.0.0",
+    "notes": "完整归档逐文件导入，保持原始字节；已有测试记录属于原阶段留存结果。"
+  },
+  {
+    "stage": "03-furniture-evidence",
+    "title": "archive: 导入家具风格扩充阶段的部分历史材料",
+    "historical_date_label": "2026-10-20",
+    "commit": "80a65cd354ce9fc009b50182faabbc8f78fe332d",
+    "tag": "archive/styles-evidence-2026-10-20",
+    "notes": "仅导入可验证的网页和部分源码；该阶段未找到独立的完整源码归档。"
+  },
+  {
+    "stage": "04-layouts",
+    "title": "archive: 导入15套户型与6套Loft版本 v1.2.0",
+    "historical_date_label": "2026-10-21",
+    "commit": "2c3244c8b9701a339915b08767ae6a8e9c2f9651",
+    "tag": "archive/layouts-v1.2.0",
+    "notes": "完整归档逐文件导入，保持原始字节；已有测试记录属于原阶段留存结果。"
+  },
+  {
+    "stage": "05-lighting",
+    "title": "archive: 导入光影天气与灯具版本 v1.3.0",
+    "historical_date_label": "2026-10-21",
+    "commit": "f88fd5948931bdb7634cd583e354ee4e3edf0362",
+    "tag": "archive/lighting-v1.3.0",
+    "notes": "完整归档逐文件导入，保持原始字节；已有测试记录属于原阶段留存结果。"
+  },
+  {
+    "stage": "06-layout-optimization",
+    "title": "archive: 导入户型动线优化及验证资料 v1.4.0",
+    "historical_date_label": "2026-10-22",
+    "commit": "347b857f975b4e83a8cf6e1ce0ed850048f37f34",
+    "tag": "archive/layouts-v1.4.0",
+    "notes": "v1.4.0依据交付验证记录；归档内package.json仍为1.3.0，保留原样并记录差异。"
+  },
+  {
+    "stage": "07-current",
+    "title": "archive: 纳入现有工作文件与图形学课程分析报告",
+    "historical_date_label": "2026-11-11（报告文件日期）",
+    "commit": "1c7e7d6f2b05b1dbc1f198139ad5534f90211ac3",
+    "tag": "archive/current-2026-11-11",
+    "notes": "此节点与导入开始前的现有非临时项目文件逐字节一致。"
+  }
+]
